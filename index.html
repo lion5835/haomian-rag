@@ -2,7 +2,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
-<title>好眠研究室｜AI 睡眠健康代理人 v4.2</title>
+<title>好眠研究室｜AI 睡眠健康代理人 v4.3</title>
 <style>
 :root{--bg:#f4f7f9;--card:#fff;--ink:#1b2631;--mut:#5d6d7e;--ac:#1f618d;--ac2:#e8f2f8;--bd:#dce4ec;--warn:#b7791f;--warnbg:#fef9e7;--bad:#c0392b;--badbg:#fdedec;--ok:#1e8449;--okbg:#eafaf1;--pur:#6c3483;--purbg:#f5eef8}
 *{box-sizing:border-box}
@@ -239,11 +239,57 @@ body.role-owner .editor-only,body.role-owner .reviewer-only,body.role-owner .own
   .qcards,.qm-grid{grid-template-columns:1fr}
 }
 
+
+/* === v4.3 雙向同步、管理者五星評等（預設三星）、使用者七種回饋、眾人智慧 === */
+.sync-banner{display:none;background:#fef9e7;border:1.5px solid #f5b041;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:.86rem;color:#7e5109;line-height:1.55}
+.sync-banner.on{display:block}
+.sync-banner .sact{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sync-toast{display:none;position:fixed;left:50%;bottom:calc(var(--tabbar-h) + var(--sab) + 18px);transform:translateX(-50%);background:#1f2937;color:#fff;padding:8px 14px;border-radius:99px;font-size:.82rem;z-index:80;box-shadow:0 6px 20px rgba(0,0,0,.22);max-width:90vw;text-align:center}
+.sync-toast.on{display:block}
+@media(min-width:721px){.sync-toast{bottom:24px}}
+
+/* 管理者五星評等 */
+.mgr-rate-wrap{margin-top:10px;padding:8px 10px;background:#f8fafc;border:1px solid var(--bd);border-radius:9px;font-size:.84rem}
+.mgr-rate-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rating-pill{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:99px;padding:2px 9px;font-size:.8rem}
+.rating-pill.def{color:#475569;background:#f1f5f9;border-color:#cbd5e1}
+.star-row{display:none;align-items:center;gap:4px;flex-wrap:wrap;margin-top:6px}
+body.role-reviewer .star-row.reviewer-only,body.role-owner .star-row.reviewer-only{display:flex}
+.star-btn{border:1px solid #cbd5e1;background:#fff;color:#64748b;border-radius:7px;padding:4px 9px;font-size:.82rem;font-weight:600;cursor:pointer;line-height:1.2;transition:all .12s}
+.star-btn:hover{border-color:#f59e0b;color:#b45309;background:#fffbeb}
+.star-btn.on{background:#f59e0b;border-color:#d97706;color:#fff}
+.rate-note{font-size:.76rem;color:var(--mut);margin-top:4px}
+
+/* 一般使用者七種回饋 */
+.ufb-box{margin-top:10px;padding:10px 12px;background:#f9fbfd;border:1px solid var(--bd);border-radius:10px;font-size:.84rem}
+.ufb-title{font-weight:700;color:var(--ink);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.ufb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:6px}
+.ufb-btn{border:1px solid var(--bd);background:#fff;color:var(--ink);border-radius:8px;padding:7px 10px;text-align:left;font-size:.82rem;line-height:1.35;cursor:pointer;transition:all .12s}
+.ufb-btn:hover{border-color:var(--ac);background:var(--ac2)}
+.ufb-btn.on{border-color:var(--ac);background:var(--ac);color:#fff;font-weight:600}
+.ufb-btn:disabled{opacity:.75;cursor:default}
+.ufb-other{display:none;margin-top:8px;padding:8px 10px;background:#fff;border:1px dashed var(--ac);border-radius:8px}
+.ufb-other.on{display:block}
+.ufb-other textarea{width:100%;min-height:68px;padding:8px;border:1px solid var(--bd);border-radius:7px;font:inherit;font-size:max(16px,.86rem);box-sizing:border-box}
+.ufb-pii-tip{font-size:.76rem;color:#9a3412;margin:4px 0 6px}
+.ufb-msg{margin-top:6px;font-size:.82rem;font-weight:600}
+.ufb-msg.ok{color:var(--ok)}
+.ufb-msg.err{color:var(--bad)}
+
+/* 統計條 */
+.stat-card{background:#f8fafc;border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:12px}
+.stat-bar-row{display:grid;grid-template-columns:minmax(160px,1.4fr) 2fr auto;gap:8px;align-items:center;margin:6px 0;font-size:.82rem}
+@media(max-width:600px){.stat-bar-row{grid-template-columns:1fr;gap:3px}}
+.stat-track{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+.stat-fill{height:100%;background:var(--ac);border-radius:99px}
+.crowd-card{border:1.5px solid #bae6fd;background:#f0f9ff}
+.sync-pill{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;padding:3px 9px;border-radius:99px;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;font-weight:600}
+
 </style></head><body>
 <header>
   <div class="hdr-left">
     <div><h1>好眠研究室｜AI 睡眠健康代理人</h1><div class="sub">劉文德醫師演講逐字稿 × 4 大類分流 × App／網頁同步衛教系統</div></div>
-    <span class="badge">v4.2</span>
+    <span class="badge">v4.3</span>
     <span id="modebadge" class="docbadge">🩺 醫師優化模式</span>
   </div>
   <div class="hdr-right">
@@ -281,10 +327,27 @@ body.role-owner .editor-only,body.role-owner .reviewer-only,body.role-owner .own
 </nav>
 
 <main>
-  <div id="load"><div id="lt">正在載入 v4.2 離線知識庫（46 張主題卡＋95 項共病＋405 支影片逐字稿）…</div><div id="bar"><i></i></div></div>
+  <div id="load"><div id="lt">正在載入 v4.3 離線知識庫（46 張主題卡＋95 項共病＋405 支影片逐字稿）…</div><div id="bar"><i></i></div></div>
+
+  <div id="sync-conflict-banner" class="sync-banner" role="alert">
+    <div id="sync-conflict-text">⚠️ 偵測到網站有新版 Q&amp;A，但您本機尚有未發布的草稿。</div>
+    <div class="sact">
+      <button type="button" class="btn sm" id="btn-sync-merge">🔄 合併網站新版＋保留我的草稿</button>
+      <button type="button" class="btn sec sm" id="btn-sync-use-remote">⬇️ 捨棄草稿，採用網站最新版</button>
+      <button type="button" class="btn sec sm" onclick="$('#sync-conflict-banner').classList.remove('on')">稍後處理</button>
+    </div>
+  </div>
+  <div id="sync-toast" class="sync-toast" role="status" aria-live="polite"></div>
 
   <!-- 1. 問診對話 -->
   <section id="p-chat" class="pane on">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+      <span id="chat-sync-pill" class="sync-pill">🔄 問答庫同步就緒</span>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn sec sm" id="btn-manual-sync" onclick="syncRemoteCustomQA('manual')">🔄 立即同步最新 QA</button>
+        <button type="button" class="btn sec sm" onclick="openCrowdSuggest()">💡 眾人智慧：提出 Q&amp;A 建議</button>
+      </div>
+    </div>
     <div id="chat"></div>
   </section>
 
@@ -386,10 +449,19 @@ body.role-owner .editor-only,body.role-owner .reviewer-only,body.role-owner .own
     </div>
   </section>
 
-  <!-- 5. 回饋紀錄 -->
+  <!-- 5. 回饋紀錄與評等統計 -->
   <section id="p-log" class="pane">
     <div class="card">
-      <h2>📊 提問與回饋紀錄</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <h2 style="margin:0">📊 使用者回饋統計＆管理者五星評等總覽</h2>
+        <button type="button" class="btn sec sm" onclick="pullRatingsAndStats(true)">🔄 重新載入共同資料庫統計</button>
+      </div>
+      <p style="font-size:.84rem;color:var(--mut);margin:6px 0 10px">整合網頁版與手機 App 送出的「一般使用者 7 種回饋」與「管理者 1–5 星評等（未評等預設 3 星）」。</p>
+      <div id="ufb-stats-box" class="stat-card">尚無統計資料</div>
+      <div id="rating-stats-box" class="stat-card">尚無管理者評等資料</div>
+    </div>
+    <div class="card">
+      <h2>📝 本機提問與互動紀錄</h2>
       <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
         <button class="btn sec" onclick="exportCSV('log')">下載 CSV</button>
         <button class="btn sec" onclick="clearStore('log');render()">清除本機紀錄</button>
@@ -673,7 +745,7 @@ body.role-owner .editor-only,body.role-owner .reviewer-only,body.role-owner .own
   <section id="p-about" class="pane">
     <div class="card" id="font-card">
       <h2>🔤 字型大小設定（App 與網頁同步記住）</h2>
-      <p style="font-size:.88rem;color:var(--mut);margin-top:0">v4.2 預設字體已比舊版放大（112%，約 18px），您也可依閱讀習慣自由調整，設定會自動儲存在這台裝置。</p>
+      <p style="font-size:.88rem;color:var(--mut);margin-top:0">v4.3 預設字體已比舊版放大（112%，約 18px），您也可依閱讀習慣自由調整，設定會自動儲存在這台裝置。</p>
       <div class="fs-presets" id="fs-about-presets">
         <button type="button" data-fs="0.94">小（94%）</button>
         <button type="button" data-fs="1.12">標準加大（112%）</button>
@@ -689,6 +761,29 @@ body.role-owner .editor-only,body.role-owner .reviewer-only,body.role-owner .own
       </div>
       <div class="fs-preview">
         <b>即時預覽：</b>吃安眠藥還是半夜醒來，除了單純失眠，也要留意是否合併睡眠呼吸中止（COMISA）。※ 本系統內容僅供健康衛教參考，非醫療診斷。
+      </div>
+    </div>
+
+    <div class="card crowd-card" id="crowd-suggest-card">
+      <h2 style="margin-top:0">💡 眾人智慧：提出新 Q&amp;A 或補充建議（所有使用者皆可參與）</h2>
+      <p style="font-size:.85rem;color:var(--mut);margin-top:0">歡迎醫療人員、研究人員、民眾、病患與產業夥伴提出希望補充的問題或觀點。為維護醫療衛教品質與安全，所有建議都會<b>先進入共同資料庫「待審核」區</b>，由審核者／劉文德醫師核准後才會同步更新到網頁版與手機 App，不會直接改動公開內容。</p>
+      <div class="fgrid">
+        <select id="cs-cat">
+          <option value="comisa">1. COMISA（失眠＋睡眠呼吸中止）</option>
+          <option value="insomnia">2. 單純失眠</option>
+          <option value="osa">3. 單純 OSA（打鼾／呼吸中止）</option>
+          <option value="comorbidity">4. 身體共病與睡眠關聯</option>
+          <option value="testing">檢測／治療／衛教建議</option>
+        </select>
+        <input id="cs-title" placeholder="建議補充的問題或主題標題 *（請勿輸入個人資料）">
+        <textarea id="cs-content" rows="3" placeholder="想補充的說明、疑問或建議內容 *（至少 10 字；請勿填姓名、電話、身分證或病歷號）"></textarea>
+        <input id="cs-source" placeholder="參考來源或相關連結（選填，例：論文／學會指引／演講）">
+        <div class="ufb-pii-tip">⚠️ 隱私保護提醒：請勿輸入姓名、電話、Email、身分證字號或病歷號，系統會自動檢查並阻擋個資。</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn" id="cs-submit">📨 送出建議（進入待審核）</button>
+          <button type="button" class="btn sec" onclick="openGoogleFormBlank()">🔐 改用 Google 帳號表單投稿</button>
+        </div>
+        <div id="cs-msg" style="font-size:.84rem"></div>
       </div>
     </div>
 
@@ -809,7 +904,7 @@ body.role-owner .editor-only,body.role-owner .reviewer-only,body.role-owner .own
 <script src="./kb_p2.js"></script>
 <script src="./kb_p3.js"></script>
 <script>
-const VER='v4.2';
+const VER='v4.3';
 const SHARED_DB_DEFAULT="https://script.google.com/macros/s/AKfycbx-UKEPqqCOwGc3QD4itZhkhQyf_u9HlJkqZP0p4YbyguQ2hRqasIbODiWZyMsvb96zyA/exec";
 const SHARED_TOKEN_DEFAULT="haomian-2026";
 const FORM_URL_FALLBACK="https://docs.google.com/forms/d/e/1FAIpQLSfPSw7l7y_t4VWduyzFPfPHrl0j7xVxP1Xk_xUQyx0JusBGYg/viewform";
@@ -1903,9 +1998,14 @@ function enqueue(ev){if(!dbUrl())return;const q=outbox();q.push(ev);if(q.length>
 let FLUSH_T=null;
 function schedFlush(ms){clearTimeout(FLUSH_T);FLUSH_T=setTimeout(flushOut,ms);}
 function flushOut(){if(!dbUrl()||!navigator.onLine)return;const q=outbox();if(!q.length)return;
-  const ev=q[0];const payload=Object.assign({token:dbToken(),tester:dbTester(),ver:VER},ev);
+  const batch=q.slice(0,10).map(ev=>{
+    const d=Object.assign({},ev.data||{});
+    if(!d.tester)d.tester=dbTester()||'匿名';
+    return {type:ev.type,data:d};
+  });
+  const payload={token:dbToken(),ver:VER,items:batch};
   fetch(dbUrl(),{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)})
-    .then(()=>{const rest=outbox().slice(1);localStorage.setItem('rag_outbox',JSON.stringify(rest));if(rest.length)schedFlush(350);dbStatus('已同步至共同資料庫');})
+    .then(()=>{const rest=outbox().slice(batch.length);localStorage.setItem('rag_outbox',JSON.stringify(rest));if(rest.length)schedFlush(350);dbStatus('已同步至共同資料庫');})
     .catch(()=>dbStatus('離線佇列待送出：'+outbox().length+' 筆'));}
 function syncDiff(k,oldL,newL){if(!dbUrl()||newL.length<=oldL.length)return;for(const x of newL.slice(oldL.length))enqueue({type:k,data:x});}
 function jsonp(params,ok,err){const cb='__ragcb'+Date.now()+Math.floor(Math.random()*9999);const s=document.createElement('script');
@@ -2061,14 +2161,19 @@ function renderAnswer(q,a,ex){
   // Diagnostic panel (doctor mode)
   h+=renderDiag(a.diag);
 
-  // Meta + feedback + gap logging
+  // Meta + Manager 5-star rating (default 3) + General User 7-option feedback + gap logging
   const isGap=(a.conf||0)<TH()&&a.mode!=='clarify'&&a.mode!=='triage_v4';
   const tid='l'+Date.now()+Math.random().toString(36).slice(2,5);
+  const aKey=makeAnswerKey(q,a);
+  const topicLabel=a.card?('Q'+a.card+' '+topicShort(a.card)):(a.comorbidity?a.comorbidity.name:'一般問答');
   h+='<div class="meta"><span>模式：'+(MODE[a.mode]||a.mode)+'</span><span>信心：'+Math.round((a.conf||0)*100)+'%</span>'
     +(a.card?'<span>主題：Q'+a.card+' '+esc(topicShort(a.card))+'</span>':'')
-    +'<button class="vote" data-id="'+tid+'" data-v="1">👍 有幫助</button><button class="vote" data-id="'+tid+'" data-v="-1">👎 待改進</button>'
     +(DOCM?'<button class="docfill" data-q="'+esc(q)+'" data-card="'+(a.card||'')+'">✍️ 補充這題</button>':'')
     +'</div>';
+  if(a.mode!=='clarify'&&a.mode!=='triage_v4'){
+    h+=renderManagerRatingHtml(aKey,topicLabel,q);
+    h+=renderUserFeedbackHtml(tid,aKey,topicLabel,q,a.conf||0);
+  }
 
   const pillCat=a.redFlags&&a.redFlags.length?'redflag':(a.triageCat||(a.diag&&a.diag.activeCat)||null);
   addD(h,pillCat);
@@ -2314,8 +2419,12 @@ function saveDraftQA(q){
   ACTIVE_QA.updatedAt=new Date().toISOString();
   if(qaDigest(ACTIVE_QA)===qaDigest(REMOTE_QA)){
     localStorage.removeItem('rag_qa_custom_draft');
+    localStorage.removeItem('rag_qa_draft_base_updatedAt');
   }else{
     localStorage.setItem('rag_qa_custom_draft',JSON.stringify(ACTIVE_QA));
+    if(!localStorage.getItem('rag_qa_draft_base_updatedAt')){
+      localStorage.setItem('rag_qa_draft_base_updatedAt', REMOTE_QA.updatedAt || '');
+    }
   }
   applyCustomQAState();
 }
@@ -2351,27 +2460,188 @@ function applyCustomQAState(){
   renderQAManager();
   updateDraftBanner();
 }
-async function fetchRemoteCustomQA(){
-  if(location.protocol==='file:')return null;
+const REMOTE_QA_URL='https://lion5835.github.io/haomian-rag/qa_custom.json';
+let LAST_SYNC_TS=0;
+let SYNC_SOURCE='bundled';
+
+function isNativeApp(){
   try{
-    const resp=await fetch('./qa_custom.json?t='+Date.now(),{cache:'no-store'});
-    if(!resp.ok)return null;
-    const j=await resp.json();
-    return normQA(j);
-  }catch(e){return null;}
+    if(window.__FORCE_CAPACITOR_APP__)return true;
+    const Cap=window.Capacitor;
+    if(Cap&&typeof Cap.isNativePlatform==='function'&&Cap.isNativePlatform())return true;
+    if(location.protocol==='capacitor:'||location.protocol==='ionic:')return true;
+  }catch(e){}
+  return false;
 }
-async function initCustomQA(){
-  const remote=await fetchRemoteCustomQA();
-  if(remote)REMOTE_QA=remote;
+function getPlatformTag(){return isNativeApp()?'iOS-App':'Web';}
+
+async function prefGet(key){
+  try{
+    const P=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Preferences;
+    if(P&&typeof P.get==='function'){const r=await P.get({key});if(r&&r.value!=null)return r.value;}
+  }catch(e){}
+  try{return localStorage.getItem(key);}catch(e){return null;}
+}
+async function prefSet(key,val){
+  try{localStorage.setItem(key,val);}catch(e){}
+  try{
+    const P=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Preferences;
+    if(P&&typeof P.set==='function'){await P.set({key,value:String(val)});}
+  }catch(e){}
+}
+async function prefRemove(key){
+  try{localStorage.removeItem(key);}catch(e){}
+  try{
+    const P=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Preferences;
+    if(P&&typeof P.remove==='function'){await P.remove({key});}
+  }catch(e){}
+}
+
+async function fetchJsonWithTimeout(url,ms){
+  const ctrl=typeof AbortController!=='undefined'?new AbortController():null;
+  const timer=ctrl?setTimeout(()=>ctrl.abort(),ms||8000):null;
+  try{
+    const resp=await fetch(url,{cache:'no-store',signal:ctrl?ctrl.signal:undefined});
+    if(!resp.ok)return null;
+    return await resp.json();
+  }catch(e){return null;}
+  finally{if(timer)clearTimeout(timer);}
+}
+
+async function fetchRemoteCustomQA(){
+  const native=isNativeApp();
+  const isFile=location.protocol==='file:';
+  const online=(typeof navigator==='undefined'||navigator.onLine!==false);
+  // 1. Online fetch: App always fetches GitHub Pages URL; Web fetches same-origin ./qa_custom.json; file: tries GitHub Pages URL
+  if(online){
+    const targetUrl=(native||isFile)?(REMOTE_QA_URL+'?t='+Date.now()):('./qa_custom.json?t='+Date.now());
+    const j=await fetchJsonWithTimeout(targetUrl,8000);
+    if(j){
+      const norm=normQA(j);
+      await prefSet('rag_qa_remote_cache',JSON.stringify(norm));
+      await prefSet('rag_qa_remote_synced_at',new Date().toISOString());
+      return {data:norm,source:'remote'};
+    }
+  }
+  // 2. Fallback to last successfully synced cache
+  try{
+    const cachedRaw=await prefGet('rag_qa_remote_cache');
+    if(cachedRaw){
+      return {data:normQA(JSON.parse(cachedRaw)),source:'cache'};
+    }
+  }catch(e){}
+  // 3. Fallback to bundled ./qa_custom.json (App built-in)
+  if(!isFile){
+    const bundled=await fetchJsonWithTimeout('./qa_custom.json',4000);
+    if(bundled)return {data:normQA(bundled),source:'bundled'};
+  }
+  return {data:emptyQA(),source:'empty'};
+}
+
+function showSyncToast(msg){
+  const el=$('#sync-toast');if(!el)return;
+  el.textContent=msg;el.classList.add('on');
+  clearTimeout(window.__syncToastT);
+  window.__syncToastT=setTimeout(()=>el.classList.remove('on'),3600);
+}
+
+function updateSyncPill(source,qaObj){
+  const el=$('#chat-sync-pill');
+  const gh=$('#gh-status');
+  const cnt=(qaObj&&qaObj.added?qaObj.added.length:0);
+  const tsTxt=(qaObj&&qaObj.updatedAt)?new Date(qaObj.updatedAt).toLocaleString('zh-TW',{hour12:false}):'預設初始版';
+  let pillTxt='';
+  if(source==='remote') pillTxt='☁️ 已同步網站最新 QA（+'+cnt+' 筆｜'+tsTxt+'）';
+  else if(source==='cache') pillTxt='📦 離線模式：使用上次同步快取（+'+cnt+' 筆｜'+tsTxt+'）';
+  else if(source==='bundled') pillTxt='📱 離線模式：使用 App 內建版本（+'+cnt+' 筆）';
+  else pillTxt='ℹ️ 本機模式（預設知識庫）';
+  if(el)el.textContent=pillTxt;
+  if(gh)gh.textContent=pillTxt;
+}
+
+function showDraftConflict(remoteQA,draftQA){
+  const b=$('#sync-conflict-banner');
+  const t=$('#sync-conflict-text');
+  if(!b||!t)return;
+  const rTime=remoteQA.updatedAt?new Date(remoteQA.updatedAt).toLocaleString('zh-TW',{hour12:false}):'未知時間';
+  const dAdd=(draftQA.added||[]).length,dEd=Object.keys(draftQA.edited||{}).length;
+  t.innerHTML='⚠️ <b>偵測到網站已有新版 Q&amp;A（更新於 '+esc(rTime)+'）</b>，但您這台裝置尚有未發布的本機草稿（新增 '+dAdd+' 筆、修改 '+dEd+' 筆）。為避免草稿蓋掉新發布的內容，請選擇合併或採用新版：';
+  b.classList.add('on');
+}
+
+function mergeQAObjects(baseQA,overlayQA){
+  const base=normQA(JSON.parse(JSON.stringify(baseQA)));
+  const over=normQA(overlayQA);
+  const byId=new Map();
+  base.added.forEach(x=>{if(x&&x.id)byId.set(x.id,x);});
+  over.added.forEach(x=>{if(x&&x.id)byId.set(x.id,x);});
+  base.added=[...byId.values()];
+  base.edited=Object.assign({},base.edited,over.edited);
+  base.deleted=[...new Set([...base.deleted,...over.deleted])];
+  base.updatedAt=new Date().toISOString();
+  return base;
+}
+
+function mergeRemoteWithDraft(){
   let draft=null;
   try{const raw=localStorage.getItem('rag_qa_custom_draft');if(raw)draft=normQA(JSON.parse(raw));}catch(e){}
-  ACTIVE_QA=draft||normQA(REMOTE_QA);
-  const tok=localStorage.getItem('rag_gh_token')||'';
-  if($('#gh-token'))$('#gh-token').value=tok;
-  applyCustomQAState();
-  if($('#gh-status')){
-    $('#gh-status').textContent=remote?(remote.updatedAt?'✅ 已自動載入網站最新自訂設定（更新時間：'+new Date(remote.updatedAt).toLocaleString('zh-TW',{hour12:false})+'）':'✅ 已連線至網站 qa_custom.json（目前為預設內容）'):'ℹ️ 離線模式（僅使用本機資料）';
+  if(draft){
+    const merged=mergeQAObjects(REMOTE_QA,draft);
+    localStorage.setItem('rag_qa_draft_base_updatedAt',REMOTE_QA.updatedAt||'');
+    saveDraftQA(merged);
+    showSyncToast('✅ 已合併網站新版與您的本機草稿');
   }
+  if($('#sync-conflict-banner'))$('#sync-conflict-banner').classList.remove('on');
+}
+
+function discardDraftUseRemote(){
+  localStorage.removeItem('rag_qa_custom_draft');
+  localStorage.removeItem('rag_qa_draft_base_updatedAt');
+  ACTIVE_QA=normQA(JSON.parse(JSON.stringify(REMOTE_QA)));
+  applyCustomQAState();
+  if($('#sync-conflict-banner'))$('#sync-conflict-banner').classList.remove('on');
+  showSyncToast('✅ 已採用網站最新版 Q&A');
+}
+
+async function syncRemoteCustomQA(reason){
+  const nowMs=Date.now();
+  if(reason!=='manual'&&reason!=='init'&&(nowMs-LAST_SYNC_TS)<4000)return;
+  LAST_SYNC_TS=nowMs;
+  const prevDigest=qaDigest(REMOTE_QA);
+  const res=await fetchRemoteCustomQA();
+  SYNC_SOURCE=res.source;
+  const nextRemote=res.data;
+  REMOTE_QA=nextRemote;
+
+  let draft=null;
+  try{const raw=localStorage.getItem('rag_qa_custom_draft');if(raw)draft=normQA(JSON.parse(raw));}catch(e){}
+  const baseTs=localStorage.getItem('rag_qa_draft_base_updatedAt')||'';
+  const remoteChanged=(qaDigest(nextRemote)!==prevDigest);
+
+  if(draft){
+    const remoteNewerThanDraftBase=(res.source==='remote'&&nextRemote.updatedAt&&nextRemote.updatedAt!==baseTs&&qaDigest(nextRemote)!==qaDigest(draft));
+    ACTIVE_QA=draft;
+    applyCustomQAState();
+    updateSyncPill(res.source,nextRemote);
+    if(remoteNewerThanDraftBase){
+      showDraftConflict(nextRemote,draft);
+    }else if(reason==='manual'){
+      showSyncToast('ℹ️ 目前保留您的本機草稿（網站無更新版本）');
+    }
+  }else{
+    ACTIVE_QA=normQA(JSON.parse(JSON.stringify(nextRemote)));
+    applyCustomQAState();
+    updateSyncPill(res.source,nextRemote);
+    if(reason!=='init'&&(remoteChanged||reason==='manual')){
+      showSyncToast(res.source==='remote'?'✅ 已同步最新網站問答（+'+nextRemote.added.length+' 筆）':(res.source==='cache'?'📦 離線中：維持上次快取內容':'📱 離線中：維持內建內容'));
+    }
+  }
+}
+
+async function initCustomQA(){
+  const tok=(await prefGet('rag_gh_token'))||'';
+  if($('#gh-token'))$('#gh-token').value=tok;
+  await syncRemoteCustomQA('init');
 }
 function populateSysOptions(selVal){
   const sysSet=new Set();
@@ -2569,20 +2839,33 @@ $('#qm-discard').onclick=()=>{
   applyCustomQAState();
   $('#gh-status').textContent='已捨棄未發布草稿，恢復為網站目前版本。';
 };
-$('#gh-save-tok').onclick=()=>{
+$('#gh-save-tok').onclick=async()=>{
   const t=$('#gh-token').value.trim();
   if(!t){alert('請先貼上 GitHub Fine-Grained Token');return;}
-  localStorage.setItem('rag_gh_token',t);
-  $('#gh-status').textContent='✅ Token 已安全儲存在這台裝置的瀏覽器 localStorage（不會傳到其他地方）。';
+  await prefSet('rag_gh_token',t);
+  $('#gh-status').textContent='✅ Token 已安全儲存在這台裝置本機（不會寫進程式碼，也不會傳到其他地方）。';
 };
-$('#gh-clear-tok').onclick=()=>{
-  localStorage.removeItem('rag_gh_token');
+$('#gh-clear-tok').onclick=async()=>{
+  await prefRemove('rag_gh_token');
   $('#gh-token').value='';
   $('#gh-status').textContent='🗑️ 已從這台裝置清除 Token。';
 };
-$('#qm-export').onclick=()=>{
+$('#qm-export').onclick=async()=>{
+  const jsonStr=JSON.stringify(ACTIVE_QA,null,2);
+  if(isNativeApp()){
+    try{
+      const Share=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Share;
+      if(Share&&typeof Share.share==='function'){
+        await Share.share({title:'好眠研究室 qa_custom.json',text:jsonStr,dialogTitle:'匯出 Q&A 草稿 JSON'});
+        return;
+      }
+    }catch(e){}
+    await copyTextSafe(jsonStr);
+    showSyncToast('✅ 已複製 Q&A 草稿 JSON 到剪貼簿');
+    return;
+  }
   const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(ACTIVE_QA,null,2)],{type:'application/json'}));
+  a.href=URL.createObjectURL(new Blob([jsonStr],{type:'application/json'}));
   a.download='qa_custom_'+new Date().toISOString().slice(0,10)+'.json';
   a.click();
 };
@@ -2598,12 +2881,14 @@ $('#qm-import').onchange=e=>{
 $('#gh-reload').onclick=async()=>{
   $('#gh-status').textContent='🔄 正在從網站重新載入 qa_custom.json…';
   const r=await fetchRemoteCustomQA();
-  if(!r){$('#gh-status').textContent='⚠️ 無法連線載入網站 qa_custom.json（若為離線本機開啟屬正常現象）。';return;}
-  REMOTE_QA=r;
+  if(!r||r.source!=='remote'){$('#gh-status').textContent='⚠️ 無法連線載入網站 qa_custom.json（目前使用快取或內建版本）。';return;}
+  REMOTE_QA=r.data;
   localStorage.removeItem('rag_qa_custom_draft');
+  localStorage.removeItem('rag_qa_draft_base_updatedAt');
   ACTIVE_QA=normQA(JSON.parse(JSON.stringify(REMOTE_QA)));
   applyCustomQAState();
-  $('#gh-status').textContent='✅ 已重新從網站載入最新版本（更新時間：'+(r.updatedAt?new Date(r.updatedAt).toLocaleString('zh-TW',{hour12:false}):'預設初始版')+'）。';
+  updateSyncPill('remote',REMOTE_QA);
+  if($('#sync-conflict-banner'))$('#sync-conflict-banner').classList.remove('on');
 };
 
 async function publishToGitHub(){
@@ -2615,17 +2900,27 @@ async function publishToGitHub(){
   const apiUrl='https://api.github.com/repos/'+GH_OWNER+'/'+GH_REPO+'/contents/'+GH_PATH;
   const headers={'Authorization':'Bearer '+tok,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
   try{
-    let sha=undefined;
+    let sha=undefined, ghRemoteObj=null;
     const getResp=await fetch(apiUrl+'?ref='+GH_BRANCH,{headers,cache:'no-store'});
     if(getResp.ok){
       const meta=await getResp.json();
       sha=meta.sha;
+      try{
+        if(meta.content){
+          const rawStr=decodeURIComponent(escape(atob(String(meta.content).replace(/\s+/g,''))));
+          ghRemoteObj=normQA(JSON.parse(rawStr));
+        }
+      }catch(e){}
     }else if(getResp.status===401||getResp.status===403){
       throw new Error('Token 權限不足或無效（HTTP '+getResp.status+'），請確認有開啟 haomian-rag 的 Contents: Read and write 權限');
     }else if(getResp.status!==404){
       throw new Error('讀取 GitHub 檔案失敗（HTTP '+getResp.status+'）');
     }
-    const payloadObj=normQA(JSON.parse(JSON.stringify(ACTIVE_QA)));
+    const baseTs=localStorage.getItem('rag_qa_draft_base_updatedAt')||REMOTE_QA.updatedAt||'';
+    let payloadObj=normQA(JSON.parse(JSON.stringify(ACTIVE_QA)));
+    if(ghRemoteObj&&ghRemoteObj.updatedAt&&ghRemoteObj.updatedAt!==baseTs&&qaDigest(ghRemoteObj)!==qaDigest(REMOTE_QA)){
+      payloadObj=mergeQAObjects(ghRemoteObj,payloadObj);
+    }
     payloadObj.updatedAt=new Date().toISOString();
     const jsonStr=JSON.stringify(payloadObj,null,2)+'\n';
     const b64=RAG.utf8ToB64(jsonStr);
@@ -2644,9 +2939,14 @@ async function publishToGitHub(){
     REMOTE_QA=normQA(JSON.parse(JSON.stringify(payloadObj)));
     ACTIVE_QA=normQA(JSON.parse(JSON.stringify(payloadObj)));
     localStorage.removeItem('rag_qa_custom_draft');
-    updateDraftBanner();
+    localStorage.removeItem('rag_qa_draft_base_updatedAt');
+    await prefSet('rag_qa_remote_cache',JSON.stringify(payloadObj));
+    await prefSet('rag_qa_remote_synced_at',payloadObj.updatedAt);
+    applyCustomQAState();
+    updateSyncPill('remote',payloadObj);
+    if($('#sync-conflict-banner'))$('#sync-conflict-banner').classList.remove('on');
     const cUrl=(putJson.commit&&putJson.commit.html_url)||('https://github.com/'+GH_OWNER+'/'+GH_REPO+'/commits/'+GH_BRANCH);
-    st.innerHTML='✅ <b>發布成功！</b>（'+esc(now())+'）｜<a href="'+esc(cUrl)+'" target="_blank" rel="noopener">查看 GitHub Commit</a>｜約 30–60 秒後全站自動生效。';
+    st.innerHTML='✅ <b>發布成功！</b>（'+esc(now())+'｜來源：'+getPlatformTag()+'）｜<a href="'+esc(cUrl)+'" target="_blank" rel="noopener">查看 GitHub Commit</a>｜約 30–60 秒後網頁版與所有手機 App（下次開啟或回前景）將自動同步。';
   }catch(err){
     st.innerHTML='<span style="color:var(--bad)">❌ 發布失敗：'+esc(err.message)+'</span>';
   }
@@ -2879,10 +3179,17 @@ function copyTextSafe(txt){
 }
 function fallbackCopy(txt){
   const ta = document.createElement('textarea');
-  ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
-  document.body.appendChild(ta); ta.select();
-  try{ document.execCommand('copy'); }catch(e){}
+  ta.value = txt;
+  ta.setAttribute('readonly','');
+  ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try{ ta.setSelectionRange(0, txt.length); }catch(e){}
+  let ok=false;
+  try{ ok=document.execCommand('copy'); }catch(e){}
   ta.remove();
+  return ok;
 }
 
 function buildAiPrompt(){
@@ -3142,6 +3449,359 @@ if($('#ai-validate-btn')) $('#ai-validate-btn').onclick = validateAiOutput;
   if(urlRole && ROLE_META[urlRole]){ applyRole(urlRole, '網址參數'); return; }
   if(sp.get('mode') === 'doctor' && getRole() === 'viewer'){ applyRole('reviewer', '醫師模式參數'); return; }
   applyRole(getRole());
+})();
+
+
+// ===================== v4.3 雙向同步、管理者五星評等（預設三星）、使用者七種回饋、眾人智慧 =====================
+const USER_FEEDBACK_OPTIONS = [
+  { id: 1, label: '1. 非常同意、學到新知識了' },
+  { id: 2, label: '2. 符合我的情況，問題得到解答' },
+  { id: 3, label: '3. 可以理解，但不是非常了解' },
+  { id: 4, label: '4. 部分符合，但有些解說不同意' },
+  { id: 5, label: '5. 不同意說明的內容' },
+  { id: 6, label: '6. 看不懂說明的內容' },
+  { id: 7, label: '7. 我有其他看法（可自行輸入內容）' },
+];
+
+let SHARED_RATINGS = {};
+let SHARED_FB_STATS = null;
+
+function simpleHash(str){
+  let h = 2166136261;
+  const s = String(str || '').trim().toLowerCase();
+  for(let i = 0; i < s.length; i++){
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(36);
+}
+
+function makeAnswerKey(q, a){
+  if(a && a.card) return 'card:' + (typeof a.card === 'number' ? ('Q' + a.card) : String(a.card));
+  if(a && a.comorbidity && a.comorbidity.name) return 'com:' + a.comorbidity.name;
+  return 'q:' + simpleHash(q || '');
+}
+
+function checkPiiText(txt){
+  const s = String(txt || '');
+  const errs = [];
+  if(/[A-Z][12]\d{8}/i.test(s)) errs.push('疑似包含台灣身分證字號');
+  if(/病歷號\s*[:：]?\s*\d{4,}/.test(s)) errs.push('疑似包含病歷號碼');
+  if(/09\d{2}[-\s]?\d{3}[-\s]?\d{3}/.test(s)) errs.push('疑似包含手機號碼');
+  if(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(s)) errs.push('疑似包含電子郵件地址');
+  return errs;
+}
+
+function localRatings(){
+  try{ return JSON.parse(localStorage.getItem('rag_ratings_local') || '{}'); }catch(e){ return {}; }
+}
+function saveLocalRating(ak, obj){
+  const m = localRatings();
+  m[ak] = obj;
+  try{ localStorage.setItem('rag_ratings_local', JSON.stringify(m)); }catch(e){}
+}
+function getEffectiveRating(ak){
+  const loc = localRatings()[ak];
+  const sh = SHARED_RATINGS[ak];
+  if(loc && (!sh || (loc.updatedAt || '') >= (sh.updatedAt || ''))){
+    return { stars: loc.stars, count: Math.max(1, (sh && sh.count) || 0), avg: loc.stars, isDefault: false, updatedAt: loc.updatedAt };
+  }
+  if(sh && sh.stars >= 1 && sh.stars <= 5){
+    return { stars: sh.stars, count: sh.count || 1, avg: sh.avg || sh.stars, isDefault: false, updatedAt: sh.updatedAt };
+  }
+  return { stars: 3, count: 0, avg: 3, isDefault: true, updatedAt: '' };
+}
+function starsGlyph(n){
+  const k = Math.max(1, Math.min(5, Math.round(n || 3)));
+  return '★'.repeat(k) + '☆'.repeat(5 - k);
+}
+
+function renderManagerRatingHtml(aKey, topicLabel, q){
+  const r = getEffectiveRating(aKey);
+  const pillCls = r.isDefault ? 'rating-pill def' : 'rating-pill';
+  const pillText = r.isDefault
+    ? ('⭐ 管理者評等：' + starsGlyph(3) + ' 3 星（預設三星）')
+    : ('⭐ 管理者評等：' + starsGlyph(r.stars) + ' ' + r.stars + ' 星' + (r.count > 1 ? '（共 ' + r.count + ' 次，平均 ' + r.avg + '）' : '（已評等）'));
+  const btns = [1,2,3,4,5].map(n =>
+    '<button type="button" class="star-btn' + (r.stars === n ? ' on' : '') + '" data-star="' + n + '">' + n + '★</button>'
+  ).join('');
+  return '<div class="mgr-rate-wrap" data-akey="' + esc(aKey) + '" data-topic="' + esc(topicLabel) + '" data-q="' + esc(q) + '">'
+    + '<div class="mgr-rate-head"><span class="' + pillCls + '" data-role="pill">' + pillText + '</span>'
+    + '<span class="reviewer-only" style="font-size:.76rem;color:var(--mut)">管理者可點擊調整星等（未評等皆預設 3 星）</span></div>'
+    + '<div class="star-row reviewer-only">' + btns + '<span class="rate-status" style="font-size:.78rem;color:var(--ok);margin-left:4px"></span></div>'
+    + '</div>';
+}
+
+function renderUserFeedbackHtml(tid, aKey, topicLabel, q, conf){
+  const optsHtml = USER_FEEDBACK_OPTIONS.map(o =>
+    '<button type="button" class="ufb-btn" data-opt="' + o.id + '">' + esc(o.label) + '</button>'
+  ).join('');
+  return '<div class="ufb-box" data-tid="' + esc(tid) + '" data-akey="' + esc(aKey) + '" data-topic="' + esc(topicLabel) + '" data-q="' + esc(q) + '" data-conf="' + (+(conf || 0).toFixed(2)) + '">'
+    + '<div class="ufb-title"><span>💬 這則回答對您的幫助如何？（一般使用者回饋）</span><span style="font-size:.74rem;color:var(--mut)">匿名統計，不收個資</span></div>'
+    + '<div class="ufb-grid">' + optsHtml + '</div>'
+    + '<div class="ufb-other">'
+    + '<textarea class="ufb-text" placeholder="請輸入您的其他看法或建議…"></textarea>'
+    + '<div class="ufb-pii-tip">⚠️ 請勿輸入姓名、電話、Email、身分證字號或病歷號等個人資料。</div>'
+    + '<button type="button" class="btn sm ufb-submit-other">送出我的看法</button>'
+    + '</div>'
+    + '<div class="ufb-msg"></div>'
+    + '</div>';
+}
+
+function submitUserFeedback(box, optId, comment){
+  const msgEl = box.querySelector('.ufb-msg');
+  const txt = String(comment || '').trim();
+  if(optId === 7){
+    if(txt.length < 2){
+      msgEl.className = 'ufb-msg err';
+      msgEl.textContent = '請先輸入您的看法內容再送出。';
+      return;
+    }
+    const pii = checkPiiText(txt);
+    if(pii.length){
+      msgEl.className = 'ufb-msg err';
+      msgEl.textContent = '❌ 已阻擋送出：偵測到' + pii.join('、') + '。為保護隱私，請刪除個人資料後再送出。';
+      return;
+    }
+  }
+  const optObj = USER_FEEDBACK_OPTIONS.find(x => x.id === optId);
+  const rec = {
+    id: 'ufb_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
+    time: now(),
+    platform: getPlatformTag(),
+    answerKey: box.dataset.akey || '',
+    topic: box.dataset.topic || '',
+    question: (box.dataset.q || '').slice(0, 300),
+    option: optId,
+    label: optObj ? optObj.label : ('選項 ' + optId),
+    comment: optId === 7 ? txt.slice(0, 500) : '',
+    conf: Number(box.dataset.conf || 0),
+  };
+  const list = store('user_feedback');
+  list.push(rec);
+  localStorage.setItem('rag_user_feedback', JSON.stringify(list));
+  enqueue({ type: 'user_feedback', data: rec });
+
+  box.querySelectorAll('.ufb-btn').forEach(b => {
+    b.classList.toggle('on', Number(b.dataset.opt) === optId);
+    b.disabled = true;
+  });
+  const oth = box.querySelector('.ufb-other');
+  if(oth) oth.classList.remove('on');
+  msgEl.className = 'ufb-msg ok';
+  msgEl.textContent = '✅ 感謝您的回饋！已記錄「' + rec.label + '」並排入共同資料庫同步。';
+  renderV43Stats();
+}
+
+// Event delegation for Manager 5-star rating & User 7-option feedback
+$('#chat').addEventListener('click', ev => {
+  const sb = ev.target.closest('.star-btn');
+  if(sb){
+    const r = getRole();
+    if(r !== 'reviewer' && r !== 'owner'){
+      alert('僅「審核者」或「擁有者／管理員」角色可調整星等。');
+      return;
+    }
+    const wrap = sb.closest('.mgr-rate-wrap');
+    const stars = Number(sb.dataset.star);
+    const aKey = wrap.dataset.akey;
+    const topic = wrap.dataset.topic || '';
+    const q = wrap.dataset.q || '';
+    const email = (localStorage.getItem('rag_role_email') || ($('#role-email') && $('#role-email').value) || '').trim().toLowerCase();
+    const rec = {
+      id: 'rat_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
+      answerKey: aKey,
+      topic: topic,
+      question: q.slice(0, 300),
+      stars: stars,
+      raterEmail: email,
+      role: r,
+      platform: getPlatformTag(),
+      updatedAt: new Date().toISOString(),
+    };
+    saveLocalRating(aKey, rec);
+    enqueue({ type: 'rating', data: rec });
+
+    wrap.querySelectorAll('.star-btn').forEach(b => b.classList.toggle('on', Number(b.dataset.star) === stars));
+    const pill = wrap.querySelector('[data-role="pill"]');
+    if(pill){
+      pill.className = 'rating-pill';
+      pill.textContent = '⭐ 管理者評等：' + starsGlyph(stars) + ' ' + stars + ' 星（已評等）';
+    }
+    const st = wrap.querySelector('.rate-status');
+    if(st) st.textContent = email ? ('✅ 已評 ' + stars + ' 星並同步') : ('✅ 已評 ' + stars + ' 星（提示：至「設定」填寫管理員 Email 可同步至共同資料庫）');
+    renderV43Stats();
+    return;
+  }
+
+  const fbBtn = ev.target.closest('.ufb-btn');
+  if(fbBtn){
+    const box = fbBtn.closest('.ufb-box');
+    const optId = Number(fbBtn.dataset.opt);
+    if(optId === 7){
+      box.querySelectorAll('.ufb-btn').forEach(b => b.classList.toggle('on', Number(b.dataset.opt) === 7));
+      const oth = box.querySelector('.ufb-other');
+      if(oth){ oth.classList.add('on'); const ta = oth.querySelector('.ufb-text'); if(ta) ta.focus(); }
+      const msgEl = box.querySelector('.ufb-msg'); if(msgEl) msgEl.textContent = '';
+    } else {
+      submitUserFeedback(box, optId, '');
+    }
+    return;
+  }
+
+  const subOth = ev.target.closest('.ufb-submit-other');
+  if(subOth){
+    const box = subOth.closest('.ufb-box');
+    const ta = box.querySelector('.ufb-text');
+    submitUserFeedback(box, 7, ta ? ta.value : '');
+    return;
+  }
+});
+
+// Crowdsourced suggestion entry
+function openCrowdSuggest(){
+  goTab('about');
+  setTimeout(()=>{ const el=$('#crowd-suggest-card'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }, 80);
+}
+if($('#cs-submit')) $('#cs-submit').onclick = ()=>{
+  const cat = $('#cs-cat').value;
+  const title = ($('#cs-title').value || '').trim();
+  const content = ($('#cs-content').value || '').trim();
+  const source = ($('#cs-source').value || '').trim();
+  const msg = $('#cs-msg');
+  if(!title || content.length < 10){
+    msg.innerHTML = '<span style="color:var(--bad)">❌ 請填寫建議問題標題與至少 10 字的補充說明。</span>';
+    return;
+  }
+  const pii = checkPiiText(title + ' ' + content + ' ' + source);
+  if(pii.length){
+    msg.innerHTML = '<span style="color:var(--bad)">❌ 已阻擋送出：偵測到' + esc(pii.join('、')) + '。請勿輸入任何個人資料。</span>';
+    return;
+  }
+  const rec = {
+    id: 'cs_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
+    platform: getPlatformTag(),
+    cat, title, content, source,
+    time: now(),
+  };
+  const arr = store('crowd_suggest'); arr.push(rec);
+  localStorage.setItem('rag_crowd_suggest', JSON.stringify(arr));
+  enqueue({ type: 'crowd_suggest', data: rec });
+  $('#cs-title').value = ''; $('#cs-content').value = ''; $('#cs-source').value = '';
+  msg.innerHTML = '<span style="color:var(--ok)">✅ 已送出建議至共同資料庫「待審核」區！經審核者／醫師核准後，將會同步更新到網頁版與手機 App。</span>';
+};
+
+// Pull shared ratings & feedback stats from Apps Script
+function pullRatingsAndStats(showMsg){
+  if(!dbUrl() || !navigator.onLine) return;
+  jsonp({ action: 'ratings', token: dbToken() }, j => {
+    if(j && j.ok && j.ratings){
+      SHARED_RATINGS = j.ratings;
+      try{ localStorage.setItem('rag_shared_ratings', JSON.stringify(SHARED_RATINGS)); }catch(e){}
+      renderV43Stats();
+      if(showMsg) showSyncToast('✅ 已載入共同資料庫最新評等與統計');
+    }
+  }, ()=>{});
+  jsonp({ action: 'feedback_stats', token: dbToken() }, j => {
+    if(j && j.ok){
+      SHARED_FB_STATS = j;
+      renderV43Stats();
+    }
+  }, ()=>{});
+}
+
+function renderV43Stats(){
+  const fbBox = $('#ufb-stats-box');
+  const rtBox = $('#rating-stats-box');
+  if(fbBox){
+    const localList = store('user_feedback');
+    const counts = {1:0,2:0,3:0,4:0,5:0,6:0,7:0};
+    let total = 0;
+    const others = [];
+    if(SHARED_FB_STATS && SHARED_FB_STATS.counts){
+      for(let i=1;i<=7;i++){ counts[i] += Number(SHARED_FB_STATS.counts[i] || 0); }
+      total += Number(SHARED_FB_STATS.total || 0);
+      (SHARED_FB_STATS.recentOther || []).forEach(x => others.push(x));
+    }
+    localList.forEach(x => {
+      const o = Number(x.option);
+      if(o>=1 && o<=7){ counts[o]++; total++; }
+      if(o===7 && x.comment) others.unshift({ time: x.time, platform: x.platform, topic: x.topic, comment: x.comment });
+    });
+    const rowsHtml = USER_FEEDBACK_OPTIONS.map(o => {
+      const c = counts[o.id] || 0;
+      const pct = total ? Math.round((c / total) * 100) : 0;
+      return '<div class="stat-bar-row"><span>' + esc(o.label) + '</span><div class="stat-track"><div class="stat-fill" style="width:' + pct + '%"></div></div><span><b>' + c + '</b> (' + pct + '%)</span></div>';
+    }).join('');
+    const otherHtml = others.length
+      ? '<div style="margin-top:10px"><b>📝 最新「其他看法」留言（最多顯示 10 筆）：</b>' + others.slice(0,10).map(x =>
+          '<div style="background:#fff;border:1px solid var(--bd);border-radius:7px;padding:6px 8px;margin-top:5px;font-size:.8rem">'
+          + '<span style="color:var(--mut)">[' + esc(x.platform||'Web') + ' ' + esc(x.time||'') + '] ' + esc(x.topic||'') + '</span><div>' + esc(x.comment) + '</div></div>'
+        ).join('') + '</div>'
+      : '';
+    fbBox.innerHTML = '<b>💬 一般使用者回饋統計（總計 ' + total + ' 筆）</b>' + rowsHtml + otherHtml;
+  }
+
+  if(rtBox){
+    const merged = Object.assign({}, SHARED_RATINGS, localRatings());
+    const entries = Object.entries(merged);
+    const low = entries.filter(([,v]) => Number(v.stars) <= 2);
+    const listHtml = entries.length
+      ? entries.slice(0, 15).map(([k, v]) =>
+          '<div style="display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--bd);font-size:.82rem">'
+          + '<span><b>' + esc(v.topic || k) + '</b> ' + esc((v.question || '').slice(0, 40)) + '</span>'
+          + '<span style="white-space:nowrap;font-weight:700;color:' + (v.stars <= 2 ? 'var(--bad)' : '#92400e') + '">' + starsGlyph(v.stars) + ' ' + v.stars + '星</span></div>'
+        ).join('')
+      : '<div style="color:var(--mut);font-size:.84rem;margin-top:4px">目前尚無管理者手動評等紀錄（所有未評等回答皆自動以 <b>★★★☆☆ 3 星</b> 為預設值）。</div>';
+    rtBox.innerHTML = '<b>⭐ 管理者五星評等總覽（已評等 ' + entries.length + ' 題｜未評等預設 3 星' + (low.length ? '｜⚠️ 2 星以下待優化 ' + low.length + ' 題' : '') + '）</b>' + listHtml;
+  }
+}
+
+// Wire conflict banner buttons
+if($('#btn-sync-merge')) $('#btn-sync-merge').onclick = mergeRemoteWithDraft;
+if($('#btn-sync-use-remote')) $('#btn-sync-use-remote').onclick = discardDraftUseRemote;
+
+// Restore cached shared ratings & bind App/Web lifecycle sync listeners
+try{
+  const sr = localStorage.getItem('rag_shared_ratings');
+  if(sr) SHARED_RATINGS = JSON.parse(sr);
+}catch(e){}
+
+(function initV43Lifecycle(){
+  try{
+    const CapApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+    if(CapApp && typeof CapApp.addListener === 'function'){
+      CapApp.addListener('appStateChange', st => {
+        if(st && st.isActive){
+          syncRemoteCustomQA('resume');
+          pullRatingsAndStats(false);
+          schedFlush(300);
+        }
+      });
+      CapApp.addListener('resume', () => {
+        syncRemoteCustomQA('resume');
+        pullRatingsAndStats(false);
+        schedFlush(300);
+      });
+    }
+  }catch(e){}
+  document.addEventListener('visibilitychange', () => {
+    if(document.visibilityState === 'visible'){
+      syncRemoteCustomQA('foreground');
+      pullRatingsAndStats(false);
+    }
+  });
+  window.addEventListener('online', () => {
+    syncRemoteCustomQA('online');
+    pullRatingsAndStats(false);
+    schedFlush(300);
+  });
+  // Hook render() so stats stay fresh when switching to log tab
+  const origRender = window.render;
+  if(typeof origRender === 'function'){
+    window.render = function(){ origRender.apply(this, arguments); renderV43Stats(); };
+  }
+  setTimeout(()=>{ pullRatingsAndStats(false); renderV43Stats(); }, 600);
 })();
 
 load().catch(e=>{$('#lt').textContent='載入失敗：'+e.message;});
