@@ -1,5 +1,8 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>好眠研究室｜AI 睡眠健康代理人 v4.0</title>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>好眠研究室｜AI 睡眠健康代理人 v4.2</title>
 <style>
 :root{--bg:#f4f7f9;--card:#fff;--ink:#1b2631;--mut:#5d6d7e;--ac:#1f618d;--ac2:#e8f2f8;--bd:#dce4ec;--warn:#b7791f;--warnbg:#fef9e7;--bad:#c0392b;--badbg:#fdedec;--ok:#1e8449;--okbg:#eafaf1;--pur:#6c3483;--purbg:#f5eef8}
 *{box-sizing:border-box}
@@ -138,12 +141,134 @@ th{background:#f0f5f9;font-weight:700}
 .btn.sm{padding:5px 10px;font-size:12.5px}
 .gh-steps{background:#f8fafc;border:1px solid var(--bd);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.6;margin:8px 0}
 @media(max-width:640px){header h1{font-size:16px}nav{top:52px;padding:6px 8px}nav button{padding:5px 8px;font-size:13px}.qcards,.qm-grid{grid-template-columns:1fr}}
+
+/* === v4.2 字型放大＋自訂字級＋響應式（App 與網頁完全一致） === */
+:root{
+  --fs-scale:1.12;
+  --pri:var(--ac);
+  --sat:env(safe-area-inset-top,0px);
+  --sab:env(safe-area-inset-bottom,0px);
+  --sal:env(safe-area-inset-left,0px);
+  --sar:env(safe-area-inset-right,0px);
+  --tabbar-h:60px;
+}
+html{font-size:calc(16px * var(--fs-scale));-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
+body{font-size:1rem;line-height:1.7;padding-left:var(--sal);padding-right:var(--sar)}
+header{padding:calc(12px + var(--sat)) calc(16px + var(--sar)) 12px calc(16px + var(--sal));justify-content:space-between}
+header h1{font-size:1.18rem}
+header .sub{font-size:.78rem}
+.hdr-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hdr-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto}
+.badge,.docbadge,.rolebadge{font-size:.75rem;padding:3px 10px;border-radius:99px;font-weight:700}
+.rolebadge{background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.35);cursor:pointer}
+.rolebadge.owner{background:#16a34a;border-color:#86efac}
+.rolebadge.reviewer{background:#7c3aed;border-color:#ddd6fe}
+.rolebadge.editor{background:#d97706;border-color:#fde68a}
+.fs-quick-btn{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.38);border-radius:99px;padding:4px 11px;font-size:.82rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.fs-quick-btn:hover{background:rgba(255,255,255,.3)}
+#fs-popover{position:fixed;top:calc(58px + var(--sat));right:12px;z-index:60;background:#fff;color:var(--ink);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;box-shadow:0 10px 28px rgba(15,23,42,.18);width:min(320px,calc(100vw - 24px));display:none}
+#fs-popover.on{display:block}
+.fs-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.fs-presets button{border:1px solid var(--bd);background:#f8fafc;color:var(--ink);padding:7px 4px;border-radius:8px;cursor:pointer;font-size:.82rem;font-weight:600}
+.fs-presets button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.fs-slider-row{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.82rem;color:var(--mut)}
+.fs-slider-row input[type=range]{flex:1;accent-color:var(--ac)}
+.fs-preview{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:1rem;line-height:1.65}
+nav#tabs{position:static;top:auto}
+nav button{font-size:.9rem;padding:7px 12px}
+nav button.role-hidden{display:none !important}
+.who{font-size:.8rem}
+.catpill{font-size:.74rem}
+.rfbanner{font-size:.92rem}
+.qcard .qt{font-size:.95rem}
+.qcard .qd{font-size:.82rem}
+.chip{font-size:.86rem;padding:6px 12px}
+.btn{font-size:.9rem;padding:9px 14px}
+.btn.sm{font-size:.8rem;padding:6px 11px}
+.card h2{font-size:1.12rem}
+.card p,.card li,.para{font-size:1rem}
+input,select,textarea{font-size:max(16px,0.94rem)}
+.row input{font-size:max(16px,0.98rem)}
+.qm-item .qt{font-size:.98rem}
+.qm-item .qs{font-size:.86rem}
+.qm-field label{font-size:.86rem}
+.qm-bar input,.qm-bar select,.qm-field input,.qm-field select,.qm-field textarea{font-size:max(16px,0.92rem)}
+.com-item .cs{font-size:.9rem}
+.com-item .ca{font-size:.8rem}
+/* AI Helper */
+.ai-card{border:1.5px solid #93c5fd;background:linear-gradient(180deg,#f8fbff,#fff)}
+.ai-platforms{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:10px 0}
+.ai-btn{border:1px solid var(--bd);background:#fff;color:var(--ink);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:700;font-size:.88rem;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .15s}
+.ai-btn:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.08)}
+.ai-btn.grok{border-color:#111827;background:#111827;color:#fff}
+.ai-btn.chatgpt{border-color:#10a37f;background:#ecfdf5;color:#065f46}
+.ai-btn.claude{border-color:#d97706;background:#fffbeb;color:#92400e}
+.ai-btn.gemini{border-color:#2563eb;background:#eff6ff;color:#1e40af}
+.ai-prompt-box{width:100%;min-height:130px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;background:#f8fafc;border:1px solid var(--bd);border-radius:8px;padding:10px;line-height:1.5}
+.ai-check-box{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:.86rem;line-height:1.6}
+.ai-check-box.ok{background:var(--okbg);border:1px solid #a9dfbf;color:#145a32}
+.ai-check-box.warn{background:var(--warnbg);border:1px solid #f9e79f;color:#7d6608}
+.ai-check-box.bad{background:var(--badbg);border:1px solid #f5b7b1;color:#78281f}
+/* Role / Permission UI */
+.role-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;margin:10px 0}
+.role-opt{border:1.5px solid var(--bd);border-radius:10px;padding:10px;background:#fff;cursor:pointer;text-align:left;transition:all .15s}
+.role-opt:hover{border-color:var(--ac);background:var(--ac2)}
+.role-opt.on{border-color:var(--ac);background:var(--ac2);box-shadow:0 0 0 2px rgba(31,97,141,.18)}
+.role-opt .rt{font-weight:700;font-size:.92rem;color:var(--ink)}
+.role-opt .rd{font-size:.78rem;color:var(--mut);margin-top:3px;line-height:1.45}
+.sec-note{background:#f8fafc;border-left:4px solid var(--ac);border-radius:6px;padding:10px 12px;font-size:.84rem;color:#334155;line-height:1.6;margin:10px 0}
+.perm-table{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:8px}
+.perm-table th,.perm-table td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
+.perm-table th{background:#f1f5f9;font-weight:700}
+.owner-only,.reviewer-only,.editor-only{display:none}
+body.role-editor .editor-only{display:block}
+body.role-reviewer .editor-only,body.role-reviewer .reviewer-only{display:block}
+body.role-owner .editor-only,body.role-owner .reviewer-only,body.role-owner .owner-only{display:block}
+/* Responsive Mobile / App Bottom Tabbar (identical on mobile web & iPhone App) */
+#mobile-tabbar{display:none}
+@media(max-width:720px){
+  nav#tabs{display:none}
+  main{padding:10px 10px calc(var(--tabbar-h) + var(--sab) + 18px)}
+  #p-chat.on{padding-bottom:calc(112px + var(--tabbar-h) + var(--sab))}
+  .dock{bottom:calc(var(--tabbar-h) + var(--sab));padding:8px 10px 10px}
+  #mobile-tabbar{display:flex;position:fixed;left:0;right:0;top:auto !important;bottom:0;height:auto;border-bottom:0;z-index:45;min-height:var(--tabbar-h);padding:4px 4px calc(4px + var(--sab));background:rgba(255,255,255,.97);border-top:1px solid var(--bd);box-shadow:0 -2px 10px rgba(0,0,0,.05);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);justify-content:space-around;gap:2px}
+  #mobile-tabbar button{flex:1 1 0;border:0;background:transparent;color:var(--mut);font:inherit;font-size:.72rem;font-weight:600;padding:5px 2px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+  #mobile-tabbar button .ico{font-size:1.15rem;line-height:1}
+  #mobile-tabbar button.on{color:var(--ac);background:var(--ac2)}
+  #mobile-tabbar button.role-hidden{display:none !important}
+  .qcards,.qm-grid{grid-template-columns:1fr}
+}
+
 </style></head><body>
 <header>
-  <div><h1>好眠研究室｜AI 睡眠健康代理人</h1><div class="sub">劉文德醫師演講逐字稿 × 4 大類分流 × 離線免費衛教系統</div></div>
-  <span class="badge">v4.1</span>
-  <span id="modebadge" class="docbadge">🩺 醫師優化模式</span>
+  <div class="hdr-left">
+    <div><h1>好眠研究室｜AI 睡眠健康代理人</h1><div class="sub">劉文德醫師演講逐字稿 × 4 大類分流 × App／網頁同步衛教系統</div></div>
+    <span class="badge">v4.2</span>
+    <span id="modebadge" class="docbadge">🩺 醫師優化模式</span>
+  </div>
+  <div class="hdr-right">
+    <button type="button" id="role-hdr-badge" class="rolebadge" onclick="goTab('about');setTimeout(()=>$('#role-card')?.scrollIntoView({behavior:'smooth'}),80)" title="檢視或切換 Google 帳號權限角色">👤 一般使用者</button>
+    <button type="button" id="fs-toggle-btn" class="fs-quick-btn" onclick="toggleFsPopover()" aria-label="調整字型大小">Aa <span id="fs-hdr-pct">112%</span></button>
+  </div>
 </header>
+<div id="fs-popover" role="dialog" aria-label="快速調整字型大小">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+    <strong style="font-size:.92rem">🔤 字型大小設定</strong>
+    <button type="button" class="btn sec sm" onclick="toggleFsPopover(false)">完成</button>
+  </div>
+  <div class="fs-presets" id="fs-pop-presets">
+    <button type="button" data-fs="0.94">小</button>
+    <button type="button" data-fs="1.12">標準</button>
+    <button type="button" data-fs="1.28">大</button>
+    <button type="button" data-fs="1.45">特大</button>
+  </div>
+  <div class="fs-slider-row">
+    <span>A-</span>
+    <input type="range" id="fs-pop-slider" min="0.90" max="1.60" step="0.05" value="1.12">
+    <span>A+</span>
+    <strong id="fs-pop-val" style="min-width:44px;text-align:right">112%</strong>
+  </div>
+</div>
 <nav id="tabs">
   <button class="on" data-p="chat">💬 問診對話</button>
   <button data-p="assess">📝 自我評估</button>
@@ -156,7 +281,7 @@ th{background:#f0f5f9;font-weight:700}
 </nav>
 
 <main>
-  <div id="load"><div id="lt">正在載入 v4.1 離線知識庫（46 張主題卡＋95 項共病＋405 支影片逐字稿）…</div><div id="bar"><i></i></div></div>
+  <div id="load"><div id="lt">正在載入 v4.2 離線知識庫（46 張主題卡＋95 項共病＋405 支影片逐字稿）…</div><div id="bar"><i></i></div></div>
 
   <!-- 1. 問診對話 -->
   <section id="p-chat" class="pane on">
@@ -302,18 +427,117 @@ th{background:#f0f5f9;font-weight:700}
     </div>
   </section>
 
-  <!-- 6.5 Q&A 管理模式（v4.1 增刪改＋GitHub 雲端發布） -->
+  <!-- 6.5 Q&A 管理模式（v4.2 權限分級＋AI 輔助＋Google 表單送審＋GitHub 發布） -->
   <section id="p-manage" class="pane">
+    <div class="card" id="qm-role-banner" style="background:#f8fafc">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div>
+          <strong id="qm-role-title">🔐 目前權限角色：一般使用者（僅瀏覽）</strong>
+          <div id="qm-role-desc" style="font-size:.84rem;color:var(--mut);margin-top:2px">管理團隊成員請至「ℹ️ 關於與設定」驗證 Google 帳號角色後即可編輯 Q&amp;A、使用 AI 輔助或送審。</div>
+        </div>
+        <button type="button" class="btn sec sm" onclick="goTab('about');setTimeout(()=>$('#role-card')?.scrollIntoView({behavior:'smooth'}),80)">⚙️ 切換／查詢 Google 權限</button>
+      </div>
+    </div>
+
     <div id="qm-draft-bar" class="qm-draft">
       <span id="qm-draft-text">尚有 0 筆變更未發布到網站</span>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button class="btn ok sm" id="qm-pub-top">🚀 立即發布到網站</button>
+        <button class="btn ok sm owner-only" id="qm-pub-top">🚀 立即發布到網站</button>
         <button class="btn sec sm" id="qm-discard">捨棄未發布草稿</button>
       </div>
     </div>
 
-    <div class="card">
-      <h2 style="margin-top:0">🚀 發布到網站（GitHub 雲端同步）</h2>
+    <!-- 🤖 AI 輔助產出 Q&A（Grok / ChatGPT / Claude / Gemini，使用者自有帳號登入） -->
+    <div class="card ai-card editor-only" id="ai-helper-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <h2 style="margin:0">🤖 AI 輔助新增／優化 Q&amp;A（免付費 API，用您自己的 AI 帳號）</h2>
+        <button type="button" class="btn sec sm" id="ai-toggle-btn" onclick="toggleAiHelper()">收合／展開</button>
+      </div>
+      <p style="font-size:.86rem;color:var(--mut);margin:6px 0 10px">
+        本功能<b>不呼叫任何付費 API、不含任何金鑰</b>：系統先幫您組裝符合「好眠研究室」四大類架構與衛教安全規範的提示詞，一鍵複製並開啟您習慣的 AI 平台（由您用自己的帳號登入），再把 AI 產出的 JSON 貼回來自動檢查格式並加入草稿。
+      </p>
+      <div id="ai-helper-body">
+        <div class="qm-grid">
+          <div class="qm-field">
+            <label>1. 產出類型</label>
+            <select id="ai-type">
+              <option value="card">主題卡（核心問答）</option>
+              <option value="comorbidity">第 4 類共病項目（共病→底層睡眠病因）</option>
+            </select>
+          </div>
+          <div class="qm-field">
+            <label>2. 所屬分類</label>
+            <select id="ai-cat">
+              <option value="comisa">1. COMISA（失眠＋OSA）</option>
+              <option value="insomnia">2. 單純失眠</option>
+              <option value="osa">3. 單純 OSA</option>
+              <option value="comorbidity">4. 共病主訴型</option>
+              <option value="testing">檢測與治療</option>
+              <option value="redflag">紅旗警訊</option>
+            </select>
+          </div>
+        </div>
+        <div class="qm-grid">
+          <div class="qm-field">
+            <label>3. 產出筆數</label>
+            <select id="ai-count">
+              <option value="1">單筆精修（1 筆 Q&amp;A）</option>
+              <option value="3">批次擴充（3 筆 Q&amp;A）</option>
+              <option value="5">批次擴充（5 筆 Q&amp;A）</option>
+            </select>
+          </div>
+          <div class="qm-field">
+            <label>4. 主題或病人常見問題 *</label>
+            <input id="ai-topic" placeholder="例：戴陽壓呼吸器還是睡不著怎麼辦？／高血壓難控制與睡眠呼吸中止">
+          </div>
+        </div>
+        <div class="qm-field">
+          <label>5. 醫師筆記／演講重點／想補充的參考資料（選填，請勿輸入病患個資）</label>
+          <textarea id="ai-notes" rows="2" placeholder="可貼上劉醫師演講片段、檢測重點或門診說明方向，讓 AI 依此整理…"></textarea>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <button type="button" class="btn" id="ai-gen-btn">✨ 產生專屬提示詞</button>
+          <button type="button" class="btn sec" id="ai-copy-btn">📋 複製提示詞</button>
+          <span id="ai-copy-msg" style="font-size:.84rem;color:var(--ok);align-self:center"></span>
+        </div>
+        <textarea id="ai-prompt-out" class="ai-prompt-box" readonly placeholder="按「✨ 產生專屬提示詞」後，這裡會出現完整提示詞（含四大類架構、JSON 格式與衛教安全護欄）。"></textarea>
+
+        <div style="margin-top:10px;font-size:.86rem;font-weight:700;color:#154360">步驟 2：一鍵複製提示詞並前往您自己的 AI 帳號</div>
+        <div class="ai-platforms">
+          <button type="button" class="ai-btn grok" onclick="openAiPlatform('grok')">⚡ 複製並開啟 Grok</button>
+          <button type="button" class="ai-btn chatgpt" onclick="openAiPlatform('chatgpt')">💬 複製並開啟 ChatGPT</button>
+          <button type="button" class="ai-btn claude" onclick="openAiPlatform('claude')">🟠 複製並開啟 Claude</button>
+          <button type="button" class="ai-btn gemini" onclick="openAiPlatform('gemini')">🔵 複製並開啟 Gemini</button>
+        </div>
+
+        <div style="margin-top:12px;font-size:.86rem;font-weight:700;color:#154360">步驟 3：把 AI 產出的 JSON 貼回這裡 → 自動驗證格式與安全性 → 加入草稿</div>
+        <div class="qm-field" style="margin-top:6px">
+          <textarea id="ai-paste-in" rows="5" placeholder='直接貼上 AI 回覆的完整內容（含 JSON 區塊即可，系統會自動擷取並檢查欄位與個資安全）'></textarea>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button type="button" class="btn" id="ai-validate-btn">🔍 檢查格式與安全性</button>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:.84rem"><input type="checkbox" id="ai-auto-disclaimer" checked> 若缺少「僅供衛教參考非診斷」聲明自動補上</label>
+        </div>
+        <div id="ai-check-result"></div>
+      </div>
+    </div>
+
+    <!-- Google 團隊送審卡片（編輯者／審核者／擁有者） -->
+    <div class="card editor-only" id="qm-google-submit-card">
+      <h2 style="margin-top:0">📨 Google 帳號團隊維護與審核流程</h2>
+      <p style="font-size:.86rem;color:var(--mut);margin-top:0">
+        <b>編輯者</b>可在下方新增／修改 Q&amp;A 草稿並立即在本機測試，確認後點各筆項目的「📨 透過 Google 表單送審」（需登入 Google 帳號，系統自動驗證 Email 寫入共同資料庫待審）。<b>審核者／擁有者</b>可直接在 Google 試算表審核核准。
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn sec" onclick="openGoogleFormBlank()">📝 開啟 Google 帳號投稿表單</button>
+        <a class="btn sec reviewer-only" style="text-decoration:none;display:inline-flex;align-items:center" href="https://docs.google.com/spreadsheets/d/1h1BfL4lkWA-v8NaDBEx7M66Q_77ViYdBL4rPAIsY6xw/edit" target="_blank" rel="noopener">📊 開啟共同資料庫試算表（審核）</a>
+        <button class="btn sec" id="qm-export-team" onclick="$('#qm-export').click()">⬇️ 匯出草稿 JSON</button>
+        <label class="btn sec" style="cursor:pointer">⬆️ 匯入草稿 JSON<input type="file" id="qm-import-team" accept=".json" style="display:none" onchange="handleImportFile(this)"></label>
+      </div>
+    </div>
+
+    <div class="card owner-only" id="gh-publish-card">
+      <h2 style="margin-top:0">🚀 發布到網站（擁有者限定｜GitHub 雲端同步）</h2>
       <p style="font-size:13px;color:var(--mut);margin-top:0">
         所有在下方新增、修改或停用的 Q&amp;A 都會<b>立刻在你這台裝置生效</b>（可馬上切回「💬 問診對話」測試）。確認滿意後，按「🚀 發布到網站」即可同步更新到 <code>lion5835/haomian-rag</code>（<code>main</code> 分支 <code>qa_custom.json</code>），所有使用者打開網頁就會自動載入最新版本。一般訪客沒有你的 Token 無法修改公開網站。
       </p>
@@ -415,6 +639,7 @@ th{background:#f0f5f9;font-weight:700}
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn" id="qm-save">💾 儲存並立即在本機生效</button>
+        <button type="button" class="btn sec" id="qm-send-to-ai">🤖 帶入 AI 輔助撰寫／潤飾</button>
         <button class="btn sec" id="qm-cancel">取消</button>
       </div>
     </div>
@@ -446,6 +671,89 @@ th{background:#f0f5f9;font-weight:700}
 
   <!-- 7. 關於與設定 -->
   <section id="p-about" class="pane">
+    <div class="card" id="font-card">
+      <h2>🔤 字型大小設定（App 與網頁同步記住）</h2>
+      <p style="font-size:.88rem;color:var(--mut);margin-top:0">v4.2 預設字體已比舊版放大（112%，約 18px），您也可依閱讀習慣自由調整，設定會自動儲存在這台裝置。</p>
+      <div class="fs-presets" id="fs-about-presets">
+        <button type="button" data-fs="0.94">小（94%）</button>
+        <button type="button" data-fs="1.12">標準加大（112%）</button>
+        <button type="button" data-fs="1.28">大（128%）</button>
+        <button type="button" data-fs="1.45">特大（145%）</button>
+      </div>
+      <div class="fs-slider-row">
+        <span>縮小</span>
+        <input type="range" id="fs-about-slider" min="0.90" max="1.60" step="0.05" value="1.12">
+        <span>放大</span>
+        <strong id="fs-about-val" style="min-width:48px;text-align:right">112%</strong>
+        <button type="button" class="btn sec sm" onclick="setFontScale(1.12)">重設預設</button>
+      </div>
+      <div class="fs-preview">
+        <b>即時預覽：</b>吃安眠藥還是半夜醒來，除了單純失眠，也要留意是否合併睡眠呼吸中止（COMISA）。※ 本系統內容僅供健康衛教參考，非醫療診斷。
+      </div>
+    </div>
+
+    <div class="card" id="role-card">
+      <h2>🔐 Google 帳號與分級權限管理</h2>
+      <p style="font-size:.88rem;color:var(--mut);margin-top:0">
+        本系統透過 <b>Google 帳號</b>進行團隊維護與審核。輸入您的 Google 電子郵件可向共同資料庫查詢授權角色，或切換本機介面視角。
+      </p>
+      <div class="qm-bar">
+        <input id="role-email" type="email" placeholder="輸入您的 Google 電子郵件（例：doctor@example.com）">
+        <button type="button" class="btn" id="role-check-btn">🔎 向 Google 共同資料庫查詢角色</button>
+      </div>
+      <div id="role-status" style="font-size:.84rem;color:var(--mut);margin-bottom:8px"></div>
+
+      <div style="font-size:.86rem;font-weight:700;margin-top:6px">介面角色切換（依您的職責顯示對應工具）：</div>
+      <div class="role-grid" id="role-grid">
+        <button type="button" class="role-opt" data-role="viewer">
+          <div class="rt">👤 一般使用者（預設）</div>
+          <div class="rd">問診對話、自我評估、檢測治療指南、字級設定。介面最清爽。</div>
+        </button>
+        <button type="button" class="role-opt" data-role="editor">
+          <div class="rt">✏️ 編輯者（維護團隊）</div>
+          <div class="rd">解鎖 Q&amp;A 管理、AI 輔助產出、本機草稿測試、Google 登入表單送審。</div>
+        </button>
+        <button type="button" class="role-opt" data-role="reviewer">
+          <div class="rt">🩺 審核者（醫師／研究員）</div>
+          <div class="rd">編輯者權限＋醫師優化模式（診斷／知識缺口）＋試算表審核入口。</div>
+        </button>
+        <button type="button" class="role-opt" data-role="owner">
+          <div class="rt">👑 擁有者／管理員（劉醫師）</div>
+          <div class="rd">完整權限：成員權限管理、核准發布、GitHub 網站正式版同步。</div>
+        </button>
+      </div>
+
+      <div class="sec-note">
+        <b>🛡️ 安全邊界透明說明（重要）：</b><br>
+        • <b>前端介面（靜態網頁／離線 App）</b>：此處的角色切換僅負責控制畫面顯示與工作流程引導，<b>並非加密鎖</b>。<br>
+        • <b>真正強制執行的伺服器端權限</b>：<br>
+        &nbsp;&nbsp;1. <b>投稿身分驗證</b>：Google 表單強制「收集已驗證的 Google 電子郵件」，匿名 POST 已在 Apps Script 端被拒絕。<br>
+        &nbsp;&nbsp;2. <b>審核與成員管理</b>：由 Google 試算表「保護工作表與範圍」強制控制（僅擁有者可改 <code>權限名單</code>，僅審核者／擁有者可改 <code>審核＝核准</code>）。<br>
+        &nbsp;&nbsp;3. <b>正式網站發布</b>：由 GitHub Repository 寫入權限（擁有者專屬 Fine-Grained Token）在 GitHub 伺服器端強制驗證。
+      </div>
+
+      <details style="margin-top:8px">
+        <summary style="cursor:pointer;font-size:.86rem;font-weight:700;color:var(--ac)">📋 檢視四級權限對照表與 Google 端強制機制</summary>
+        <div style="overflow-x:auto">
+          <table class="perm-table">
+            <thead><tr><th>角色</th><th>問答／自評</th><th>AI 輔助＋草稿＋表單送審</th><th>審核核准</th><th>正式發布／管成員</th><th>伺服器端強制依據</th></tr></thead>
+            <tbody>
+              <tr><td><b>一般使用者</b></td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>無試算表／GitHub 權限；Apps Script 拒匿名寫入</td></tr>
+              <tr><td><b>編輯者</b></td><td>✅</td><td>✅</td><td>❌</td><td>❌</td><td>Google 表單已驗證 Email＋<code>權限名單</code></td></tr>
+              <tr><td><b>審核者</b></td><td>✅</td><td>✅</td><td>✅</td><td>❌</td><td>試算表保護範圍（僅可改審核欄）＋<code>權限名單</code></td></tr>
+              <tr><td><b>擁有者</b></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>試算表擁有權＋Apps Script 部署權＋GitHub Token</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <div class="owner-only" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--bd)">
+        <strong style="font-size:.9rem">👑 擁有者專屬：團隊成員權限維護</strong>
+        <p style="font-size:.84rem;color:var(--mut);margin:4px 0 8px">成員的新增、調整角色或停權，請在 Google 共同資料庫試算表的 <code>權限名單</code> 分頁進行（受 Google 試算表保護，只有擁有者可寫入）。</p>
+        <a class="btn sec sm" style="text-decoration:none;display:inline-flex;align-items:center" href="https://docs.google.com/spreadsheets/d/1h1BfL4lkWA-v8NaDBEx7M66Q_77ViYdBL4rPAIsY6xw/edit" target="_blank" rel="noopener">📊 開啟 Google 試算表管理權限名單</a>
+      </div>
+    </div>
+
     <div class="card">
       <h2>ℹ️ 系統模式與問診設定</h2>
       <div style="display:flex;flex-direction:column;gap:10px;font-size:14px">
@@ -495,11 +803,13 @@ th{background:#f0f5f9;font-weight:700}
   </div>
 </div>
 
+<nav id="mobile-tabbar" aria-label="主要導覽"><button type="button" class="on" data-p="chat"><span class="ico">💬</span><span>問診</span></button><button type="button" data-p="assess"><span class="ico">📝</span><span>自評</span></button><button type="button" data-p="guide"><span class="ico">🩺</span><span>指南</span></button><button type="button" data-p="manage"><span class="ico">✏️</span><span>管理</span></button><button type="button" data-p="about"><span class="ico">⚙️</span><span>設定</span></button></nav>
+<script src="./fflate.js"></script>
 <script src="./kb_p1.js"></script>
 <script src="./kb_p2.js"></script>
 <script src="./kb_p3.js"></script>
 <script>
-const VER='v4.1';
+const VER='v4.2';
 const SHARED_DB_DEFAULT="https://script.google.com/macros/s/AKfycbx-UKEPqqCOwGc3QD4itZhkhQyf_u9HlJkqZP0p4YbyguQ2hRqasIbODiWZyMsvb96zyA/exec";
 const SHARED_TOKEN_DEFAULT="haomian-2026";
 const FORM_URL_FALLBACK="https://docs.google.com/forms/d/e/1FAIpQLSfPSw7l7y_t4VWduyzFPfPHrl0j7xVxP1Xk_xUQyx0JusBGYg/viewform";
@@ -1681,7 +1991,7 @@ function addD(h,cat){const d=document.createElement('div');d.className='msg d';
   $('#chat').appendChild(d);d.scrollIntoView({behavior:'smooth',block:'start'});return d;}
 
 function welcome(){
-  const h='<div class="para">你好，我是好眠研究室的 <b>AI 睡眠健康代理人（v4.1）</b>。我們把睡眠困擾整合為四大類，你可以點下方最接近的情境，或直接打字提問，也可以先做「📝 自我評估」精準分流：</div>'
+  const h='<div class="para">你好，我是好眠研究室的 <b>AI 睡眠健康代理人（v4.2）</b>。我們把睡眠困擾整合為四大類，你可以點下方最接近的情境，或直接打字提問，也可以先做「📝 自我評估」精準分流：</div>'
     +'<div class="qcards">'
     +'<button class="qcard" data-q="我同時有失眠又會打呼，吃安眠藥半夜還是醒，該先治哪一個？"><div class="qt">1. 🔄 COMISA（兩者都有）</div><div class="qd">睡不著、半夜易醒，又合併打鼾／口乾／夜尿，或吃安眠藥仍醒</div></button>'
     +'<button class="qcard" data-q="我躺很久睡不著、腦袋停不下來，不想只靠安眠藥，CBT-I 怎麼做？"><div class="qt">2. 🌙 單純失眠</div><div class="qd">入睡困難、淺眠早醒、焦慮、安眠藥減藥與 CBT-I</div></button>'
@@ -1950,8 +2260,8 @@ window.addEventListener('online',()=>schedFlush(500));
 // Boot
 async function load(){
   const bin=Uint8Array.from(atob(KBGZ),c=>c.charCodeAt(0));
-  if(!('DecompressionStream' in window)){$('#lt').textContent='請使用新版 Chrome / Edge / Safari / Firefox 開啟。';return;}
-  const txt=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  if(!('DecompressionStream' in window) && typeof fflate==='undefined'){$('#lt').textContent='此裝置無法解壓縮離線知識庫，請使用新版瀏覽器。';return;}
+  const txt=('DecompressionStream' in window)?await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder('utf-8').decode(fflate.gunzipSync(bin));
   D=JSON.parse(txt);D.concepts=CONCEPTS.concepts;D.topics=CONCEPTS.topics;D.anchors=CONCEPTS.anchors||null;
   E=new RAG.Engine(D);$('#lt').textContent='建立離線檢索索引…';
   await E.build(p=>{$('#bar i').style.width=(p*100|0)+'%';});
@@ -2178,7 +2488,7 @@ function renderQAManager(){
         :(x._disabled
           ?'<button class="btn ok sm" onclick="qmRestore(\''+qid+'\')">↩️ 還原啟用</button>'
           :'<button class="btn danger sm" onclick="qmDisable(\''+qid+'\')">🗑️ 停用（刪除）</button>'))
-      +(!x._custom&&x._edited?'<button class="btn sec sm" onclick="qmRestore(\''+qid+'\')">↩️ 還原預設</button>':'');
+      +(!x._custom&&x._edited?'<button class="btn sec sm" onclick="qmRestore(\''+qid+'\')">↩️ 還原預設</button>':'')+((x._custom||x._edited)?'<button class="btn sec sm" onclick="qmSubmitToGoogleForm(\''+qid+'\')">📨 透過 Google 表單送審</button>':'');
     return '<div class="qm-item'+(x._disabled?' disabled':'')+'">'
       +'<div class="qh"><span class="qt">'+esc(x.id+'｜'+x.title)+'</span><span style="display:flex;gap:4px;flex-wrap:wrap;align-items:center">'+tags+'<span class="catpill '+esc(x.cat)+'">'+esc(catNames[x.cat]||x.cat)+'</span></span></div>'
       +'<div class="qs">'+esc(sub+(x.answer||'').slice(0,115))+((x.answer||'').length>115?'…':'')+'</div>'
@@ -2343,6 +2653,496 @@ async function publishToGitHub(){
 }
 $('#gh-publish').onclick=publishToGitHub;
 $('#qm-pub-top').onclick=publishToGitHub;
+
+
+// ===================== v4.2 字級自訂＋權限分級＋AI 輔助＋跨平台同步 =====================
+
+// 1. 字型大小設定（預設 1.12 = 112%，約 18px）
+const FS_DEFAULT = 1.12;
+function getFontScale(){
+  const v = parseFloat(localStorage.getItem('rag_font_scale') || '');
+  return (isFinite(v) && v >= 0.85 && v <= 1.7) ? v : FS_DEFAULT;
+}
+function setFontScale(scale){
+  const s = Math.max(0.90, Math.min(1.60, Math.round(Number(scale) * 100) / 100));
+  document.documentElement.style.setProperty('--fs-scale', String(s));
+  try{ localStorage.setItem('rag_font_scale', String(s)); }catch(e){}
+  const pct = Math.round(s * 100) + '%';
+  if($('#fs-hdr-pct')) $('#fs-hdr-pct').textContent = pct;
+  if($('#fs-pop-val')) $('#fs-pop-val').textContent = pct;
+  if($('#fs-about-val')) $('#fs-about-val').textContent = pct;
+  if($('#fs-pop-slider')) $('#fs-pop-slider').value = String(s);
+  if($('#fs-about-slider')) $('#fs-about-slider').value = String(s);
+  document.querySelectorAll('#fs-pop-presets button, #fs-about-presets button').forEach(b=>{
+    const bv = parseFloat(b.dataset.fs);
+    b.classList.toggle('on', Math.abs(bv - s) < 0.03);
+  });
+}
+function toggleFsPopover(force){
+  const pop = $('#fs-popover');
+  if(!pop) return;
+  const show = typeof force === 'boolean' ? force : !pop.classList.contains('on');
+  pop.classList.toggle('on', show);
+}
+document.addEventListener('click', e=>{
+  const pop = $('#fs-popover'), btn = $('#fs-toggle-btn');
+  if(pop && pop.classList.contains('on') && !pop.contains(e.target) && (!btn || !btn.contains(e.target))){
+    pop.classList.remove('on');
+  }
+});
+document.querySelectorAll('#fs-pop-presets button, #fs-about-presets button').forEach(b=>{
+  b.addEventListener('click', ()=> setFontScale(parseFloat(b.dataset.fs)));
+});
+if($('#fs-pop-slider')) $('#fs-pop-slider').addEventListener('input', e=> setFontScale(e.target.value));
+if($('#fs-about-slider')) $('#fs-about-slider').addEventListener('input', e=> setFontScale(e.target.value));
+setFontScale(getFontScale());
+
+// 2. 手機底部導覽列與上方分頁雙向同步
+document.querySelectorAll('#mobile-tabbar button').forEach(b=>{
+  b.addEventListener('click', ()=> goTab(b.dataset.p));
+});
+function syncMobileTabbar(){
+  const activeBtn = document.querySelector('#tabs button.on');
+  const activeP = activeBtn ? activeBtn.dataset.p : 'chat';
+  document.querySelectorAll('#mobile-tabbar button').forEach(b=>{
+    b.classList.toggle('on', b.dataset.p === activeP);
+  });
+}
+document.querySelectorAll('#tabs button').forEach(b=>{
+  b.addEventListener('click', ()=> setTimeout(syncMobileTabbar, 0));
+});
+
+// 3. Google 帳號分級權限（viewer / editor / reviewer / owner）
+const ROLE_META = {
+  viewer:   { label:'👤 一般使用者', cls:'', desc:'一般瀏覽與問答模式（僅問診對話、自我評估、檢測與治療指南）。' },
+  editor:   { label:'✏️ 編輯者', cls:'editor', desc:'可新增／修改 Q&A 草稿、使用 AI 輔助產出，並透過 Google 帳號表單送審。' },
+  reviewer: { label:'🩺 審核者', cls:'reviewer', desc:'擁有編輯者權限＋醫師優化模式＋Google 試算表審核核准入口。' },
+  owner:    { label:'👑 擁有者／管理員', cls:'owner', desc:'完整權限：成員權限管理、核准審核、發布 Q&A 到正式網站（需 GitHub Token）。' },
+};
+function getRole(){
+  const r = localStorage.getItem('rag_role') || 'viewer';
+  return ROLE_META[r] ? r : 'viewer';
+}
+function applyRole(role, sourceNote){
+  const r = ROLE_META[role] ? role : 'viewer';
+  try{ localStorage.setItem('rag_role', r); }catch(e){}
+  document.body.classList.remove('role-viewer','role-editor','role-reviewer','role-owner');
+  document.body.classList.add('role-' + r);
+
+  const canEdit = (r === 'editor' || r === 'reviewer' || r === 'owner');
+  const canReview = (r === 'reviewer' || r === 'owner');
+  const setTabVis = (p, vis) => {
+    const t1 = document.querySelector('#tabs button[data-p="'+p+'"]');
+    const t2 = document.querySelector('#mobile-tabbar button[data-p="'+p+'"]');
+    if(t1) t1.classList.toggle('role-hidden', !vis);
+    if(t2) t2.classList.toggle('role-hidden', !vis);
+  };
+  setTabVis('manage', canEdit);
+  setTabVis('gap', canReview);
+  setTabVis('log', canReview);
+  if(canReview){
+    if($('#sw-doc') && !$('#sw-doc').checked){
+      document.body.classList.add('doctor');
+      $('#sw-doc').checked = true;
+    }
+  } else {
+    if(r === 'viewer' && new URLSearchParams(location.search).get('mode') !== 'doctor'){
+      document.body.classList.remove('doctor');
+      if($('#sw-doc')) $('#sw-doc').checked = false;
+    }
+  }
+
+  const meta = ROLE_META[r];
+  const hb = $('#role-hdr-badge');
+  if(hb){
+    hb.textContent = meta.label;
+    hb.className = 'rolebadge ' + meta.cls;
+  }
+  if($('#qm-role-title')) $('#qm-role-title').textContent = '🔐 目前權限角色：' + meta.label;
+  if($('#qm-role-desc')) $('#qm-role-desc').textContent = meta.desc + (sourceNote ? '（' + sourceNote + '）' : '');
+  document.querySelectorAll('#role-grid .role-opt').forEach(b=>{
+    b.classList.toggle('on', b.dataset.role === r);
+  });
+
+  const curPane = document.querySelector('.pane.on');
+  if(curPane){
+    const pid = curPane.id.replace(/^p-/,'');
+    const tb = document.querySelector('#tabs button[data-p="'+pid+'"]');
+    if(tb && tb.classList.contains('role-hidden')) goTab('chat');
+  }
+  syncMobileTabbar();
+}
+
+document.querySelectorAll('#role-grid .role-opt').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    applyRole(b.dataset.role, '本機介面視角切換；實際寫入／發布仍由 Google 與 GitHub 伺服器驗證');
+    if($('#role-status')){
+      $('#role-status').innerHTML = '已切換介面視角為 <b>' + esc(ROLE_META[b.dataset.role].label) + '</b>（提醒：正式送審／核准／發布仍須通過 Google 帳號或 GitHub 伺服器驗證）。';
+    }
+  });
+});
+
+if($('#role-email')) $('#role-email').value = localStorage.getItem('rag_role_email') || '';
+if($('#role-check-btn')) $('#role-check-btn').onclick = ()=>{
+  const email = ($('#role-email').value || '').trim().toLowerCase();
+  const st = $('#role-status');
+  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    st.innerHTML = '<span style="color:var(--bad)">請輸入有效的 Google 電子郵件地址。</span>';
+    return;
+  }
+  try{ localStorage.setItem('rag_role_email', email); }catch(e){}
+  st.textContent = '🔎 正在向 Google 共同資料庫查詢 ' + email + ' 的授權角色…';
+  jsonp({ action:'role', email, token: dbToken() }, j=>{
+    if(j && j.ok && j.role && ROLE_META[j.role]){
+      applyRole(j.role, 'Google 共同資料庫查詢：' + email);
+      st.innerHTML = '<span style="color:var(--ok)">✅ 已從共同資料庫取得角色：<b>' + esc(ROLE_META[j.role].label) + '</b>（' + esc(email) + '）。</span>';
+    } else if(j && j.error === 'action'){
+      st.innerHTML = '<span style="color:var(--warn)">⚠️ 目前部署中的 Apps Script 仍為第 2 版（尚未啟用 <code>權限名單</code> 分頁查詢）。待劉醫師核准升級至 Apps Script v3 後即可自動查核；目前可先使用下方介面角色切換。</span>';
+    } else {
+      applyRole('viewer', '未列於權限名單');
+      st.innerHTML = '<span style="color:var(--mut)">此 Email 目前為「一般使用者」角色（未在共同資料庫 <code>權限名單</code> 啟用）。</span>';
+    }
+  }, err=>{
+    st.innerHTML = '<span style="color:var(--warn)">⚠️ 無法連線至 Google 共同資料庫（' + esc(err) + '），離線時可使用下方本機介面視角切換。</span>';
+  });
+};
+
+function handleImportFile(input){
+  const f = input.files && input.files[0]; if(!f) return;
+  f.text().then(t=>{
+    const obj = normQA(JSON.parse(t));
+    saveDraftQA(obj);
+    $('#gh-status').textContent = '✅ 已匯入 JSON 設定（新增 '+obj.added.length+'、修改 '+Object.keys(obj.edited).length+'、停用 '+obj.deleted.length+'），立即在本機生效。';
+  }).catch(err=>alert('匯入失敗：'+err.message));
+  input.value='';
+}
+
+// 4. Google 表單投稿（強制 Google 帳號登入驗證）
+function openExternalUrl(url){
+  try{
+    const Browser = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser;
+    if(Browser && typeof Browser.open === 'function'){
+      Browser.open({ url });
+      return;
+    }
+  }catch(e){}
+  window.open(url, '_blank', 'noopener');
+}
+function openGoogleFormBlank(){
+  const u = (typeof FORM_CFG !== 'undefined' && FORM_CFG && FORM_CFG.url) ? FORM_CFG.url : FORM_URL_FALLBACK;
+  openExternalUrl(u);
+}
+function qmSubmitToGoogleForm(id){
+  const item = getAllManageItems().find(x=>x.id===id);
+  if(!item){ alert('找不到該筆 Q&A'); return; }
+  const summary = '【'+item.id+'】'+item.title+'\n\n'+item.answer+(item.next?'\n\n建議下一步：'+item.next:'');
+  if(typeof openFormPrefill === 'function'){
+    try{
+      openFormPrefill({
+        id: item.id,
+        q: item.title,
+        a: item.answer + (item.next ? '\n建議下一步：' + item.next : ''),
+        card: '',
+        kw: (item.kw || []).join('、'),
+        url: item.ytUrl || '',
+        ts: '',
+        vt: item.ytTitle || '',
+        action: item._custom ? '新增' : '修改',
+      });
+      return;
+    }catch(e){}
+  }
+  copyTextSafe(summary);
+  alert('已將「'+item.title+'」的內容複製到剪貼簿，接下來將開啟需 Google 帳號登入的投稿表單，請直接貼上送審。');
+  openGoogleFormBlank();
+}
+
+// 5. 🤖 AI 輔助產出 Q&A（Grok / ChatGPT / Claude / Gemini）
+const AI_PLATFORM_URLS = {
+  grok:    { name:'Grok',    url:'https://grok.com/' },
+  chatgpt: { name:'ChatGPT', url:'https://chatgpt.com/' },
+  claude:  { name:'Claude',  url:'https://claude.ai/' },
+  gemini:  { name:'Gemini',  url:'https://gemini.google.com/' },
+};
+let AI_VALIDATED_ITEMS = [];
+
+function toggleAiHelper(){
+  const body = $('#ai-helper-body');
+  if(body) body.style.display = (body.style.display === 'none') ? 'block' : 'none';
+}
+
+function copyTextSafe(txt){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(txt).catch(()=>fallbackCopy(txt));
+  }
+  return Promise.resolve(fallbackCopy(txt));
+}
+function fallbackCopy(txt){
+  const ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  ta.remove();
+}
+
+function buildAiPrompt(){
+  const type = $('#ai-type').value;
+  const cat = type === 'comorbidity' ? 'comorbidity' : $('#ai-cat').value;
+  const count = Number($('#ai-count').value || 1);
+  const topic = ($('#ai-topic').value || '').trim() || '（請填入要新增的睡眠或共病主題）';
+  const notes = ($('#ai-notes').value || '').trim();
+  const fence = String.fromCharCode(96, 96, 96);
+
+  const schemaCard = JSON.stringify({
+    type: 'card',
+    cat: cat,
+    title: '門診病人會問的核心問題或主題標題',
+    questions: ['病人常見問法1', '病人常見問法2', '病人常見問法3'],
+    kw: ['關鍵詞1', '同義詞2', '口語詞3', '英文縮寫4'],
+    answer: '用劉文德醫師門診衛教口吻撰寫，條理清楚、白話易懂，先給結論再分點說明，最後加上：※ 以上內容僅供健康衛教參考，非醫療診斷或處方，若有疑慮請諮詢睡眠專科醫師。',
+    next: '建議下一步（例如：可先完成本系統 ISI 與 STOP-BANG 自評，並預約睡眠中心評估）',
+    ytUrl: '',
+    ytTitle: ''
+  }, null, 2);
+
+  const schemaCom = JSON.stringify({
+    type: 'comorbidity',
+    cat: 'comorbidity',
+    title: '共病名稱或身體主訴（例：頑固型高血壓／夜間磨牙）',
+    sys: '所屬身體系統（例：心血管系統、代謝與內分泌、神經與認知、精神與情緒、口腔顎面與耳鼻喉、泌尿系統、消化系統…）',
+    cause: '指向 1/2/3 底層睡眠病因（例如：3 ＞ 1 表示 OSA 為主、其次 COMISA；或 1 / 2）',
+    ask: '反向追問句（一句自然口語，引導病人回到睡眠品質或打鼾／白天嗜睡評估）',
+    kw: ['共病關鍵詞', '口語說法', '症狀詞'],
+    answer: '說明此共病為何與睡眠呼吸中止（OSA）、失眠或 COMISA 有關，門診衛教口語，最後加上：※ 以上內容僅供健康衛教參考，非醫療診斷或處方，若有疑慮請諮詢睡眠專科醫師。',
+    next: '建議下一步（含檢測或就醫提醒）',
+    ytUrl: '',
+    ytTitle: ''
+  }, null, 2);
+
+  const schema = type === 'comorbidity' ? schemaCom : schemaCard;
+  const outRule = count > 1
+    ? '請產出 ' + count + ' 筆不同面向的 Q&A，並以 JSON 陣列 [ ... ] 格式輸出（只輸出純 JSON，可用 ' + fence + 'json 區塊包住）。'
+    : '請產出 1 筆高品質 Q&A，並以單一 JSON 物件 { ... } 格式輸出（只輸出純 JSON，可用 ' + fence + 'json 區塊包住）。';
+
+  const prompt = [
+    '你正在協助劉文德醫師「好眠研究室｜AI 睡眠健康代理人」管理團隊撰寫繁體中文（台灣醫療用語）衛教 Q&A。',
+    '',
+    '【四大類分流架構（請嚴格對齊）】',
+    '1. comisa：COMISA（同時有失眠與睡眠呼吸中止症，ISI ≥ 8 且 STOP-BANG ≥ 3）',
+    '2. insomnia：單純失眠（入睡困難、淺眠、早醒、認知行為治療 CBT-I 與用藥衛教）',
+    '3. osa：單純 OSA（打鼾、呼吸中止、缺氧、白天嗜睡、陽壓呼吸器 CPAP、居家／醫院 PSG、止鼾牙套）',
+    '4. comorbidity：以各種身體共病為主訴，但底層原因來自第 1～3 類睡眠障礙',
+    '（其他合法分類代碼：testing 檢測與治療、redflag 紅旗警訊）',
+    '',
+    '【撰寫與安全規範（務必遵守）】',
+    '- 使用台灣門診親切、專業、白話的衛教口吻，避免過度艱澀或誇大療效。',
+    '- 嚴格禁止包含任何病患姓名、身分證字號、電話、病歷號等個人隱私資料。',
+    '- 嚴格禁止指示病人自行停藥、減藥或更改處方；遇胸痛、嚴重喘促、開車打瞌睡、自殺意念等紅旗警訊須提醒立即就醫。',
+    '- 每筆 answer 結尾必須註明：「※ 以上內容僅供健康衛教參考，非醫療診斷或處方，若有疑慮請諮詢睡眠專科醫師。」',
+    '',
+    '【本次維護主題】' + topic,
+    notes ? ('【團隊補充重點／參考筆記】\n' + notes) : '',
+    '',
+    '【輸出格式要求】' + outRule,
+    '欄位結構範本如下（請勿新增未定義的亂碼欄位，cat 必須為 comisa / insomnia / osa / comorbidity / testing / redflag 之一）：',
+    fence + 'json',
+    schema,
+    fence,
+  ].filter(Boolean).join('\n');
+
+  $('#ai-prompt-out').value = prompt;
+  return prompt;
+}
+
+if($('#ai-gen-btn')) $('#ai-gen-btn').onclick = ()=>{
+  buildAiPrompt();
+  $('#ai-copy-msg').textContent = '✅ 已產生提示詞，點下方任一 AI 平台即可自動複製並開啟。';
+};
+if($('#ai-copy-btn')) $('#ai-copy-btn').onclick = ()=>{
+  const p = ($('#ai-prompt-out').value || '').trim() || buildAiPrompt();
+  copyTextSafe(p).then(()=>{
+    $('#ai-copy-msg').textContent = '✅ 提示詞已複製到剪貼簿！';
+  });
+};
+function openAiPlatform(key){
+  const info = AI_PLATFORM_URLS[key];
+  if(!info) return;
+  const p = ($('#ai-prompt-out').value || '').trim() || buildAiPrompt();
+  copyTextSafe(p).then(()=>{
+    $('#ai-copy-msg').textContent = '✅ 已複製提示詞，正在開啟 ' + info.name + '（請用您的帳號登入並貼上）…';
+    openExternalUrl(info.url);
+  });
+}
+
+if($('#qm-send-to-ai')) $('#qm-send-to-ai').onclick = ()=>{
+  $('#ai-type').value = $('#qm-type').value;
+  $('#ai-cat').value = $('#qm-cat').value;
+  $('#ai-count').value = '1';
+  $('#ai-topic').value = ($('#qm-title').value || '').trim();
+  const existingAns = ($('#qm-answer').value || '').trim();
+  $('#ai-notes').value = existingAns ? ('請協助潤飾、補充常見問法與關鍵詞。現有內容：\n' + existingAns) : '';
+  if($('#ai-helper-body')) $('#ai-helper-body').style.display = 'block';
+  buildAiPrompt();
+  $('#ai-helper-card').scrollIntoView({ behavior:'smooth', block:'start' });
+};
+
+const VALID_CATS = new Set(['comisa','insomnia','osa','comorbidity','testing','redflag']);
+const DISCLAIMER_TEXT = '※ 以上內容僅供健康衛教參考，非醫療診斷或處方，若有疑慮請諮詢睡眠專科醫師。';
+
+function extractJsonText(raw){
+  const s = (raw || '').trim();
+  if(!s) throw new Error('請先貼上 AI 產出的內容');
+  const fenceRe = new RegExp(String.fromCharCode(96,96,96) + '(?:json)?\s*([\s\S]*?)' + String.fromCharCode(96,96,96), 'i');
+  const fence = s.match(fenceRe);
+  if(fence && fence[1]) return fence[1].trim();
+  const firstArr = s.indexOf('['), firstObj = s.indexOf('{');
+  if(firstArr >= 0 && (firstObj < 0 || firstArr < firstObj)){
+    const lastArr = s.lastIndexOf(']');
+    if(lastArr > firstArr) return s.slice(firstArr, lastArr + 1);
+  }
+  if(firstObj >= 0){
+    const lastObj = s.lastIndexOf('}');
+    if(lastObj > firstObj) return s.slice(firstObj, lastObj + 1);
+  }
+  return s;
+}
+
+function validateAiOutput(){
+  const raw = ($('#ai-paste-in').value || '').trim();
+  const box = $('#ai-check-result');
+  AI_VALIDATED_ITEMS = [];
+  let parsed;
+  try{
+    parsed = JSON.parse(extractJsonText(raw));
+  }catch(e){
+    box.innerHTML = '<div class="ai-check-box bad">❌ <b>JSON 格式解析失敗</b>：' + esc(e.message) + '<br>請確認已完整複製 AI 產出的 JSON 區塊（開頭為 <code>{</code> 或 <code>[</code>）。</div>';
+    return;
+  }
+  const arr = Array.isArray(parsed) ? parsed : [parsed];
+  if(!arr.length){
+    box.innerHTML = '<div class="ai-check-box bad">❌ JSON 陣列為空，沒有可匯入的項目。</div>';
+    return;
+  }
+  const existingTitles = new Set((typeof getAllManageItems === 'function' ? getAllManageItems() : []).map(x=>(x.title||'').trim()));
+  const autoDisc = $('#ai-auto-disclaimer') && $('#ai-auto-disclaimer').checked;
+  const errors = [], warnings = [], valid = [];
+
+  arr.forEach((item, idx)=>{
+    const tag = '第 ' + (idx + 1) + ' 筆';
+    if(!item || typeof item !== 'object'){ errors.push(tag + '：不是有效的物件'); return; }
+    const type = (item.type === 'comorbidity') ? 'comorbidity' : 'card';
+    const cat = type === 'comorbidity' ? 'comorbidity' : String(item.cat || $('#ai-cat').value || 'comisa').trim();
+    const title = String(item.title || '').trim();
+    let answer = String(item.answer || '').trim();
+    if(!VALID_CATS.has(cat)) errors.push(tag + '：分類 cat「' + cat + '」不合法');
+    if(!title) errors.push(tag + '：缺少 title（標題／主要問題）');
+    if(!answer || answer.length < 15) errors.push(tag + '：answer（回答內容）空白或過短');
+
+    const fullText = title + ' ' + answer + ' ' + (item.next || '');
+    if(/[A-Z][12]\d{8}/.test(fullText)) errors.push(tag + '：疑似包含台灣身分證字號，已阻擋匯入！');
+    if(/09\d{2}-?\d{3}-?\d{3}/.test(fullText)) warnings.push(tag + '：偵測到疑似手機號碼，請確認非病患個人電話。');
+    if(/病歷號\s*[:：]?\s*\d{4,}/.test(fullText)) errors.push(tag + '：疑似包含病歷號碼，已阻擋匯入！');
+
+    if(answer && !/(僅供.*衛教|非.*診斷|參考)/.test(answer)){
+      if(autoDisc){
+        answer = answer + '\n\n' + DISCLAIMER_TEXT;
+        warnings.push(tag + '：原回覆缺少衛教免責聲明，已自動補上標準提醒。');
+      } else {
+        warnings.push(tag + '：建議在回答結尾加上「僅供健康衛教參考，非醫療診斷」。');
+      }
+    }
+    if(title && existingTitles.has(title)){
+      warnings.push(tag + '：「' + title + '」與現有知識庫標題相同，請確認是否重複。');
+    }
+
+    const kw = Array.isArray(item.kw) ? item.kw.map(x=>String(x).trim()).filter(Boolean) : RAG.splitKw(String(item.kw || ''));
+    const questions = Array.isArray(item.questions) ? item.questions.map(x=>String(x).trim()).filter(Boolean) : [];
+    valid.push({
+      type, cat, title, questions, kw, answer,
+      next: String(item.next || '').trim(),
+      ytUrl: String(item.ytUrl || '').trim(),
+      ytTitle: String(item.ytTitle || '').trim(),
+      sys: type === 'comorbidity' ? (String(item.sys || '').trim() || '其他自訂系統') : undefined,
+      cause: type === 'comorbidity' ? (String(item.cause || '').trim() || '3 ＞ 1') : undefined,
+      ask: type === 'comorbidity' ? String(item.ask || '').trim() : undefined,
+    });
+  });
+
+  if(errors.length){
+    box.innerHTML = '<div class="ai-check-box bad">❌ <b>格式或安全檢查未通過（已阻擋匯入）：</b><ul>' + errors.map(e=>'<li>'+esc(e)+'</li>').join('') + '</ul></div>';
+    return;
+  }
+  AI_VALIDATED_ITEMS = valid;
+  const warnHtml = warnings.length ? '<div style="margin-top:6px;color:#7d6608">⚠️ 注意事項：<ul>' + warnings.map(w=>'<li>'+esc(w)+'</li>').join('') + '</ul></div>' : '';
+  const prevHtml = valid.map((x,i)=>'<div style="background:#fff;border:1px solid var(--bd);border-radius:8px;padding:8px 10px;margin-top:6px">'
+    +'<b>#'+(i+1)+' ['+esc(x.cat)+'] '+esc(x.title)+'</b>'
+    +'<div style="font-size:.82rem;color:var(--mut);margin-top:3px">'+esc(x.answer.slice(0,130))+(x.answer.length>130?'…':'')+'</div></div>').join('');
+  box.innerHTML = '<div class="ai-check-box '+(warnings.length?'warn':'ok')+'">'
+    +'✅ <b>格式與安全檢查通過！共 '+valid.length+' 筆可匯入草稿</b>'
+    + warnHtml + prevHtml
+    +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'
+    + (valid.length === 1 ? '<button type="button" class="btn sec" onclick="importAiToForm()">📝 帶入下方編輯表單微調</button>' : '')
+    +'<button type="button" class="btn ok" onclick="importAiToDraft()">✅ 直接加入本機草稿（'+valid.length+' 筆）</button>'
+    +'</div></div>';
+}
+
+function importAiToForm(){
+  if(!AI_VALIDATED_ITEMS.length) return;
+  const x = AI_VALIDATED_ITEMS[0];
+  openQMForm('new');
+  $('#qm-type').value = x.type;
+  syncFormTypeUI();
+  $('#qm-cat').value = x.cat;
+  $('#qm-title').value = x.title;
+  $('#qm-questions').value = (x.questions || []).join('\n');
+  $('#qm-kw').value = (x.kw || []).join('、');
+  $('#qm-answer').value = x.answer;
+  $('#qm-next').value = x.next || '';
+  $('#qm-yturl').value = x.ytUrl || '';
+  $('#qm-yttitle').value = x.ytTitle || '';
+  if(x.type === 'comorbidity'){
+    $('#qm-sys-custom').value = x.sys || '';
+    $('#qm-cause').value = x.cause || '';
+    $('#qm-ask').value = x.ask || '';
+  }
+  $('#qm-form-card').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function importAiToDraft(){
+  if(!AI_VALIDATED_ITEMS.length) return;
+  const q = normQA(JSON.parse(JSON.stringify(ACTIVE_QA)));
+  const baseTs = Date.now();
+  AI_VALIDATED_ITEMS.forEach((x, idx)=>{
+    const item = Object.assign({}, x);
+    item.id = (item.type === 'comorbidity' ? 'CM_AI' : 'AI') + (baseTs + idx).toString(36).toUpperCase();
+    q.added.push(item);
+  });
+  saveDraftQA(q);
+  $('#ai-check-result').innerHTML = '<div class="ai-check-box ok">✅ 已將 <b>'+AI_VALIDATED_ITEMS.length+' 筆</b> AI 輔助產出的 Q&amp;A 加入本機草稿並立即生效！您可切回「💬 問診對話」測試，或於下方清單按「📨 透過 Google 表單送審」。</div>';
+  $('#ai-paste-in').value = '';
+  AI_VALIDATED_ITEMS = [];
+}
+
+if($('#ai-validate-btn')) $('#ai-validate-btn').onclick = validateAiOutput;
+
+// 6. Capacitor 原生 App 漸進增強（不改變任何內容與功能）
+(function initCapacitorHooks(){
+  const Cap = window.Capacitor;
+  if(!Cap || typeof Cap.isNativePlatform !== 'function' || !Cap.isNativePlatform()) return;
+  document.body.classList.add('haomian-app');
+  const StatusBar = Cap.Plugins && Cap.Plugins.StatusBar;
+  if(StatusBar && StatusBar.setStyle) StatusBar.setStyle({ style:'LIGHT' }).catch(()=>{});
+  const Splash = Cap.Plugins && Cap.Plugins.SplashScreen;
+  if(Splash && Splash.hide) setTimeout(()=> Splash.hide().catch(()=>{}), 400);
+})();
+
+(function initRole(){
+  const sp = new URLSearchParams(location.search);
+  const urlRole = sp.get('role');
+  if(urlRole && ROLE_META[urlRole]){ applyRole(urlRole, '網址參數'); return; }
+  if(sp.get('mode') === 'doctor' && getRole() === 'viewer'){ applyRole('reviewer', '醫師模式參數'); return; }
+  applyRole(getRole());
+})();
 
 load().catch(e=>{$('#lt').textContent='載入失敗：'+e.message;});
 </script></body></html>
