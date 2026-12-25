@@ -2,7 +2,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
-<title>好眠研究室｜AI 睡眠健康代理人 v4.3</title>
+<title>好眠研究室｜AI 睡眠健康代理人 v4.4</title>
 <style>
 :root{--bg:#f4f7f9;--card:#fff;--ink:#1b2631;--mut:#5d6d7e;--ac:#1f618d;--ac2:#e8f2f8;--bd:#dce4ec;--warn:#b7791f;--warnbg:#fef9e7;--bad:#c0392b;--badbg:#fdedec;--ok:#1e8449;--okbg:#eafaf1;--pur:#6c3483;--purbg:#f5eef8}
 *{box-sizing:border-box}
@@ -221,6 +221,8 @@ input,select,textarea{font-size:max(16px,0.94rem)}
 .perm-table th,.perm-table td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
 .perm-table th{background:#f1f5f9;font-weight:700}
 .owner-only,.reviewer-only,.editor-only{display:none}
+label.reviewer-only{display:none!important}
+body.role-reviewer label.reviewer-only,body.role-owner label.reviewer-only{display:flex!important}
 body.role-editor .editor-only{display:block}
 body.role-reviewer .editor-only,body.role-reviewer .reviewer-only{display:block}
 body.role-owner .editor-only,body.role-owner .reviewer-only,body.role-owner .owner-only{display:block}
@@ -285,15 +287,23 @@ body.role-reviewer .star-row.reviewer-only,body.role-owner .star-row.reviewer-on
 .crowd-card{border:1.5px solid #bae6fd;background:#f0f9ff}
 .sync-pill{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;padding:3px 9px;border-radius:99px;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;font-weight:600}
 
+
+/* === v4.4 Google 登入認證 === */
+.auth-box{border:1px solid var(--bd);border-radius:10px;padding:10px 12px;background:#f8fafc;margin:8px 0}
+.auth-mock{background:#fff7ed;border:1.5px dashed #f97316;color:#9a3412;border-radius:9px;padding:8px 10px;font-size:.84rem;margin:6px 0}
+.auth-mock-panel{margin-top:10px;padding:8px 10px;border:1px dashed #f97316;border-radius:9px;background:#fffaf5}
+.gsi-btn{min-height:40px}
+.auth-sim-tag{display:inline-block;background:#ffedd5;color:#9a3412;border:1px solid #fdba74;border-radius:99px;padding:1px 8px;font-size:.74rem;font-weight:700;margin-left:4px}
+
 </style></head><body>
 <header>
   <div class="hdr-left">
-    <div><h1>好眠研究室｜AI 睡眠健康代理人</h1><div class="sub">劉文德醫師演講逐字稿 × 4 大類分流 × App／網頁同步衛教系統</div></div>
-    <span class="badge">v4.3</span>
+    <div><h1>好眠研究室｜AI 睡眠健康代理人</h1><div class="sub">演講逐字稿 × 4 大類分流 × App／網頁同步衛教系統</div></div>
+    <span class="badge">v4.4</span>
     <span id="modebadge" class="docbadge">🩺 醫師優化模式</span>
   </div>
   <div class="hdr-right">
-    <button type="button" id="role-hdr-badge" class="rolebadge" onclick="goTab('about');setTimeout(()=>$('#role-card')?.scrollIntoView({behavior:'smooth'}),80)" title="檢視或切換 Google 帳號權限角色">👤 一般使用者</button>
+    <button type="button" id="role-hdr-badge" class="rolebadge" onclick="goTab('about');setTimeout(()=>$('#role-card')?.scrollIntoView({behavior:'smooth'}),80)" title="Google 帳號登入與權限">👤 一般使用者</button>
     <button type="button" id="fs-toggle-btn" class="fs-quick-btn" onclick="toggleFsPopover()" aria-label="調整字型大小">Aa <span id="fs-hdr-pct">112%</span></button>
   </div>
 </header>
@@ -327,7 +337,7 @@ body.role-reviewer .star-row.reviewer-only,body.role-owner .star-row.reviewer-on
 </nav>
 
 <main>
-  <div id="load"><div id="lt">正在載入 v4.3 離線知識庫（46 張主題卡＋95 項共病＋405 支影片逐字稿）…</div><div id="bar"><i></i></div></div>
+  <div id="load"><div id="lt">正在載入 v4.4 離線知識庫（46 張主題卡＋74 項共病＋405 支影片逐字稿）…</div><div id="bar"><i></i></div></div>
 
   <div id="sync-conflict-banner" class="sync-banner" role="alert">
     <div id="sync-conflict-text">⚠️ 偵測到網站有新版 Q&amp;A，但您本機尚有未發布的草稿。</div>
@@ -355,7 +365,7 @@ body.role-reviewer .star-row.reviewer-only,body.role-owner .star-row.reviewer-on
   <section id="p-assess" class="pane">
     <div class="card">
       <h2>📝 核心分流自我評估（ISI ＋ STOP-BANG）</h2>
-      <p style="color:var(--mut);font-size:13px;margin-top:0">依據劉文德醫師核准切點自動分流：<b>ISI ≥ 8</b> 搭配 <b>STOP-BANG ≥ 3（或 1 分鐘自評 ≥ 5／任一紅旗）</b> → <b>1. COMISA 高風險</b>；僅 ISI ≥ 8 → <b>2. 單純失眠傾向</b>；僅 OSA 切點達標 → <b>3. 單純 OSA 傾向</b>。完成後可一鍵帶入問診對話！</p>
+      <p style="color:var(--mut);font-size:13px;margin-top:0">依據臨床常用切點自動分流：<b>ISI ≥ 8</b> 搭配 <b>STOP-BANG ≥ 3（或 1 分鐘自評 ≥ 5／任一紅旗）</b> → <b>1. COMISA 高風險</b>；僅 ISI ≥ 8 → <b>2. 單純失眠傾向</b>；僅 OSA 切點達標 → <b>3. 單純 OSA 傾向</b>。完成後可一鍵帶入問診對話！</p>
       <h3>第一部分：ISI 失眠嚴重度量表（7 題，0–28 分）</h3>
       <div id="isi-box"></div>
       <h3>第二部分：STOP-BANG 阻塞型睡眠呼吸中止篩檢（8 題，0–8 分）</h3>
@@ -369,7 +379,7 @@ body.role-reviewer .star-row.reviewer-only,body.role-owner .star-row.reviewer-on
 
     <div class="card">
       <h2>⏱️ 睡眠呼吸中止症 1 分鐘風險自評（15 題加權 0–30 分＋3 條紅旗）</h2>
-      <p style="color:var(--mut);font-size:13px;margin-top:0">出自劉文德醫師設計之 <code>scmedtech.com</code> 1 分鐘風險自評：低風險 0–4 分、中風險 5–9 分、高風險 ≥ 10 分或任一紅旗。可與上方核心分流併用，系統自動整合計分。</p>
+      <p style="color:var(--mut);font-size:13px;margin-top:0">出自 <code>scmedtech.com</code> 1 分鐘風險自評：低風險 0–4 分、中風險 5–9 分、高風險 ≥ 10 分或任一紅旗。可與上方核心分流併用，系統自動整合計分。</p>
       <div id="osa1m-box"></div>
       <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
         <button class="btn" id="btn-calc-sa">計算分流結果</button>
@@ -426,10 +436,10 @@ body.role-reviewer .star-row.reviewer-only,body.role-owner .star-row.reviewer-on
     </div>
 
     <div class="card">
-      <h2>🫀 第 4 類「共病主訴 → 底層睡眠病因」對照庫（95 項／15 大系統）</h2>
-      <p style="color:var(--mut);font-size:13px;margin-top:0">全部取自劉文德醫師 491 份演講與影片逐字稿；點任一項目「問醫師這個共病」可直接進入四階段問診。</p>
+      <h2>🫀 第 4 類「共病主訴 → 底層睡眠病因」對照庫（74 項／15 大系統）</h2>
+      <p style="color:var(--mut);font-size:13px;margin-top:0">全部取自演講與影片逐字稿；點任一項目「問醫師這個共病」可直接進入四階段問診。</p>
       <div class="com-filter">
-        <select id="com-sys"><option value="">全部 15 大系統（95 項）</option></select>
+        <select id="com-sys"><option value="">全部 15 大系統（74 項）</option></select>
         <input id="com-q" placeholder="搜尋共病關鍵字（例：高血壓、黎明現象、青光眼、磨牙、氣喘…）" style="flex:1;min-width:220px">
       </div>
       <div id="com-list"></div>
@@ -477,7 +487,7 @@ body.role-reviewer .star-row.reviewer-only,body.role-owner .star-row.reviewer-on
       <p style="font-size:13px;color:var(--mut)">補充內容會立刻在本機生效；按「🔐 送到共同資料庫」會開啟需要 <b>Google 帳號登入</b> 的表單，管理者核准後會自動同步給所有測試者，且之後可永久寫進正式版並重算語意錨點。</p>
       <div class="fgrid">
         <input id="dq" placeholder="問題（例：晚上磨牙戴咬合板就夠了嗎？）">
-        <textarea id="da" rows="4" placeholder="劉醫師補充回答（請勿輸入病人姓名或病歷號）"></textarea>
+        <textarea id="da" rows="4" placeholder="補充回答（請勿輸入病人姓名或病歷號）"></textarea>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
           <select id="dcard"><option value="">（不指定主題卡）</option></select>
           <input id="dkw" placeholder="觸發關鍵字（以頓號分隔）">
@@ -507,7 +517,7 @@ body.role-reviewer .star-row.reviewer-only,body.role-owner .star-row.reviewer-on
           <strong id="qm-role-title">🔐 目前權限角色：一般使用者（僅瀏覽）</strong>
           <div id="qm-role-desc" style="font-size:.84rem;color:var(--mut);margin-top:2px">管理團隊成員請至「ℹ️ 關於與設定」驗證 Google 帳號角色後即可編輯 Q&amp;A、使用 AI 輔助或送審。</div>
         </div>
-        <button type="button" class="btn sec sm" onclick="goTab('about');setTimeout(()=>$('#role-card')?.scrollIntoView({behavior:'smooth'}),80)">⚙️ 切換／查詢 Google 權限</button>
+        <button type="button" class="btn sec sm" onclick="goTab('about');setTimeout(()=>$('#role-card')?.scrollIntoView({behavior:'smooth'}),80)">🔐 Google 帳號登入與權限</button>
       </div>
     </div>
 
@@ -565,7 +575,7 @@ body.role-reviewer .star-row.reviewer-only,body.role-owner .star-row.reviewer-on
         </div>
         <div class="qm-field">
           <label>5. 醫師筆記／演講重點／想補充的參考資料（選填，請勿輸入病患個資）</label>
-          <textarea id="ai-notes" rows="2" placeholder="可貼上劉醫師演講片段、檢測重點或門診說明方向，讓 AI 依此整理…"></textarea>
+          <textarea id="ai-notes" rows="2" placeholder="可貼上演講片段、檢測重點或門診說明方向，讓 AI 依此整理…"></textarea>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
           <button type="button" class="btn" id="ai-gen-btn">✨ 產生專屬提示詞</button>
@@ -614,7 +624,7 @@ body.role-reviewer .star-row.reviewer-only,body.role-owner .star-row.reviewer-on
         所有在下方新增、修改或停用的 Q&amp;A 都會<b>立刻在你這台裝置生效</b>（可馬上切回「💬 問診對話」測試）。確認滿意後，按「🚀 發布到網站」即可同步更新到 <code>lion5835/haomian-rag</code>（<code>main</code> 分支 <code>qa_custom.json</code>），所有使用者打開網頁就會自動載入最新版本。一般訪客沒有你的 Token 無法修改公開網站。
       </p>
       <div class="qm-bar">
-        <input id="gh-token" type="password" autocomplete="off" placeholder="貼上劉醫師的 GitHub Fine-Grained Token（僅存於本機瀏覽器 localStorage）">
+        <input id="gh-token" type="password" autocomplete="off" placeholder="貼上 GitHub Fine-Grained Token（僅存於本機瀏覽器 localStorage）">
         <button class="btn sec sm" id="gh-save-tok">💾 儲存 Token</button>
         <button class="btn sec sm" id="gh-clear-tok">🗑️ 清除 Token</button>
       </div>
@@ -728,7 +738,7 @@ body.role-reviewer .star-row.reviewer-only,body.role-owner .star-row.reviewer-on
           <option value="comisa">1. COMISA</option>
           <option value="insomnia">2. 單純失眠</option>
           <option value="osa">3. 單純 OSA</option>
-          <option value="comorbidity">4. 共病主訴（含 95 項）</option>
+          <option value="comorbidity">4. 共病主訴（含 74 項）</option>
           <option value="testing">檢測與治療</option>
           <option value="redflag">紅旗警訊</option>
           <option value="_custom">✨ 僅看自訂新增</option>
@@ -744,8 +754,8 @@ body.role-reviewer .star-row.reviewer-only,body.role-owner .star-row.reviewer-on
   <!-- 7. 關於與設定 -->
   <section id="p-about" class="pane">
     <div class="card" id="font-card">
-      <h2>🔤 字型大小設定（App 與網頁同步記住）</h2>
-      <p style="font-size:.88rem;color:var(--mut);margin-top:0">v4.3 預設字體已比舊版放大（112%，約 18px），您也可依閱讀習慣自由調整，設定會自動儲存在這台裝置。</p>
+      <h2>🔤 字型大小設定（App 與網頁都會記住）</h2>
+      <p style="font-size:.88rem;color:var(--mut);margin-top:0">v4.4 預設字體已比舊版放大（112%，約 18px），您也可依閱讀習慣自由調整，設定會自動儲存在這台裝置。</p>
       <div class="fs-presets" id="fs-about-presets">
         <button type="button" data-fs="0.94">小（94%）</button>
         <button type="button" data-fs="1.12">標準加大（112%）</button>
@@ -766,7 +776,7 @@ body.role-reviewer .star-row.reviewer-only,body.role-owner .star-row.reviewer-on
 
     <div class="card crowd-card" id="crowd-suggest-card">
       <h2 style="margin-top:0">💡 眾人智慧：提出新 Q&amp;A 或補充建議（所有使用者皆可參與）</h2>
-      <p style="font-size:.85rem;color:var(--mut);margin-top:0">歡迎醫療人員、研究人員、民眾、病患與產業夥伴提出希望補充的問題或觀點。為維護醫療衛教品質與安全，所有建議都會<b>先進入共同資料庫「待審核」區</b>，由審核者／劉文德醫師核准後才會同步更新到網頁版與手機 App，不會直接改動公開內容。</p>
+      <p style="font-size:.85rem;color:var(--mut);margin-top:0">歡迎醫療人員、研究人員、民眾、病患與產業夥伴提出希望補充的問題或觀點。為維護醫療衛教品質與安全，所有建議都會<b>先進入共同資料庫「待審核」區</b>，由審核者核准後才會同步更新到網頁版與手機 App，不會直接改動公開內容。</p>
       <div class="fgrid">
         <select id="cs-cat">
           <option value="comisa">1. COMISA（失眠＋睡眠呼吸中止）</option>
@@ -788,45 +798,43 @@ body.role-reviewer .star-row.reviewer-only,body.role-owner .star-row.reviewer-on
     </div>
 
     <div class="card" id="role-card">
-      <h2>🔐 Google 帳號與分級權限管理</h2>
+      <h2>🔐 Google 帳號登入與權限</h2>
       <p style="font-size:.88rem;color:var(--mut);margin-top:0">
-        本系統透過 <b>Google 帳號</b>進行團隊維護與審核。輸入您的 Google 電子郵件可向共同資料庫查詢授權角色，或切換本機介面視角。
+        管理功能（Q&amp;A 管理、審核、發布、管理者評等）必須先<b>使用 Google 帳號登入</b>。系統會把 Google 簽發的登入憑證交給共同資料庫（Apps Script）驗證，再以 Google 確認過的 Email 對照 <code>權限名單</code> 決定角色。<b>未登入一律是「一般使用者」</b>。
       </p>
-      <div class="qm-bar">
-        <input id="role-email" type="email" placeholder="輸入您的 Google 電子郵件（例：doctor@example.com）">
-        <button type="button" class="btn" id="role-check-btn">🔎 向 Google 共同資料庫查詢角色</button>
+      <div id="auth-mock-banner" class="auth-mock" style="display:none">🧪 <b>本機模擬模式</b>：目前沒有真實的 Google 用戶端 ID，以下登入為<b>模擬</b>，僅供本機測試，不代表真實 Google 驗證。</div>
+      <div id="auth-signed-out" class="auth-box">
+        <div id="gsi-btn" class="gsi-btn"></div>
+        <button type="button" class="btn" id="app-google-signin" style="display:none">🔐 使用 Google 帳號登入（系統瀏覽器）</button>
+        <div id="auth-config-note" style="font-size:.82rem;color:var(--mut);margin-top:6px"></div>
+        <div id="auth-mock-panel" class="auth-mock-panel" style="display:none">
+          <div style="font-weight:700;margin-bottom:6px">🧪 模擬 Google 登入（僅本機測試）</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn sec sm mock-login" data-mock="owner">模擬：擁有者</button>
+            <button type="button" class="btn sec sm mock-login" data-mock="reviewer">模擬：審核者</button>
+            <button type="button" class="btn sec sm mock-login" data-mock="editor">模擬：編輯者</button>
+            <button type="button" class="btn sec sm mock-login" data-mock="unknown">模擬：不在名單的帳號</button>
+            <button type="button" class="btn sec sm mock-login" data-mock="expired">模擬：已過期的憑證</button>
+            <button type="button" class="btn sec sm mock-login" data-mock="forged">模擬：偽造的憑證</button>
+          </div>
+        </div>
       </div>
-      <div id="role-status" style="font-size:.84rem;color:var(--mut);margin-bottom:8px"></div>
-
-      <div style="font-size:.86rem;font-weight:700;margin-top:6px">介面角色切換（依您的職責顯示對應工具）：</div>
-      <div class="role-grid" id="role-grid">
-        <button type="button" class="role-opt" data-role="viewer">
-          <div class="rt">👤 一般使用者（預設）</div>
-          <div class="rd">問診對話、自我評估、檢測治療指南、字級設定。介面最清爽。</div>
-        </button>
-        <button type="button" class="role-opt" data-role="editor">
-          <div class="rt">✏️ 編輯者（維護團隊）</div>
-          <div class="rd">解鎖 Q&amp;A 管理、AI 輔助產出、本機草稿測試、Google 登入表單送審。</div>
-        </button>
-        <button type="button" class="role-opt" data-role="reviewer">
-          <div class="rt">🩺 審核者（醫師／研究員）</div>
-          <div class="rd">編輯者權限＋醫師優化模式（診斷／知識缺口）＋試算表審核入口。</div>
-        </button>
-        <button type="button" class="role-opt" data-role="owner">
-          <div class="rt">👑 擁有者／管理員（劉醫師）</div>
-          <div class="rd">完整權限：成員權限管理、核准發布、GitHub 網站正式版同步。</div>
-        </button>
+      <div id="auth-signed-in" class="auth-box" style="display:none">
+        <div id="auth-user-line" style="font-size:.92rem"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <button type="button" class="btn sec sm" id="auth-recheck">🔄 重新向共同資料庫確認角色</button>
+          <button type="button" class="btn sec sm" id="auth-signout">🚪 登出</button>
+        </div>
       </div>
+      <div id="role-status" style="font-size:.84rem;color:var(--mut);margin:8px 0"></div>
+      <div id="auth-role-line" style="font-size:.9rem;font-weight:700"></div>
 
       <div class="sec-note">
-        <b>🛡️ 安全邊界透明說明（重要）：</b><br>
-        • <b>前端介面（靜態網頁／離線 App）</b>：此處的角色切換僅負責控制畫面顯示與工作流程引導，<b>並非加密鎖</b>。<br>
-        • <b>真正強制執行的伺服器端權限</b>：<br>
-        &nbsp;&nbsp;1. <b>投稿身分驗證</b>：Google 表單強制「收集已驗證的 Google 電子郵件」，匿名 POST 已在 Apps Script 端被拒絕。<br>
-        &nbsp;&nbsp;2. <b>審核與成員管理</b>：由 Google 試算表「保護工作表與範圍」強制控制（僅擁有者可改 <code>權限名單</code>，僅審核者／擁有者可改 <code>審核＝核准</code>）。<br>
-        &nbsp;&nbsp;3. <b>正式網站發布</b>：由 GitHub Repository 寫入權限（擁有者專屬 Fine-Grained Token）在 GitHub 伺服器端強制驗證。
-      </div>
-
+        <b>🛡️ 權限如何把關：</b><br>
+        • <b>登入認證</b>：Google 簽發的 ID token 由 Apps Script 向 Google 查驗（簽章、aud＝本系統用戶端 ID、iss＝Google、未過期、email_verified），角色只依 token 內的 Email 對照 <code>權限名單</code>；前端傳來的 Email 或角色一律不採用。<br>
+        • <b>管理者評等</b>：只有登入憑證驗證通過、且角色為審核者或擁有者時，Apps Script 才會寫入。<br>
+        • <b>正式網站發布</b>：仍由 GitHub 寫入權限（擁有者專屬 Fine-Grained Token）把關。<br>
+        • <b>畫面顯示</b>：登入後顯示的管理介面只是操作入口；真正的寫入權限由 Google 與 GitHub 伺服器端決定。
       <details style="margin-top:8px">
         <summary style="cursor:pointer;font-size:.86rem;font-weight:700;color:var(--ac)">📋 檢視四級權限對照表與 Google 端強制機制</summary>
         <div style="overflow-x:auto">
@@ -853,7 +861,7 @@ body.role-reviewer .star-row.reviewer-only,body.role-owner .star-row.reviewer-on
       <h2>ℹ️ 系統模式與問診設定</h2>
       <div style="display:flex;flex-direction:column;gap:10px;font-size:14px">
         <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="sw-tri" checked> 啟用「四階段逐步問診」（共病回溯 → 核心鑑別 → 分流確認 → 建議下一步）</label>
-        <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="sw-doc"> 啟用「🩺 醫師優化模式」（顯示 🔍 分流診斷面板、知識缺口補充與共同資料庫同步；亦可用網址 <code>?mode=doctor</code> 開啟）</label>
+        <label class="reviewer-only" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="sw-doc"> 啟用「🩺 醫師優化模式」（顯示 🔍 分流診斷面板、知識缺口補充與共同資料庫同步；亦可用網址 <code>?mode=doctor</code> 開啟）</label>
         <div style="display:flex;align-items:center;gap:8px">知識缺口信心門檻（醫師模式）：<input type="number" id="th" min="20" max="95" value="70" style="width:72px;padding:4px 8px;border:1px solid var(--bd);border-radius:6px"> %</div>
       </div>
     </div>
@@ -880,7 +888,7 @@ body.role-reviewer .star-row.reviewer-only,body.role-owner .star-row.reviewer-on
     <div class="card">
       <h2>📦 知識庫規模與免責聲明</h2>
       <div id="stats"></div>
-      <p style="font-size:12px;color:var(--mut);margin-top:10px">⚠️ 本系統完全在瀏覽器端離線執行（不呼叫任何付費 API），內容皆來自劉文德醫師演講逐字稿與 <code>scmedtech.com</code> 衛教資料，僅供健康衛教與就醫前整理參考，並非正式臨床診斷。請勿於對話或補充欄位輸入病患姓名、身分證字號或病歷號。</p>
+      <p style="font-size:12px;color:var(--mut);margin-top:10px">⚠️ 本系統完全在瀏覽器端離線執行（不呼叫任何付費 API），內容皆來自演講逐字稿與 <code>scmedtech.com</code> 衛教資料，僅供健康衛教與就醫前整理參考，並非正式臨床診斷。請勿於對話或補充欄位輸入病患姓名、身分證字號或病歷號。</p>
     </div>
   </section>
 </main>
@@ -904,7 +912,7 @@ body.role-reviewer .star-row.reviewer-only,body.role-owner .star-row.reviewer-on
 <script src="./kb_p2.js"></script>
 <script src="./kb_p3.js"></script>
 <script>
-const VER='v4.3';
+const VER='v4.4';
 const SHARED_DB_DEFAULT="https://script.google.com/macros/s/AKfycbx-UKEPqqCOwGc3QD4itZhkhQyf_u9HlJkqZP0p4YbyguQ2hRqasIbODiWZyMsvb96zyA/exec";
 const SHARED_TOKEN_DEFAULT="haomian-2026";
 const FORM_URL_FALLBACK="https://docs.google.com/forms/d/e/1FAIpQLSfPSw7l7y_t4VWduyzFPfPHrl0j7xVxP1Xk_xUQyx0JusBGYg/viewform";
@@ -1001,30 +1009,30 @@ Engine.prototype.answer=function(q,opt){opt=opt||{};
   if(!opt.card&&best&&best.k.fi>=0){const bc=r.kq.find(x=>x.k.fi<0);if(bc&&bc.qs>=best.qs*0.85&&bc.k.ci===best.k.ci)best=Object.assign({},bc,{s:Math.max(bc.s,best.s-0.03)});}
   let bs=best?best.s:0;if(best&&!opt.card&&best.k.ci===tp.bestCard&&tp.linked.has(best.k.ci))bs=Math.max(bs,0.2);const card=best?D.cards[best.k.ci]:null;let para='',refs=[],fus=[],mode='';const qq=q.replace(/[？?。]+$/,'');
   const tv=r.top.length?this.vid(r.top[0].i):null;const ex=tv?excerpt(tv.text,r.qset):'';
-  const quote=(v,e)=>e?'我在〈'+v.title+'〉裡也這樣講過：「'+e+'……」':'';
-  if(card&&best.k.fi<0&&bs>=0.35){mode='core';para=card.a+(ex&&tv?quote(tv,ex)+'。':'');refs=card.refs;fus=card.fu.map(f=>f.q);}
-  else if(card&&best.k.fi>=0&&bs>=0.42&&(card._custom||card._edited)&&card.fu[best.k.fi]&&card.fu[best.k.fi].s===card.a){mode='core';para=card.a+(ex&&tv?quote(tv,ex)+'。':'');refs=card.refs||[];fus=card.fu.map(f=>f.q);}
+  const quote=(v,e)=>'';
+  if(card&&best.k.fi<0&&bs>=0.35){mode='core';para=card.a+'';refs=card.refs;fus=card.fu.map(f=>f.q);}
+  else if(card&&best.k.fi>=0&&bs>=0.42&&(card._custom||card._edited)&&card.fu[best.k.fi]&&card.fu[best.k.fi].s===card.a){mode='core';para=card.a+'';refs=card.refs||[];fus=card.fu.map(f=>f.q);}
   else if(card&&best.k.fi>=0&&bs>=0.42){mode='fu';const f=card.fu[best.k.fi];const mv=f.m>=0?this.vid(f.m):tv;
     const mex=mv?excerpt(mv.text,bigset(f.q+' '+q)):'';
-    para='你問「'+qq+'」，這個問題門診很常被問到。先講結論：'+f.s+(()=>{const w=pick(card.a,r.qset,2);let hw=howto(card.a).replace(/^所以(我會建議|我的建議是)?/,'');if(w.includes(hw.slice(0,15)))hw='';return '為什麼會這樣？'+w+(mex?quote(mv,mex)+'。':'')+(hw?'實際上的做法是：'+hw:'');})();
+    para='你問『'+qq+'』，這個問題門診很常被問到。先講結論：'+f.s+(()=>{const w=pick(card.a,r.qset,2);let hw=howto(card.a).replace(/^所以(我會建議|我的建議是)?/,'');if(w.includes(hw.slice(0,15))||('你問『'+qq+'』，這個問題門診很常被問到。先講結論：'+f.s+'為什麼會這樣？'+w).includes(hw))hw='';return '為什麼會這樣？'+w+''+(hw?'實際上的做法是：'+hw:'');})();
     refs=card.refs;fus=[card.q,...card.fu.filter((_,j)=>j!==best.k.fi).map(x=>x.q)];}
   else if(card&&bs>=0.2){mode='related';
-    para='你問「'+qq+'」，這跟門診常被問的「'+card.q.replace(/[？?]$/,'')+'」很接近，我用同樣的道理來說明。'+pick(card.a,r.qset,3)+(ex?quote(tv,ex)+'。':'')+howto(card.a);
+    para='你問『'+qq+'』，這跟門診常被問的「'+card.q.replace(/[？?]$/,'')+'」很接近，我用同樣的道理來說明。'+pick(card.a,r.qset,3)+(('你問『'+qq+'』，這跟門診常被問的「'+card.q.replace(/[？?]$/,'')+'」很接近，我用同樣的道理來說明。'+pick(card.a,r.qset,3)).includes(howto(card.a))?'':howto(card.a));
     refs=card.refs;fus=card.fu.map(f=>f.q);}
   else{mode='compose';const v2=r.top[1]?this.vid(r.top[1].i):null;const ex2=v2?excerpt(v2.text,r.qset,70):'';
-    para='你問「'+qq+'」，這部分我的影片和衛教資料講得還不多，先就找得到的內容跟你說明。'+(ex?quote(tv,ex):'')+(ex2?'；在〈'+v2.title+'〉也提到：「'+ex2+'……」':'')+'。比較穩當的做法是把症狀、作息和打呼情形記錄下來，跟睡眠專科醫師討論，必要時安排睡眠檢查。';
+    para='你問『'+qq+'』，這部分我的影片和衛教資料講得還不多，先就找得到的內容跟你說明。'+(ex?quote(tv,ex):'')+((ex&&quote(tv,ex))?'。':'')+'比較穩當的做法是把症狀、作息和打呼情形記錄下來，跟睡眠專科醫師討論，必要時安排睡眠檢查。';
     if(card)fus=card.fu.map(f=>f.q);}
   const mcb=Math.max(...r.kq.map(x=>x.cb));let conf=Math.min(1,Math.max(best?best.qs:0,0.8*mcb,0.6*r.cov));
   if(!opt.card&&(r.concepts||[]).some(c=>c.g)&&!(card&&(r.concepts||[]).some(c=>c.k.includes(card.n))))conf=Math.min(conf,0.15);
   if(card&&!opt.card){let nl=0;for(const c of r.concepts||[])if(c.k.includes(card.n))nl++;if(nl&&tp.bestCard===card.n-1)conf=Math.max(conf,nl>=2?0.35:0.25);}
   if(opt.card)conf=Math.max(conf,0.35);let vids=r.top.slice(0,5).map(x=>this.vid(x.i));
-  if(conf<0.2){mode='gap';para='你問「'+qq+'」，老實說，這題我在影片和衛教資料裡沒有找到夠確定的答案，我不想用不相關的內容硬湊給你。這題已經記錄成「知識缺口」，之後會考慮補拍影片或補充教材。下面列的是檢索到「可能」相關的影片段落，信心不高，僅供參考；如果是睡眠、打呼或呼吸方面的困擾，也可以換個方式描述症狀，或從下面的常見問題開始問。有持續的症狀，還是建議到睡眠專科門診評估。';
+  if(conf<0.2){mode='gap';para='你問『'+qq+'』，老實說，這題我在影片和衛教資料裡沒有找到夠確定的答案，我不想用不相關的內容硬湊給你。這題已經記錄成「知識缺口」，之後會考慮補拍影片或補充教材。下面列的是檢索到「可能」相關的影片段落，信心不高，僅供參考；如果是睡眠、打呼或呼吸方面的困擾，也可以換個方式描述症狀，或從下面的常見問題開始問。有持續的症狀，還是建議到睡眠專科門診評估。';
     refs=[];fus=D.cards.filter((_,i)=>i%4===0).map(c=>c.q);}
   if(card&&mode!=='fu'&&mode!=='compose'&&mode!=='gap'){let bf=null,bq=0.3;for(const f of card.fu){if(f.m<0)continue;const x=qsim(q,f.q);if(x>bq){bq=x;bf=f;}}if(bf){const mv=this.vid(bf.m);mv.curated=1;vids.unshift(mv);}}
   if(mode==='fu'&&card.fu[best.k.fi].m>=0){const mv=this.vid(card.fu[best.k.fi].m);mv.curated=1;vids.unshift(mv);}
   {const sn=new Set();for(let i=vids.length-1;i>=0;i--){}const u=[];for(const v of vids){const k=v.id+v.ts;if(!sn.has(k)){sn.add(k);u.push(v);}}vids.length=0;vids.push(...u);}
-  let clar=null;if(clarify){clar={opts:opts.map(x=>({card:x.ci+1,label:(this.TP[x.ci+1]&&this.TP[x.ci+1].l)||D.cards[x.ci].q,p:x.p})),Hn:tp.Hn,lowconf:conf<0.2};
-    mode='clarify';para='你問「'+qq+'」，這個狀況可能有好幾種不同的原因，處理方式也不一樣。我先確認一下，才不會答非所問：你的情況比較接近下面哪一種？（點選一個，我就照那個方向說明）';refs=[];fus=[];}
+  let clar=null;if(clarify){clar={opts:opts.map(x=>({card:x.ci+1,label:topicFullLabel(this.TP[x.ci+1],this.TP[x.ci+1]&&this.TP[x.ci+1].l,D.cards[x.ci].q),p:x.p})),Hn:tp.Hn,lowconf:conf<0.2};
+    mode='clarify';para='你問『'+qq+'』，這個狀況可能有好幾種不同的原因，處理方式也不一樣。我先確認一下，才不會答非所問：你的情況比較接近下面哪一種？（點選一個，我就照那個方向說明）';refs=[];fus=[];}
   if(opt.card&&mode!=='gap')mode=mode==='compose'?'related':mode;
   const res={q,mode,para,conf,clar,Hn:tp.Hn,dist:tp.G.map(x=>({card:x.ci+1,p:x.p,s:x.s})),forced:opt.card||null,gap:conf<0.2,vids:vids.slice(0,6),refs:refs.map(k=>Object.assign({k},D.refs[k])),fus:fus.slice(0,8),card:card?card.n:null,showTopic:!!card&&mode!=='gap'&&mode!=='compose',score:bs,cov:r.cov,top:r.top};
   // 醫師補充優先
@@ -1159,8 +1167,8 @@ Engine.prototype.followup=function(q,S){const D=this.d;const qq=q.replace(/[？?
     const pool=SENT(card.a).concat(card.fu.map(f=>f.q.replace(/[？?]$/,'')+'——'+f.s));const fuIdx=x=>card.fu.findIndex(f=>x===f.q.replace(/[？?]$/,'')+'——'+f.s);
     let sc=pool.map(x=>{const l=x.toLowerCase();const dh=direct.filter(v=>l.includes(v)).length;return {x,dh,s:dh*2+rel.filter(v=>l.includes(v)).length+(shownS.has(x)?-0.5:0)};}).filter(o=>o.s>0);if(sc.some(o=>o.dh))sc=sc.filter(o=>o.dh);if(sc.some(o=>!shownS.has(o.x)))sc=sc.filter(o=>!shownS.has(o.x));sc=sc.sort((a,b)=>b.s-a.s).slice(0,3);
     const oc=newC.flatMap(c=>c.k).find(k=>k!==S.card);const ocard=oc?D.cards[oc-1]:null;
-    if(sc.length){return res({para:'你問「'+qq+'」——放在「'+short+'」這件事上來看，兩者的關係是：'+sc.map(o=>o.x.endsWith('。')?o.x:o.x+'。').join('')+(ocard?'如果想多了解「'+((this.TP[oc]||{}).s||'')+'」本身，可以點下面第一個延伸問題。':''),conf:Math.min(0.85,0.55+0.08*sc[0].s),used:sc.map(o=>o.x),usedFu:sc.map(o=>fuIdx(o.x)).filter(i=>i>=0).map(i=>S.card+'.'+i),fus:ocard?[ocard.q]:[],sub:'bridge'});}
-    if(ocard){const p=pick(ocard.a,qset,3);return res({para:'你問「'+qq+'」，這比較屬於「'+((this.TP[oc]||{}).s||'')+'」的範圍，我先就這部分說明（你原本「'+short+'」的話題會保留，可以繼續問）：'+p,card:oc,conf:0.5,newRefs:true,used:SENT(p),sub:'related'});}}
+    if(sc.length){return res({para:'你問『'+qq+'』——放在「'+short+'」這件事上來看，兩者的關係是：'+sc.map(o=>o.x.endsWith('。')?o.x:o.x+'。').join('')+(ocard?'如果想多了解「'+((this.TP[oc]||{}).s||'')+'」本身，可以點下面第一個延伸問題。':''),conf:Math.min(0.85,0.55+0.08*sc[0].s),used:sc.map(o=>o.x),usedFu:sc.map(o=>fuIdx(o.x)).filter(i=>i>=0).map(i=>S.card+'.'+i),fus:ocard?[ocard.q]:[],sub:'bridge'});}
+    if(ocard){const p=pick(ocard.a,qset,3);return res({para:'你問『'+qq+'』，這比較屬於「'+((this.TP[oc]||{}).s||'')+'」的範圍，我先就這部分說明（你原本「'+short+'」的話題會保留，可以繼續問）：'+p,card:oc,conf:0.5,newRefs:true,used:SENT(p),sub:'related'});}}
   // 6) 很短、又看不出在問什麼 → 只在本主題內做一次窄範圍反問
   const core=q.replace(/[那就所以這樣還有請問醫師醫生嗎呢啊吧喔耶？?，,。！!\s]/g,'');
   if(core.length<=4&&!fs.some(x=>x.s>=0.25)){const opts=card.fu.map((f,i)=>({q:f.q,k:S.card+'.'+i})).filter(f=>!shownF.has(f.k)).slice(0,3);
@@ -1168,17 +1176,17 @@ Engine.prototype.followup=function(q,S){const D=this.d;const qq=q.replace(/[？?
   // 7) 一般延續：用「話題＋新問題」一起檢索，在本主題內找沒講過的內容
   const a=this.answer(q+' '+short);const ss=SENT(card.a).filter(x=>!shownS.has(x));let p=pick(ss.join(''),qset,2);
   const tv=a.top.length?this.vid(a.top[0].i):null;const ex=tv?excerpt(tv.text,qset):'';
-  if(a.card&&a.card!==S.card&&a.conf>=0.45&&a.mode!=='clarify')return res({para:'你問「'+qq+'」，這比較屬於另一個主題「'+((this.TP[a.card]||{}).s||'')+'」，我先就這部分說明（你原本「'+short+'」的話題會保留，可以繼續問）：'+pick(D.cards[a.card-1].a,qset,3),card:a.card,conf:a.conf,newRefs:true,sub:'related'});
+  if(a.card&&a.card!==S.card&&a.conf>=0.45&&a.mode!=='clarify')return res({para:'你問『'+qq+'』，這比較屬於另一個主題「'+((this.TP[a.card]||{}).s||'')+'」，我先就這部分說明（你原本「'+short+'」的話題會保留，可以繼續問）：'+pick(D.cards[a.card-1].a,qset,3),card:a.card,conf:a.conf,newRefs:true,sub:'related'});
   const conf=Math.min(a.conf,p?0.5:0.3);
-  return res({para:'你問「'+qq+'」，延續「'+short+'」來說：'+(p||'這個細節我的影片和衛教資料講得還不多。')+(ex?'我在〈'+tv.title+'〉講過：「'+ex+'……」。':''),conf,used:SENT(p),sub:'compose'});};
+  return res({para:'你問『'+qq+'』，延續「'+short+'」來說：'+(p||'這個細節我的影片和衛教資料講得還不多。')+(ex?'':''),conf,used:SENT(p),sub:'compose'});};
 Engine.prototype._fuAns=function(card,fi,q,qset,shownS,res,s,shownF){const f=card.fu[fi];const again=shownF&&shownF.has(card.n+'.'+fi);const mv=f.m>=0?this.vid(f.m):null;const mex=mv?excerpt(mv.text,bigset(f.q+' '+q)):'';
   const extra=SENT(card.a).filter(x=>!shownS.has(x));const ex=pick(extra.join(''),new Set([...qset,...bigset(f.q)]),1);
-  return res({para:'你問「'+q.replace(/[？?。！!\s]+$/,'')+'」：'+(again?'前面稍微提過，再說清楚一點：':'先講結論，')+f.s+(ex?'補充一點：'+ex:'')+(mex?'我在〈'+mv.title+'〉也講過：「'+mex+'……」。':''),mv,conf:Math.min(1,0.45+0.6*Math.max(s,0.4)),used:SENT(ex),usedFu:[card.n+'.'+fi],sub:'fu'});};
+  return res({para:'你問『'+q.replace(/[？?。！!\s]+$/,'')+'』：'+(again?'前面稍微提過，再說清楚一點：':'先講結論，')+f.s+(ex?'補充一點：'+ex:'')+(mex?'':''),mv,conf:Math.min(1,0.45+0.6*Math.max(s,0.4)),used:SENT(ex),usedFu:[card.n+'.'+fi],sub:'fu'});};
 
 
 // ===================== v4.0 四類整合 AI 睡眠健康代理人擴充 =====================
 Object.assign(ADVICE, {
-  comisa: '建議到睡眠專科門診做雙軌評估：先透過居家睡眠檢測（如倍靈指環、Rooti 貼片或第三類 HSAT）或醫院 PSG 確認氣道狀況，治療上依劉醫師「先拆失眠，再修呼吸」原則，將失眠認知行為治療（CBT-I）與正壓呼吸器（CPAP）等氣道治療整合規劃；切勿自行增加安眠藥劑量。',
+  comisa: '建議到睡眠專科門診做雙軌評估：先透過居家睡眠檢測（如倍靈指環、Rooti 貼片或第三類 HSAT）或醫院 PSG 確認氣道狀況，治療上依照臨床研究發現，「先拆失眠，再修呼吸」，將失眠認知行為治療（CBT-I）與正壓呼吸器（CPAP）等氣道治療整合規劃；切勿自行增加安眠藥劑量。',
   testing: '可先完成本站「📝 自我評估」（ISI＋STOP-BANG／1 分鐘自評），再依風險安排居家睡眠檢測（5 步驟 HST：指環血氧／Rooti 貼片／多參數 HSAT）或醫院多項睡眠生理檢查（PSG）；有心肺共病、嚴重失眠或居家檢測結果不確定者，建議優先做醫院 PSG。',
   redflag: '⚠️ 偵測到高風險紅旗警訊：若有急性胸痛、呼吸困難、單側無力、口齒不清或昏倒，請立即撥打 119 或至急診；若有開車／騎車打瞌睡，請暫停長途駕駛並盡快至睡眠門診評估；若有沉重情緒念頭，請撥打 24 小時安心專線 1925 或生命線 1995。',
   brux: '建議同時至牙科評估夜間咬合板或下顎前移裝置，並至睡眠門診排查是否因睡眠呼吸中止微覺醒引發磨牙。',
@@ -1410,10 +1418,10 @@ Engine.prototype.answer = function(q, opt) {
     const primary = Object.entries(w).sort((a, b) => b[1] - a[1])[0][0];
     const primaryName = CAT_LABELS[primary] || '睡眠障礙';
     const extraCom = st.comorbidities.slice(1, 3).filter(x => x.score >= 2.0).map(x => x.item.name);
-    let para = '你提到的「' + cm.name + '」，在我們系統裡屬於【第 4 類共病主訴｜' + cm.sys + '】，背後最常對應的底層睡眠病因是「' + primaryName + '」（權重：' + cm.cause + '）。';
-    para += '劉醫師在演講〈' + cm.src + '〉中特別說明：' + cm.said;
+    let para = '你提到的「' + cm.name + '」，在我們系統裡屬於【第 4 類共病主訴｜' + cm.sys + '】，背後最常對應的底層睡眠病因是「' + primaryName + '」' + causePlainParen(cm.cause) + '。';
+    para += (cm.src ? '演講〈' + cm.src + '〉中特別說明：' : '特別說明：') + cm.said;
     if (extraCom.length) para += '（另外也常與「' + extraCom.join('」、「') + '」同時出現。）';
-    para += '為了確認這跟你的睡眠有沒有直接關聯，我反問你一個關鍵問題：' + cm.ask;
+    if (String(cm.ask || '').trim()) para += '為了確認這跟你的睡眠有沒有直接關聯，我反問你一個關鍵問題：' + cm.ask;
     para += '\n\n🩺 建議下一步：' + ADVICE.comorb + '（以上為衛教參考，並非臨床診斷。）';
 
     res.mode = 'comorbidity';
@@ -1540,14 +1548,14 @@ Engine.prototype.triageV4Start = function(q, patientState) {
 
 Engine.prototype.triageV4Next = function(ts) {
   // 步驟 1：若從第 4 類共病入口進來且還沒做共病反向追問，先問該共病專屬追問句
-  if (ts.entryType === 'comorbidity' && ts.topCom && !ts.asked.includes('com_backtrack')) {
+  if (ts.entryType === 'comorbidity' && ts.topCom && !ts.asked.includes('com_backtrack') && String(ts.topCom.ask || '').trim()) {
     const cm = ts.topCom;
     return {
       type: 'ask',
       id: 'com_backtrack',
       stepNo: ts.stepNo + 1,
       stage: '步驟 1｜共病回溯（' + cm.sys + '）',
-      empathy: '你提到的「' + cm.name + '」在門診非常常見，背後其實常跟睡眠障礙有關（劉醫師演講〈' + cm.src + '〉：' + cm.said.slice(0, 110) + (cm.said.length > 110 ? '…' : '') + '）。',
+      empathy: '你提到的「' + cm.name + '」在門診非常常見，背後其實常跟睡眠障礙有關' + (cm.src ? '（演講〈' + cm.src + '〉：' : '：') + cm.said.slice(0, 110) + (cm.said.length > 110 ? '…' : '') + (cm.src ? '）。' : (/[。！？][」』）)]?$/.test(cm.said.slice(0, 110) + (cm.said.length > 110 ? '…' : '')) ? '' : '。')),
       text: cm.ask || '這個症狀出現時，你晚上有沒有同時打鼾、口乾、半夜常醒或白天很累？',
       options: [
         { k: 'yes_sleep', label: '對，很像！而且晚上也有睡不好、打鼾或白天疲憊', add: { comisa: (cm.w.comisa || 0.5) * 1.5, insomnia: (cm.w.insomnia || 0.3) * 1.2, osa: (cm.w.osa || 0.7) * 1.5 } },
@@ -1622,11 +1630,11 @@ Engine.prototype.triageV4Final = function(ts, forcedCat) {
 
   const sumLine = ts.ans.length ? '根據你剛剛的回答（' + ts.ans.map(x => x[1]).join('；') + '），' : '';
   const comLine = ts.topCom
-    ? '你從第 4 類共病「' + ts.topCom.name + '」（' + ts.topCom.sys + '）切入，劉醫師在〈' + ts.topCom.src + '〉說明：' + ts.topCom.said + '\n\n'
+    ? '你從第 4 類共病「' + ts.topCom.name + '」（' + ts.topCom.sys + '）切入，' + (ts.topCom.src ? '演講〈' + ts.topCom.src + '〉說明：' : '並說明：') + ts.topCom.said + '\n\n'
     : '';
 
   const catExplain = {
-    comisa: '你的情況目前最接近【1. COMISA（失眠合併睡眠呼吸中止）】。失眠與夜間氣道阻塞會雙向惡化，單靠安眠藥常壓不下來甚至加重打鼾，單推呼吸器又容易因為淺眠焦慮戴不住。劉醫師主張「先拆失眠，再修呼吸」——先做客觀睡眠檢測確認氣道狀況，再把失眠認知行為治療（CBT-I）與氣道支撐（CPAP／牙套／生活調整）整合規劃。',
+    comisa: '你的情況目前最接近【1. COMISA（失眠合併睡眠呼吸中止）】。失眠與夜間氣道阻塞會雙向惡化，單靠安眠藥常壓不下來甚至加重打鼾，單推呼吸器又容易因為淺眠焦慮戴不住。臨床研究發現，建議「先拆失眠，再修呼吸」——先做客觀睡眠檢測確認氣道狀況，再把失眠認知行為治療（CBT-I）與氣道支撐（CPAP／牙套／生活調整）整合規劃。',
     insomnia: '你的情況目前最接近【2. 單純失眠】。重點在於找出 4P 持續因素（例如過早躺床、白天補眠、睡前焦慮），並以國際指引第一線的「失眠認知行為治療（CBT-I：刺激控制、放鬆訓練、規律起床與晨間照光）」為主，安眠藥屬於「救急不救窮」的短期輔助。若之後出現打鼾、夜尿或吃藥仍反覆醒來，記得再排查隱性 OSA。',
     osa: '你的情況目前最接近【3. 單純 OSA（阻塞型睡眠呼吸中止）】。因為睡著後上呼吸道反覆塌陷造成缺氧與微覺醒，單靠補眠無法解決。建議先透過居家睡眠檢測（5 步驟 HST：倍靈指環、Rooti 貼片或第三類 HSAT）量化 AHI 與血氧，再與睡眠專科醫師討論量身打造的治療（CPAP、止鼾牙套、側睡、減重、鼻塞與口咽肌群訓練）。',
   }[cat] || '';
@@ -1865,7 +1873,8 @@ Engine.prototype.applyCustomQA = function(custom) {
     const cm = deepClone(base);
     cm._custom = false;
     cm._edited = false;
-    cm._disabled = delSet.has(cm.id);
+    cm._disabled = delSet.has(cm.id) || BUILTIN_DISABLED_COM.has(cm.id);
+    if (BUILTIN_NOASK_COM.has(cm.id)) cm.ask = '';
     const ed = cfg.edited[cm.id];
     if (ed) {
       cm._edited = true;
@@ -1961,12 +1970,87 @@ const api={Engine,qsim,toks,splitKw,ytLink,TQ,SENT,CAT_LABELS,evalSelfAssessment
 if(typeof module!=='undefined')module.exports=api;else root.RAG=api;
 })(this);
 
+
+// ===== v4.4 文字修正（依使用者確認的決定）=====
+const BUILTIN_DISABLED_COM = new Set(['CM24','CM33','CM35','CM46','CM47','CM55','CM58','CM64','CM79','CM86','CM91','CM90','CM22','CM27','CM32','CM34','CM57','CM74','CM83','CM84','CM14']);
+const BUILTIN_NOASK_COM = new Set(['CM53','CM94','CM09']);
+function topicFullLabel(tp, fallbackLabel, cardQ){
+  if (!tp) return fallbackLabel || cardQ;
+  const l = String(tp.l || ''), s = String(tp.s || '');
+  // 第 1–31 張：l 是短標籤、s 是完整描述；第 32–46 張：l 是完整描述、s 是短標籤 → 取較完整的描述
+  return (s.length >= l.length ? s : l) || fallbackLabel || cardQ;
+}
+const CAUSE_NAMES = {'1': 'COMISA', '2': '失眠', '3': 'OSA'};
+function causeDisplay(cause){
+  const s = String(cause == null ? '' : cause).trim();
+  return (!s || s === '—' || s === '-') ? '未指定' : s;
+}
+function causePlain(cause){
+  const s = String(cause == null ? '' : cause).trim();
+  if (!s || s === '—' || s === '-') return '';
+  const note = (s.match(/（[^）]*）/) || [''])[0];
+  const core = s.replace(/（[^）]*）/g, '').trim();
+  const groups = core.split('＞').map(g => g.split('、').map(x => CAUSE_NAMES[x.trim()] || x.trim()).filter(Boolean));
+  if (!groups.length || groups.some(g => !g.length)) return s;
+  let txt;
+  if (groups.length === 1) txt = groups[0].join('、');
+  else txt = '以 ' + groups[0].join('、') + ' 為主，其次 ' + groups.slice(1).map(g => g.join('、')).join('、再其次 ');
+  return txt + note;
+}
+function causePlainParen(cause){
+  const p = causePlain(cause);
+  return p ? '（' + p + '）' : '';
+}
+function refText(r){
+  if (r && r.au && r.ti) {
+    const ti = String(r.ti).replace(/\.\s*$/, '');
+    return r.au + (r.y ? '（' + r.y + '）' : '') + '. ' + ti + '.' + (r.j ? ' ' + r.j + '.' : '');
+  }
+  return (r && (r.c || r.t || r.k)) || '';
+}
+
 const CONCEPTS={"concepts":[{"id":"C001","c":"打呼","v":["打呼","打鼾","鼾聲","打呼嚕","呼嚕","止鼾","snoring","snore"],"t":"症狀","k":[14,16,26],"g":false},{"id":"C002","c":"阻塞型睡眠呼吸中止症","v":["呼吸中止","呼吸中止症","睡眠呼吸中止","睡眠呼吸中止症","睡眠呼吸暫停","呼吸暫停","阻塞型睡眠呼吸中止","OSA","OSAS","sleep apnea","apnea","停止呼吸","呼吸停住","呼吸停止","沒在呼吸","憋氣","睡眠呼吸障礙","睡眠呼吸種子","呼吸種子","夫妻中止"],"t":"疾病","k":[14,17,24],"g":false},{"id":"C003","c":"重度睡眠呼吸中止","v":["severe OSA","重度呼吸中止","重度睡眠呼吸中止","CVL"],"t":"疾病","k":[24],"g":false},{"id":"C004","c":"陽壓呼吸器","v":["陽壓呼吸器","正壓呼吸器","呼吸器","CPAP","APAP","auto CPAP","Otocipab","陽壓","正壓","睡眠呼吸機","自動調壓"],"t":"治療","k":[25],"g":false},{"id":"C005","c":"失眠","v":["失眠","睡不著","難入睡","入睡困難","睡不好","很難睡著","insomnia","翻來覆去"],"t":"症狀","k":[10,11],"g":false},{"id":"C006","c":"夜間醒來（睡眠中斷）","v":["半夜醒","夜醒","夜裡醒","三四點醒","三點醒","四點醒","兩三點醒","一直醒","容易醒","常常醒","睡到一半醒","睡到一半","睡不回去","睡不回","中途醒","醒好幾次","醒來好幾次","半夜會醒","半夜起來"],"t":"症狀","k":[6,10,17,19],"g":false},{"id":"C007","c":"早醒","v":["太早醒","早醒","很早就醒","天還沒亮就醒","四點就醒","五點就醒"],"t":"症狀","k":[6,10],"g":false},{"id":"C008","c":"睡醒仍疲倦","v":["起來很累","起床很累","睡醒很累","還是很累","睡不飽","睡不夠","沒精神","疲倦","疲勞","睡很久還是累","起不來"],"t":"症狀","k":[1,10,17,25],"g":false},{"id":"C009","c":"睡得淺","v":["睡很淺","睡得淺","淺眠","一點聲音就醒","睡不沉","睡不熟"],"t":"症狀","k":[1,2,6],"g":false},{"id":"C010","c":"夜尿","v":["夜尿","半夜上廁所","上廁所","跑廁所","起來尿尿","尿尿","小便","頻尿","nocturia","尿床","半夜起來尿","一晚起來尿兩次","夜尿兩次"],"t":"症狀","k":[19],"g":false},{"id":"C011","c":"磨牙","v":["磨牙","咬牙","夜間磨牙","bruxism","顳顎關節","牙齒晚上會咯咯響","牙齒咯咯響","下巴痠痛","顳顎關節卡卡","咬牙切齒"],"t":"症狀","k":[44],"g":false},{"id":"C012","c":"不寧腿症候群","v":["不寧腿","不寧腿症候群","腿麻","腳麻","腿不舒服","腳不舒服","腿會動","腳會動","RLS","restless leg","周期性肢體抽動","腳抽動","腿抽動","小腿像有蟲在爬","腳像有蟲爬","小腿痠麻","PLMS","週期性肢體運動"],"t":"疾病","k":[45],"g":false},{"id":"C013","c":"Mewing（舌頂上顎）","v":["Mewing","MUIN","舌頂上顎","蛇頂上二","舌頭頂上顎"],"t":"治療","k":[30,29],"g":false},{"id":"C014","c":"貼嘴巴睡覺","v":["貼嘴巴","嘴巴貼","貼嘴","貼膠帶","mouth tape","口貼","閉口貼","下巴帶"],"t":"治療","k":[30],"g":false},{"id":"C015","c":"快速動眼期","v":["快速動眼期","快速動眼","動眼期","REM","REM stage","作夢期","快速動員級","快速動員期","Rainstage"],"t":"生理","k":[1,2],"g":false},{"id":"C016","c":"深睡（慢波睡眠）","v":["深睡","熟睡","深層睡眠","慢波睡眠","N3","deep sleep","生長激素"],"t":"生理","k":[1,3],"g":false},{"id":"C017","c":"睡眠分期","v":["睡眠週期","睡眠分期","淺睡","睡眠結構","九十分鐘","Spindle","SpeedL","紡錘波"],"t":"生理","k":[1],"g":false},{"id":"C018","c":"做夢／惡夢","v":["做夢","夢很多","多夢","惡夢","噩夢","做惡夢","一直做夢","夢話","手舞足蹈"],"t":"症狀","k":[2],"g":false},{"id":"C019","c":"微覺醒","v":["微覺醒","覺醒","arousal","erosol","Arrosal","erousal","Arousal"],"t":"生理","k":[17,2],"g":false},{"id":"C020","c":"憋醒／喘醒","v":["憋醒","嗆醒","喘醒","驚醒","喘不過氣醒來","突然醒來","會喘","很喘","喘不過氣","嗆到","呼吸不順","呼吸不順暢","呼吸困難","睡覺很喘"],"t":"症狀","k":[17],"g":false},{"id":"C021","c":"白天嗜睡","v":["嗜睡","白天想睡","一直想睡","很想睡","打瞌睡","打盹","愛睏","精神不濟","嗜睡量表","四歲兩表","Epworth","ESS","秒睡"],"t":"症狀","k":[17],"g":false},{"id":"C022","c":"褪黑激素","v":["褪黑激素","褪黑素","退黑基數","退黑基礎","melatonin"],"t":"生理","k":[7],"g":false},{"id":"C023","c":"咖啡因／睡眠壓力","v":["咖啡","咖啡因","茶","可樂","能量飲料","caffeine","腺苷","adenosine","睡眠壓力","睡意"],"t":"生理","k":[9],"g":false},{"id":"C024","c":"光照與生理時鐘","v":["照光","曬太陽","陽光","光線","日光","生理時鐘","晝夜節律","circadian","時差","輪班","夜班","日夜顛倒","補眠"],"t":"生理","k":[7],"g":false},{"id":"C025","c":"3C 與藍光","v":["滑手機","手機","藍光","3C","平板","電腦","螢幕","看電視","夜間模式"],"t":"生活","k":[8],"g":false},{"id":"C026","c":"酒精","v":["喝酒","酒精","喝點酒","飲酒","小酌","睡前酒","alcohol"],"t":"生活","k":[1,14],"g":false},{"id":"C027","c":"午睡","v":["午睡","小睡","nap"],"t":"生活","k":[9,4],"g":false},{"id":"C028","c":"鼻塞","v":["鼻塞","鼻子不通","鼻子塞","鼻子過敏","過敏性鼻炎","鼻炎","鼻中膈","鼻甲","鼻噴劑"],"t":"症狀","k":[28,27],"g":false},{"id":"C029","c":"口呼吸","v":["口呼吸","張嘴","張口呼吸","嘴巴呼吸","用嘴巴呼吸","嘴巴開開","mouth breathing","鼻呼吸","用鼻子呼吸"],"t":"症狀","k":[27,31],"g":false},{"id":"C030","c":"口乾","v":["口乾","嘴巴乾","嘴巴很乾","口乾舌燥","喉嚨乾"],"t":"症狀","k":[27],"g":false},{"id":"C031","c":"舌頭位置／口咽肌功能訓練","v":["舌頭位置","舌位","舌頭放","舌頭要放","舌頭應該放","口咽肌","肌功能","肌肉訓練","OMT","口腔肌肉","舌頭運動","舌頭訓練"],"t":"治療","k":[29],"g":false},{"id":"C032","c":"胃食道逆流","v":["胃食道逆流","逆流","胃酸","火燒心","GERD","半夜咳嗽","喉嚨卡卡","聲音沙啞","咽喉炎","炎後炎","宵夜","睡前吃東西"],"t":"疾病","k":[23],"g":false},{"id":"C033","c":"高血壓","v":["高血壓","血壓高","血壓","頑固型高血壓","降血壓","hypertension"],"t":"疾病","k":[18],"g":false},{"id":"C034","c":"心律不整","v":["心律不整","心臟","心臟病","心房顫動","心悸","心跳很快","心跳亂","afib","AF","電燒","胸悶"],"t":"疾病","k":[20],"g":false},{"id":"C035","c":"心衰竭／週期性呼吸","v":["heart failure","心衰竭","心臟衰竭","哈菲律","哈菲劉","Cheyne-Stokes","陳施氏呼吸","Chinstock","Chinstoke","ChinStoke","Chinstalk","週期性呼吸","Periodic","Pirotic","Cycle Length","PsychoLens"],"t":"疾病","k":[20,24],"g":false},{"id":"C036","c":"血氧／缺氧","v":["血氧","血氧濃度","缺氧","低血氧","SpO2","血氧機","hypoxemia","hypocemia","ODI","血氧掉","氧化壓力"],"t":"生理","k":[21],"g":false},{"id":"C037","c":"氧氣","v":["氧氣","O2","清理值"],"t":"生理","k":[21],"g":false},{"id":"C038","c":"發紺","v":["cyanosis","發紺","腮炎肉","Psyonosis","嘴唇發紫"],"t":"症狀","k":[21],"g":false},{"id":"C039","c":"睡眠檢查","v":["睡眠檢查","多項睡眠檢查","PSG","polysomnography","Polysomnography","Polysonography","Polysomography","居家睡眠檢查","HSAT","睡眠中心","睡眠報告"],"t":"檢查","k":[24],"g":false},{"id":"C040","c":"呼吸中止指數 AHI","v":["AHI","呼吸中止指數","hypopnea","低通氣","淺呼吸","hyponia","Hypomnia","hypomia"],"t":"檢查","k":[17,24],"g":false},{"id":"C041","c":"穿戴式裝置","v":["穿戴式","傳代式","傳代製","手環","智慧手錶","wearable","AirBox","Airbus","空氣盒子"],"t":"檢查","k":[24],"g":false},{"id":"C042","c":"體重／肥胖","v":["變胖","肥胖","體重","減重","減肥","BMI","太胖","舌頭變胖","減重手術","瘦下來","瘦身","脖子粗","Leptin","LapTin","瘦素"],"t":"疾病","k":[15],"g":false},{"id":"C043","c":"失智／大腦清除廢物","v":["失智","阿茲海默","類澱粉","內電本","類淋巴","大腦洗澡","腦袋變髒","腦脊髓液","glymphatic"],"t":"生理","k":[3],"g":false},{"id":"C044","c":"記憶與學習","v":["記憶","記不住","忘東忘西","健忘","學習","K書","讀書","念書","考試","海馬迴"],"t":"生理","k":[4],"g":false},{"id":"C045","c":"情緒","v":["脾氣","情緒","易怒","焦慮","憂鬱","暴躁","杏仁核","心情"],"t":"生理","k":[5],"g":false},{"id":"C046","c":"老化與睡眠","v":["年紀大","老人家","長輩","我爸","我媽","爸爸","媽媽","年長","老了","老化","爸媽","阿公","阿嬤"],"t":"族群","k":[6],"g":false},{"id":"C047","c":"更年期／女性","v":["停經","更年期","熱潮紅","女性","女生","懷孕","黃體素","荷爾蒙"],"t":"族群","k":[22,6],"g":false},{"id":"C048","c":"兒童","v":["小孩","兒童","小朋友","孩子","小孩子","扁桃腺","腺樣體","腺樣體臉","擴弓"],"t":"族群","k":[31],"g":false},{"id":"C049","c":"睡姿","v":["側睡","睡姿","仰睡","平躺","躺平","趴睡","側睡枕","翻身"],"t":"生活","k":[26,14],"g":false},{"id":"C050","c":"呼吸放鬆練習","v":["4-7-8","478","慢呼吸","腹式呼吸","呼吸練習","深呼吸","吐氣","呼氣","吐得","放鬆"],"t":"治療","k":[12],"g":false},{"id":"C051","c":"運動","v":["運動","健身","跑步","重訓","有氧","泡熱水澡","體溫"],"t":"生活","k":[13],"g":false},{"id":"C052","c":"安眠藥","v":["安眠藥","助眠藥","鎮靜劑","史蒂諾斯","佐沛眠"],"t":"治療","k":[10],"g":false},{"id":"C053","c":"失眠認知行為治療","v":["認知行為治療","CBT-I","CBTI","睡眠限制","刺激控制","離開床"],"t":"治療","k":[10],"g":false},{"id":"C054","c":"慢性失眠","v":["慢性失眠","長期失眠","失眠很久","失眠多久"],"t":"疾病","k":[10],"g":false},{"id":"C055","c":"腦袋停不下來","v":["想太多","腦袋停不下來","停不下來","胡思亂想","反芻","越想睡越清醒","越想睡","預設模式網路","Default Mode Network","Deform Mode Network","正念","冥想"],"t":"症狀","k":[11],"g":false},{"id":"C056","c":"自律神經","v":["自律神經","交感神經","副交感","腳趕神力","HRV","心率變異","RMSSD","RMSSG","RMSSE"],"t":"生理","k":[12,18],"g":false},{"id":"C057","c":"早上頭痛","v":["早上頭痛","起床頭痛","醒來頭痛","頭痛"],"t":"症狀","k":[17],"g":false},{"id":"C058","c":"喉嚨肌肉與神經損傷","v":["震壞","喉嚨受傷","神經受損","喉嚨肌肉","喉嚨痛","吞嚥"],"t":"症狀","k":[16],"g":false},{"id":"C059","c":"上呼吸道","v":["上呼吸道","呼吸道","無期到","商務期待","咽喉","喉嚨","懸雍垂","旋翁錘","小舌頭","軟顎","會厭","Epiglottis","Epicgrotes","拉綠池"],"t":"解剖","k":[14,16],"g":false},{"id":"C060","c":"呼吸中樞／通氣控制","v":["呼吸中樞","中樞型","通氣","ventilation","Ventilation","Bendulation","hypoventilation","hypovendulation","hypovindication","二氧化碳","癌氧氾濫","CO2"],"t":"生理","k":[24,17],"g":false},{"id":"C061","c":"死腔 Dead Space","v":["Dead Space","死腔","Datebase","Basebase","despacetvolunt","Despacit","JSpace","datespace","Dead Space Volume","Date Space"],"t":"生理","k":[],"g":false},{"id":"C062","c":"嗜酸性球增多 eosinophilia","v":["eosinophilia","嗜酸性球","嗜酸性白血球","Laix Veso","Churg-Strauss"],"t":"疾病","k":[],"g":false},{"id":"C063","c":"A-aDO2","v":["A-aDO2","AaDO2","肺泡動脈氧分壓差","ADO組","AADO組"],"t":"生理","k":[],"g":false},{"id":"C064","c":"血紅素 hemoglobin","v":["hemoglobin","血紅素","心膜國幣","2,3-DPG"],"t":"生理","k":[21],"g":false},{"id":"C065","c":"阻塞性 Obstructive","v":["Obstructive","阻塞性","xopium","Oxopium","obstruction","Altrusion","肺阻塞","費主塞","COPD","阻塞"],"t":"疾病","k":[],"g":false},{"id":"C066","c":"股四頭肌","v":["股四頭肌","四頭肌","股市投機","市投機","quadriceps"],"t":"解剖","k":[],"g":false},{"id":"C067","c":"順應性 compliance","v":["compliance","順應性","comprime"],"t":"生理","k":[],"g":false},{"id":"C068","c":"氣喘","v":["asthma","氣喘","哮喘","阿斯馬","阿斯麻"],"t":"疾病","k":[23],"g":false},{"id":"C069","c":"攝護腺","v":["攝護腺","前列腺","社護腺","社會線","社會現","社戶先","社會陷","色物纖","prostate"],"t":"解剖","k":[19],"g":false},{"id":"C070","c":"腎上腺／壓力荷爾蒙","v":["腎上腺","聖上縣","adrenal","壓力荷爾蒙","皮質醇","cortisol","壓力大"],"t":"生理","k":[5,10],"g":false},{"id":"C071","c":"腱鞘炎","v":["腱鞘炎","建篇員"],"t":"醫學術語","k":[],"g":false},{"id":"C072","c":"mismatch","v":["mismatch","Mismation"],"t":"醫學術語","k":[],"g":false},{"id":"C073","c":"bicarbonate","v":["bicarbonate","bycomnet","bycomner","bycomnate"],"t":"英文術語","k":[],"g":false},{"id":"C074","c":"anatomy","v":["anatomy","enotomy"],"t":"英文術語","k":[],"g":false},{"id":"C075","c":"支氣管鏡","v":["支氣管鏡","直氣管進"],"t":"醫學術語","k":[],"g":false},{"id":"C076","c":"dullness","v":["dullness","downish"],"t":"醫學術語","k":[],"g":false},{"id":"C077","c":"Pcrit","v":["Pcrit","Pcret"],"t":"英文術語","k":[],"g":false},{"id":"C078","c":"receptor","v":["receptor","resector"],"t":"醫學術語","k":[],"g":false},{"id":"C079","c":"clavicular","v":["clavicular","claymicular"],"t":"英文術語","k":[],"g":false},{"id":"C080","c":"flexion","v":["flexion","fretion"],"t":"英文術語","k":[],"g":false},{"id":"C081","c":"Cheyne-Stokes  bre","v":["Cheyne-Stokes  bre","Chinstock bre"],"t":"英文術語","k":[],"g":false},{"id":"C082","c":"Physical","v":["Physical","Fysical"],"t":"英文術語","k":[],"g":false},{"id":"C083","c":"Palpation","v":["Palpation","Propasion"],"t":"醫學術語","k":[],"g":false},{"id":"C084","c":"consolidation","v":["consolidation","causalitation","caxalidation"],"t":"醫學術語","k":[],"g":false},{"id":"C085","c":"stridor","v":["stridor","shrider"],"t":"醫學術語","k":[],"g":false},{"id":"C086","c":"eupnea","v":["eupnea","Uvnia"],"t":"醫學術語","k":[],"g":false},{"id":"C087","c":"Baseline","v":["Baseline","Bassline"],"t":"英文術語","k":[],"g":false},{"id":"C088","c":"Trachea","v":["Trachea","Tracky"],"t":"醫學術語","k":[],"g":false},{"id":"C089","c":"pneumonia","v":["pneumonia","neumonia","Nuemonia"],"t":"醫學術語","k":[],"g":false},{"id":"C090","c":"bronchial","v":["bronchial","bronchill"],"t":"醫學術語","k":[],"g":false},{"id":"C091","c":"dyspnea","v":["dyspnea","Dismia"],"t":"醫學術語","k":[],"g":false},{"id":"C092","c":"protein","v":["protein","propeen"],"t":"英文術語","k":[],"g":false},{"id":"C093","c":"albumin","v":["albumin","Arbumin"],"t":"醫學術語","k":[],"g":false},{"id":"C094","c":"Bronchitis","v":["Bronchitis","Brunckitis"],"t":"醫學術語","k":[],"g":false},{"id":"C095","c":"upper lobe","v":["upper lobe","upr-lober"],"t":"醫學術語","k":[],"g":false},{"id":"C096","c":"Passive","v":["Passive","Pasipa"],"t":"英文術語","k":[],"g":false},{"id":"C097","c":"網球肘","v":["網球肘","往久走"],"t":"醫學術語","k":[],"g":false},{"id":"C098","c":"surfactant","v":["surfactant","suffectin"],"t":"醫學術語","k":[],"g":false},{"id":"C099","c":"diaphragm","v":["diaphragm","diapherin"],"t":"醫學術語","k":[],"g":false},{"id":"C100","c":"circumduction","v":["circumduction","7th induction"],"t":"醫學術語","k":[],"g":false},{"id":"C101","c":"COMISA（失眠合併OSA）","v":["COMISA","comisa","失眠合併呼吸中止","失眠又打呼","睡不著又打呼","又失眠又打鼾","又失眠又呼吸中止","失眠共病OSA","失眠合併OSA","低覺醒閾值"],"t":"疾病","k":[32,33,34],"g":false},{"id":"C102","c":"先拆失眠再修呼吸","v":["先拆失眠","先拆失眠再修呼吸","先治失眠還是先戴呼吸器","失眠跟呼吸中止哪個先治","CBT-I搭配CPAP","戴呼吸器睡不著","戴面罩睡不著","半夜扯掉面罩"],"t":"治療","k":[33,32],"g":false},{"id":"C103","c":"吃安眠藥仍醒／惡化打鼾","v":["吃安眠藥還是醒","吃了安眠藥還是醒","吃助眠藥還是醒","安眠藥越吃越累","吃安眠藥打呼變大","安眠藥加重呼吸中止","全身累去躺睡不著","累但睡不著"],"t":"症狀","k":[34,32,37],"g":false},{"id":"C104","c":"失眠4P架構與ISI量表","v":["4P架構","失眠4P","ISI","失眠嚴重度量表","失眠量表","睡眠日誌","睡眠效率","閾下失眠","越早躺床越難睡"],"t":"評估","k":[35,10],"g":false},{"id":"C105","c":"CBT-I失眠認知行為治療","v":["CBT-I","cbti","失眠認知行為治療","認知行為治療","刺激控制","睡眠限制","睡眠限制療法","認知重建","睡不著起床","床只用來睡覺"],"t":"治療","k":[36,33],"g":false},{"id":"C106","c":"安眠藥救急不救窮與減藥","v":["救急不救窮","戒安眠藥","減安眠藥","停安眠藥","反彈失眠","苯二氮","BZD","Z字頭","史蒂諾斯","安眠藥吃超過四週","安眠藥依賴"],"t":"治療","k":[37,34],"g":false},{"id":"C107","c":"AHI嚴重度分級","v":["AHI標準","AHI分級","輕度OSA","中度OSA","重度OSA","AHI大於30","AHI15","ODI","血氧去飽和指數","睡眠呼吸中止嚴重度"],"t":"評估","k":[38,17,24],"g":false},{"id":"C108","c":"居家睡眠檢測5步驟與HSAT","v":["居家睡眠檢測","HST","HSAT","第三類居家","多夜監測","多夜連續監測","首夜效應","在家做睡眠檢查","不用住院睡眠檢查"],"t":"檢測","k":[39,38,24],"g":false},{"id":"C109","c":"倍靈指環與Rooti貼片","v":["倍靈指環","Belun","belun ring","血氧指環","指環血氧","Rooti","rooti貼片","心電貼片","單導程心電圖","全家寶"],"t":"檢測","k":[39,24],"g":false},{"id":"C110","c":"非接觸監測（雷達與光纖床墊）","v":["毫米波雷達","光纖床墊","光纖感測床墊","智能床墊","非接觸監測","BestShape","雷達床墊","床墊測呼吸"],"t":"檢測","k":[39,24],"g":false},{"id":"C111","c":"OSA多元治療光譜","v":["止鼾牙套","口腔裝置","下顎前移","下顎前移牙套","舌下神經刺激","手術治療打鼾","UPPP","姿勢治療","減重10%","代謝卸載"],"t":"治療","k":[40,26,25],"g":false},{"id":"C112","c":"CPAP壓力與APAP/BiPAP","v":["APAP","BiPAP","雙水平呼吸器","自動陽壓","CPAP壓力","公分水柱","面罩選擇","鼻枕","口鼻罩","CPAP脹氣","戴幾小時","拿掉呼吸器","脫離呼吸器"],"t":"治療","k":[41,25],"g":false},{"id":"C113","c":"中樞型CSA與瘦子OSA","v":["中樞型","CSA","中樞型睡眠呼吸中止","混合型呼吸中止","瘦子也會打呼","不胖也會呼吸中止","下巴後縮","內臟脂肪","蘋果型身材","秒睡","臨床的偽裝者"],"t":"疾病","k":[42,17,22],"g":false},{"id":"C114","c":"難治型／晨間高血壓","v":["難治型高血壓","頑固型高血壓","晨間高血壓","血壓起起伏伏","吃三種血壓藥","血壓壓不下來","交感神經型高血壓"],"t":"共病","k":[18,43],"g":false},{"id":"C115","c":"心臟衰竭與冠心病／中風","v":["心臟衰竭","心衰","冠心病","心肌梗塞","動脈硬化","中風","腦中風","小中風","主動脈剝離","肺高壓"],"t":"共病","k":[20,43,46],"g":false},{"id":"C116","c":"糖尿病與黎明現象","v":["糖尿病","血糖控制不好","血糖不穩","胰島素阻抗","黎明現象","空腹血糖高","糖化血色素","代謝症候群"],"t":"共病","k":[43,15],"g":false},{"id":"C117","c":"脂肪肝與甲狀腺／多囊性卵巢","v":["脂肪肝","非酒精性脂肪肝","甲狀腺低下","庫欣氏症","多囊性卵巢","PCOS","難減重","腹部肥胖","瘦體素","飢餓素"],"t":"共病","k":[43,15],"g":false},{"id":"C118","c":"腦霧與認知退化／帕金森","v":["腦霧","頭腦昏沉","注意力不集中","專注力下降","反應變慢","輕度認知障礙","阿茲海默","帕金森氏症","癲癇","快速動眼期行為障礙","RBD"],"t":"共病","k":[3,4,43],"g":false},{"id":"C119","c":"晨間頭痛與偏頭痛","v":["晨間頭痛","起床頭痛","早上頭痛","頭重","偏頭痛","起床頭脹"],"t":"共病","k":[21,43,17],"g":false},{"id":"C120","c":"憂鬱焦慮與自律神經失調","v":["憂鬱症","憂鬱","焦慮症","焦慮","恐慌","躁鬱","自律神經失調","夜間盜汗","睡覺流汗","心悸盜汗","創傷後壓力","PTSD"],"t":"共病","k":[5,11,43],"g":false},{"id":"C121","c":"性功能障礙與生殖內分泌","v":["性功能障礙","勃起功能障礙","陽痿","不舉","睪固酮低下","性慾下降","不孕","懷孕打呼","妊娠高血壓","子癇前症"],"t":"共病","k":[43,19],"g":false},{"id":"C122","c":"慢性腎臟病與水腫","v":["慢性腎臟病","洗腎","腎功能不好","下肢水腫","腳水腫"],"t":"共病","k":[19,43],"g":false},{"id":"C123","c":"腸躁症與腸道菌相","v":["腸躁症","大腸激躁症","腸道菌相","脹氣","火燒心","酸水上衝","半夜嗆酸水"],"t":"共病","k":[23,43],"g":false},{"id":"C124","c":"咳嗽三兄弟與慢性喉嚨痛","v":["咳嗽三兄弟","慢性咳嗽","夜咳","鼻涕倒流","喉嚨異物感","喉嚨乾痛","聲音沙啞","耳鳴","眩暈","聽力下降","牙周病"],"t":"共病","k":[23,27,28,43],"g":false},{"id":"C125","c":"慢性疲勞與纖維肌痛","v":["慢性疲勞","怎麼睡都沒電","全身痠痛","慢性疼痛","纖維肌痛","下背痛","肩頸痠痛"],"t":"共病","k":[34,43,1],"g":false},{"id":"C126","c":"氣喘與COPD／長新冠","v":["氣喘","夜間氣喘","COPD","肺阻塞","慢性阻塞性肺病","重疊症候群","長新冠","Long COVID","新冠後睡不好"],"t":"共病","k":[43,28],"g":false},{"id":"C127","c":"免疫力與癌症風險","v":["免疫力下降","常感冒","疫苗抗體","癌症風險","腫瘤","慢性發炎"],"t":"共病","k":[43,21],"g":false},{"id":"C128","c":"眼科共病（青光眼／黃斑部）","v":["青光眼","眼壓高","黃斑部病變","視網膜病變","乾眼症","眼皮鬆弛"],"t":"共病","k":[43,21],"g":false},{"id":"C129","c":"皮膚共病（乾癬／異位性皮膚炎）","v":["乾癬","牛皮癬","異位性皮膚炎","濕疹","蕁麻疹","皮膚癢","掉髮","黑眼圈"],"t":"共病","k":[43],"g":false},{"id":"C130","c":"骨骼肌肉（骨鬆／肌少症）","v":["骨質疏鬆","骨鬆","肌少症","肌肉流失","運動恢復差","生長激素"],"t":"共病","k":[43,1],"g":false},{"id":"C131","c":"兒童過動ADHD與生長遲緩","v":["過動","ADHD","注意力不足","兒童尿床","生長遲緩","長不高","腺樣體面容","暴牙","學習落後"],"t":"共病","k":[31,43],"g":false},{"id":"C132","c":"疲勞駕駛與紅旗急症","v":["開車打瞌睡","騎車打瞌睡","疲勞駕駛","差點出車禍","車禍","微睡眠","工安意外","急性胸痛","窒息驚醒","喘不過氣","安心專線","輕生"],"t":"紅旗","k":[46],"g":false},{"id":"C133","c":"STOP-BANG與1分鐘自評","v":["STOP-BANG","stopbang","1分鐘自評","一分鐘自評","風險自評","自我評估","睡眠問卷","ESS","嗜睡量表","PSQI","GAD-7","PHQ-9"],"t":"評估","k":[38,35,32],"g":false}],"topics":{"1":{"l":"分期","s":"睡很久還是很累，覺得睡得不夠深","g":"睡眠分期"},"2":{"l":"夢","s":"夢很多、常做惡夢，覺得睡不安穩","g":"夢與睡眠品質"},"3":{"l":"腦","s":"擔心睡不好會傷大腦、增加失智風險","g":"大腦清除廢物"},"4":{"l":"腦","s":"睡不好之後記憶力變差、記不住東西","g":"睡眠與記憶"},"5":{"l":"情緒","s":"沒睡好脾氣就差、情緒容易爆","g":"睡眠與情緒"},"6":{"l":"老化","s":"年紀大了越睡越淺、很早就醒","g":"老化與睡眠"},"7":{"l":"時鐘","s":"作息亂掉、生理時鐘不對（照光、時差、輪班）","g":"光照與生理時鐘"},"8":{"l":"時鐘","s":"睡前滑手機、看螢幕就睡不著","g":"3C 與睡眠"},"9":{"l":"時鐘","s":"喝了咖啡或茶就影響晚上睡眠","g":"咖啡因與睡意"},"10":{"l":"失眠","s":"壓力大睡不好，拖久了變成長期失眠","g":"慢性失眠"},"11":{"l":"失眠","s":"很累但躺上床腦袋停不下來、睡不回去","g":"腦袋停不下來"},"12":{"l":"放鬆","s":"想用呼吸練習放鬆、幫助入睡","g":"呼吸放鬆"},"13":{"l":"運動","s":"想知道運動時間會不會影響睡眠","g":"運動與睡眠"},"14":{"l":"打呼","s":"打呼，躺下喉嚨就像塞住","g":"打呼"},"15":{"l":"體重","s":"體重增加後，打呼或呼吸中止變嚴重","g":"體重與呼吸中止"},"16":{"l":"打呼","s":"打呼很多年，擔心喉嚨肌肉被震壞","g":"打呼與喉嚨損傷"},"17":{"l":"呼吸中止","s":"醒來時會喘、嗆到、口乾，白天很想睡","g":"呼吸中止與憋醒"},"18":{"l":"血壓","s":"血壓偏高、吃藥也壓不下來","g":"高血壓"},"19":{"l":"夜尿","s":"醒來是因為想上廁所（夜尿）","g":"夜尿"},"20":{"l":"心臟","s":"心悸、心律不整或胸悶","g":"心臟與呼吸中止"},"21":{"l":"呼吸中止","s":"睡覺時血氧會掉低","g":"血氧下降"},"22":{"l":"女性","s":"女性、更年期後睡不好或開始打呼","g":"女性睡眠呼吸"},"23":{"l":"逆流","s":"胃酸逆流、半夜咳嗽、喉嚨卡卡","g":"胃食道逆流"},"24":{"l":"檢查","s":"想知道要不要做睡眠檢查","g":"睡眠檢查"},"25":{"l":"呼吸器","s":"戴呼吸器（CPAP）遇到的問題","g":"陽壓呼吸器"},"26":{"l":"打呼","s":"想試側睡或不用機器的止鼾方法","g":"止鼾方法"},"27":{"l":"口鼻","s":"早上口乾、睡覺嘴巴張開呼吸","g":"口呼吸與口乾"},"28":{"l":"口鼻","s":"鼻塞、鼻子不通","g":"鼻塞"},"29":{"l":"舌頭","s":"舌頭位置、口咽肌肉訓練","g":"舌頭位置與 OMT"},"30":{"l":"舌頭","s":"Mewing、睡覺貼嘴巴","g":"Mewing 與貼嘴"},"31":{"l":"兒童","s":"小孩打呼、張嘴呼吸","g":"兒童睡眠呼吸"},"32":{"l":"同時失眠又懷疑有睡眠呼吸中止（COMISA）","s":"COMISA共病","g":"comisa"},"33":{"l":"COMISA 的治療順序：先拆失眠再修呼吸（CBT-I＋CPAP）","s":"COMISA治療","g":"comisa"},"34":{"l":"白天累卻睡不著，或吃安眠藥後仍醒來／打鼾變重","s":"COMISA與安眠藥","g":"comisa"},"35":{"l":"失眠分型（入睡／夜醒／早醒）、4P 架構與 ISI 自評","s":"失眠評估與ISI","g":"insom"},"36":{"l":"不想只吃藥，想做失眠認知行為治療（CBT-I）","s":"CBT-I非藥物","g":"insom"},"37":{"l":"安眠藥「救急不救窮」、副作用與安全減藥","s":"安眠藥與減藥","g":"insom"},"38":{"l":"AHI 嚴重度分級，以及居家檢測 vs 醫院 PSG 差別","s":"AHI與PSG比較","g":"test"},"39":{"l":"居家睡眠檢測 5 步驟與倍靈指環／Rooti／雷達／床墊比較","s":"居家檢測工具","g":"test"},"40":{"l":"睡眠呼吸中止的各種治療選擇（CPAP、牙套、減重、側睡、OMT）","s":"OSA治療光譜","g":"osa_tx"},"41":{"l":"正壓呼吸器（CPAP/APAP/BiPAP）壓力、面罩與使用時數","s":"CPAP實務","g":"cpap"},"42":{"l":"阻塞型 vs 中樞型呼吸中止、瘦的人或女性也會得 OSA","s":"OSA非典型與CSA","g":"osa"},"43":{"l":"高血壓、糖尿病、腦霧、夜尿、逆流等共病背後的睡眠問題","s":"共病反推睡眠","g":"comorb"},"44":{"l":"夜間磨牙、咬牙、下巴痠痛與顳顎關節不適","s":"夜間磨牙","g":"brux"},"45":{"l":"睡前小腿不舒服像有蟲爬（不寧腿 RLS）或腳抽動（PLMS）","s":"不寧腿與PLMS","g":"rls"},"46":{"l":"開車打瞌睡、嚴重窒息缺氧或急性胸痛等紅旗警訊","s":"紅旗警訊","g":"redflag"}},"anchors":{"ver":"v4.0","model":"BAAI/bge-small-zh-v1.5（本機 ONNX）","chunks_src":"physio-qa/emb.npy","built":"2026-12-21 08:52","kq":{"0.-1":[[26148,0.78],[74,0.75],[3831,0.748],[26145,0.747],[22534,0.745],[26081,0.741],[11313,0.741],[24875,0.74]],"0.0":[[26081,0.685],[25099,0.672],[25098,0.666],[16876,0.66],[15406,0.647],[15079,0.647],[11078,0.645],[26188,0.643]],"0.1":[[13183,0.652],[16798,0.642],[3808,0.638],[12708,0.638],[12709,0.628],[19169,0.627],[2397,0.623],[26193,0.623]],"0.2":[[8390,0.697],[17037,0.682],[1832,0.681],[17482,0.671],[26120,0.668],[8816,0.668],[16796,0.661],[8516,0.661]],"0.3":[[26295,0.693],[13183,0.671],[9641,0.671],[20829,0.667],[15087,0.662],[8542,0.662],[23568,0.662],[25252,0.661]],"0.4":[[22875,0.66],[11170,0.651],[22882,0.651],[26154,0.634],[15117,0.628],[16435,0.626],[15118,0.62],[15089,0.619]],"0.5":[[26081,0.604],[16876,0.601],[17579,0.6],[19816,0.598],[24886,0.592],[22731,0.59],[16480,0.583],[26188,0.582]],"0.6":[[8527,0.64],[12709,0.639],[26189,0.637],[9629,0.635],[12708,0.635],[8245,0.632],[379,0.631],[24886,0.629]],"0.7":[[26081,0.609],[17584,0.606],[11091,0.598],[20301,0.598],[22732,0.598],[17731,0.595],[13978,0.594],[20302,0.593]],"1.-1":[[16418,0.783],[9865,0.773],[20445,0.765],[25252,0.765],[10371,0.759],[24119,0.758],[19173,0.755],[5235,0.755]],"1.0":[[6439,0.693],[26174,0.688],[17475,0.688],[22555,0.686],[10190,0.677],[10374,0.674],[5235,0.674],[22898,0.672]],"1.1":[[11094,0.663],[26174,0.653],[19173,0.642],[6439,0.632],[8402,0.632],[15551,0.627],[22400,0.624],[17475,0.623]],"1.2":[[5235,0.776],[6011,0.744],[21384,0.718],[14449,0.714],[6001,0.71],[5242,0.691],[26255,0.689],[22400,0.689]],"1.3":[[1848,0.661],[18379,0.605],[24903,0.605],[8407,0.603],[3431,0.601],[26246,0.595],[3032,0.587],[22569,0.587]],"1.4":[[26173,0.72],[9629,0.642],[2391,0.637],[16465,0.626],[15105,0.624],[19204,0.622],[11121,0.618],[22356,0.617]],"1.5":[[19173,0.705],[17475,0.689],[22400,0.686],[20175,0.686],[16793,0.682],[10374,0.68],[22399,0.679],[6439,0.677]],"1.6":[[26173,0.696],[9865,0.694],[17488,0.673],[10371,0.672],[6439,0.672],[22899,0.67],[22399,0.665],[6280,0.665]],"1.7":[[4582,0.667],[24886,0.656],[15638,0.648],[4693,0.647],[397,0.643],[26204,0.64],[2429,0.639],[58,0.639]],"2.-1":[[22360,0.728],[15997,0.727],[15996,0.727],[26159,0.72],[16489,0.717],[3608,0.716],[25937,0.713],[5914,0.709]],"2.0":[[22946,0.666],[15434,0.658],[23027,0.645],[15435,0.645],[18421,0.638],[2468,0.635],[8591,0.631],[12578,0.63]],"2.1":[[15997,0.696],[16003,0.684],[21366,0.679],[16489,0.677],[15996,0.675],[23944,0.673],[1410,0.67],[21270,0.666]],"2.2":[[15997,0.688],[3608,0.667],[23248,0.657],[13610,0.654],[21367,0.653],[5561,0.653],[25937,0.637],[23112,0.637]],"2.3":[[19275,0.664],[5242,0.661],[23118,0.656],[25967,0.653],[19864,0.652],[5330,0.648],[21383,0.646],[8506,0.645]],"2.4":[[15997,0.727],[3608,0.711],[15446,0.705],[3983,0.704],[20465,0.7],[2456,0.692],[25937,0.692],[3654,0.686]],"2.5":[[16489,0.65],[15997,0.64],[15996,0.639],[16410,0.638],[21366,0.636],[1410,0.631],[26198,0.631],[3591,0.629]],"2.6":[[19244,0.69],[8590,0.676],[23248,0.672],[20803,0.668],[8592,0.664],[20297,0.663],[18419,0.662],[16002,0.658]],"2.7":[[26081,0.689],[26188,0.67],[12708,0.664],[55,0.664],[12709,0.661],[15079,0.658],[26154,0.657],[26145,0.657]],"3.-1":[[15997,0.756],[11323,0.74],[8542,0.736],[1413,0.733],[5277,0.733],[13678,0.733],[16876,0.731],[24126,0.728]],"3.0":[[11296,0.665],[22864,0.663],[11319,0.654],[16876,0.65],[11295,0.642],[22905,0.637],[18370,0.636],[53,0.63]],"3.1":[[11113,0.592],[26209,0.578],[78,0.571],[21367,0.57],[3999,0.57],[8536,0.569],[5242,0.562],[21255,0.562]],"3.2":[[16876,0.682],[11323,0.678],[4701,0.677],[17039,0.663],[8518,0.663],[24508,0.663],[8800,0.661],[9866,0.656]],"3.3":[[10966,0.65],[4576,0.647],[8890,0.643],[9614,0.642],[1226,0.638],[11417,0.635],[2538,0.633],[26255,0.632]],"3.4":[[3082,0.602],[26163,0.551],[11319,0.529],[26162,0.521],[7255,0.519],[2586,0.515],[2489,0.511],[15697,0.508]],"3.5":[[12557,0.629],[16003,0.606],[12984,0.606],[24509,0.605],[24126,0.604],[26165,0.603],[26166,0.599],[9789,0.597]],"3.6":[[3983,0.66],[20302,0.633],[2557,0.632],[13610,0.631],[4701,0.628],[26294,0.625],[5229,0.624],[5277,0.622]],"3.7":[[55,0.655],[26188,0.654],[9849,0.651],[12926,0.651],[22731,0.649],[24118,0.644],[26213,0.644],[15079,0.643]],"4.-1":[[8253,0.659],[9868,0.657],[22553,0.656],[3981,0.655],[26189,0.648],[3982,0.645],[17058,0.644],[20763,0.642]],"4.0":[[2382,0.708],[21289,0.658],[17541,0.647],[2394,0.646],[5181,0.644],[2383,0.643],[23254,0.643],[414,0.639]],"4.1":[[11469,0.494],[2262,0.488],[14180,0.48],[14197,0.47],[438,0.468],[15875,0.467],[11698,0.463],[25179,0.461]],"4.2":[[24886,0.675],[8225,0.675],[8549,0.666],[5217,0.664],[416,0.663],[12978,0.66],[25252,0.659],[26298,0.659]],"4.3":[[6168,0.606],[20287,0.589],[8724,0.585],[2110,0.579],[2053,0.578],[21270,0.578],[2537,0.576],[22732,0.576]],"4.4":[[18398,0.698],[5242,0.696],[10966,0.696],[23207,0.695],[4576,0.693],[12574,0.687],[23204,0.686],[23082,0.685]],"4.5":[[23060,0.686],[19186,0.677],[19191,0.674],[4003,0.673],[17068,0.672],[11304,0.672],[26225,0.672],[12963,0.665]],"4.6":[[26188,0.705],[25265,0.693],[8225,0.69],[16003,0.688],[3982,0.688],[26189,0.678],[3595,0.676],[16005,0.672]],"4.7":[[13259,0.677],[26292,0.653],[2051,0.645],[18427,0.641],[24853,0.637],[9008,0.61],[12959,0.606],[14960,0.596]],"5.-1":[[2456,0.708],[26294,0.7],[26295,0.69],[3983,0.669],[2364,0.662],[24904,0.656],[23246,0.652],[21333,0.65]],"5.0":[[22955,0.725],[1400,0.695],[20458,0.693],[26275,0.691],[26268,0.688],[26272,0.687],[26269,0.686],[23863,0.685]],"5.1":[[26190,0.703],[26198,0.694],[3591,0.685],[15518,0.683],[15502,0.68],[15635,0.678],[386,0.667],[14724,0.664]],"5.2":[[26292,0.659],[4761,0.649],[23101,0.648],[5609,0.642],[9887,0.64],[21475,0.637],[5903,0.636],[21333,0.632]],"5.3":[[13665,0.602],[5277,0.592],[15446,0.585],[24118,0.584],[15418,0.583],[18371,0.582],[17021,0.582],[8406,0.58]],"5.4":[[26294,0.632],[26295,0.627],[68,0.596],[4388,0.589],[2364,0.589],[21244,0.585],[9632,0.585],[60,0.582]],"5.5":[[26204,0.677],[26203,0.654],[3993,0.641],[15083,0.639],[26202,0.635],[3611,0.631],[17066,0.63],[15493,0.629]],"5.6":[[26292,0.73],[18427,0.678],[2051,0.677],[13259,0.671],[16820,0.656],[23236,0.653],[5903,0.641],[19445,0.637]],"5.7":[[11387,0.653],[16368,0.648],[4693,0.638],[8862,0.636],[18371,0.635],[22369,0.631],[21424,0.624],[404,0.624]],"6.-1":[[26204,0.715],[15493,0.711],[17065,0.705],[3992,0.692],[17066,0.691],[26203,0.688],[19816,0.685],[15494,0.676]],"6.0":[[19816,0.576],[15493,0.561],[3610,0.558],[24111,0.547],[19178,0.545],[7134,0.545],[17066,0.544],[410,0.542]],"6.1":[[3610,0.64],[3611,0.626],[26204,0.625],[26203,0.605],[15084,0.6],[17065,0.594],[9837,0.589],[21235,0.588]],"6.2":[[15493,0.632],[17043,0.624],[16123,0.603],[23550,0.601],[13983,0.6],[8076,0.595],[24263,0.592],[19147,0.591]],"6.3":[[14147,0.583],[17731,0.55],[17512,0.542],[3900,0.538],[16410,0.53],[8245,0.527],[7407,0.525],[13053,0.524]],"6.4":[[11051,0.56],[2370,0.554],[14553,0.553],[14259,0.551],[201,0.549],[14242,0.546],[6850,0.542],[23257,0.541]],"6.5":[[16213,0.623],[13891,0.623],[21237,0.616],[24031,0.613],[16557,0.611],[4345,0.606],[10339,0.604],[17335,0.603]],"6.6":[[21239,0.634],[21238,0.627],[26298,0.625],[17037,0.615],[10090,0.609],[9641,0.609],[19193,0.608],[12708,0.607]],"6.7":[[26202,0.668],[13662,0.623],[22531,0.619],[21373,0.614],[412,0.608],[26204,0.606],[26118,0.606],[16410,0.6]],"7.-1":[[8610,0.736],[8517,0.723],[22528,0.719],[2480,0.714],[412,0.712],[14458,0.71],[15088,0.709],[15493,0.705]],"7.0":[[20821,0.571],[14965,0.539],[22529,0.538],[24559,0.533],[23144,0.531],[22530,0.531],[23944,0.53],[4598,0.529]],"7.1":[[8610,0.634],[8517,0.608],[11076,0.601],[4719,0.6],[2333,0.599],[22787,0.597],[13365,0.596],[25973,0.593]],"7.2":[[8517,0.599],[8610,0.59],[26155,0.588],[15088,0.585],[26156,0.584],[103,0.577],[19820,0.576],[26157,0.572]],"7.3":[[46,0.629],[21372,0.575],[4094,0.572],[15493,0.563],[2327,0.56],[23556,0.553],[23650,0.553],[27,0.548]],"7.4":[[15087,0.66],[2338,0.659],[2337,0.654],[11295,0.652],[1413,0.648],[17018,0.648],[22864,0.647],[11086,0.643]],"7.5":[[22787,0.576],[23944,0.563],[5277,0.562],[8050,0.561],[9231,0.56],[4421,0.559],[11346,0.559],[2480,0.556]],"7.6":[[8387,0.653],[23471,0.648],[8388,0.639],[8517,0.639],[8264,0.638],[2333,0.635],[391,0.635],[24490,0.63]],"7.7":[[8517,0.667],[19820,0.644],[1829,0.641],[8610,0.638],[11125,0.637],[17482,0.627],[15079,0.623],[15088,0.622]],"8.-1":[[17048,0.739],[414,0.702],[15537,0.7],[3996,0.699],[3599,0.696],[17049,0.693],[23551,0.691],[19181,0.684]],"8.0":[[9462,0.523],[26126,0.523],[23551,0.498],[6199,0.497],[4610,0.497],[19181,0.494],[2199,0.493],[981,0.488]],"8.1":[[17049,0.698],[17048,0.667],[414,0.667],[8540,0.664],[23551,0.657],[3996,0.645],[3997,0.629],[3601,0.626]],"8.2":[[10566,0.53],[2074,0.506],[6735,0.501],[15710,0.5],[12406,0.496],[14180,0.495],[2800,0.495],[25177,0.493]],"8.3":[[19816,0.646],[24103,0.632],[18371,0.622],[17021,0.621],[24886,0.615],[26145,0.613],[70,0.612],[2373,0.609]],"8.4":[[15087,0.679],[11128,0.661],[8542,0.66],[13183,0.66],[26298,0.658],[12709,0.658],[17416,0.657],[12708,0.655]],"8.5":[[3595,0.713],[26188,0.712],[26204,0.71],[1912,0.708],[15408,0.708],[24886,0.708],[17062,0.708],[26305,0.707]],"8.6":[[8724,0.579],[379,0.576],[21270,0.556],[14151,0.536],[1904,0.533],[8186,0.533],[21366,0.53],[16003,0.53]],"8.7":[[414,0.665],[17048,0.65],[413,0.635],[15537,0.624],[3298,0.617],[3600,0.615],[15536,0.601],[17047,0.599]],"9.-1":[[26193,0.767],[26196,0.759],[26192,0.732],[25933,0.73],[17052,0.73],[379,0.729],[11128,0.728],[26294,0.725]],"9.0":[[26192,0.702],[3594,0.679],[13379,0.667],[26191,0.666],[26196,0.665],[15408,0.662],[17062,0.661],[8900,0.657]],"9.1":[[26205,0.72],[26204,0.691],[26206,0.688],[3374,0.687],[11299,0.673],[15087,0.67],[3611,0.669],[420,0.665]],"9.2":[[10251,0.709],[422,0.671],[19591,0.621],[10250,0.613],[4721,0.607],[1424,0.602],[7240,0.596],[1423,0.592]],"9.3":[[59,0.679],[21270,0.679],[8900,0.668],[26301,0.662],[11302,0.656],[19269,0.655],[26117,0.655],[19169,0.652]],"9.4":[[26193,0.716],[20480,0.706],[12602,0.704],[414,0.703],[23134,0.701],[21289,0.698],[26305,0.696],[20823,0.695]],"9.5":[[26192,0.679],[1912,0.667],[9641,0.66],[15408,0.657],[20327,0.656],[12709,0.655],[8245,0.654],[12708,0.652]],"9.6":[[13672,0.691],[25935,0.685],[23134,0.677],[25934,0.675],[5938,0.657],[3871,0.654],[21289,0.654],[25933,0.652]],"9.7":[[5919,0.702],[11145,0.694],[21289,0.679],[11144,0.676],[387,0.674],[14722,0.671],[23254,0.67],[26198,0.666]],"10.-1":[[8542,0.707],[15087,0.685],[58,0.685],[3608,0.683],[4693,0.68],[26200,0.679],[4001,0.674],[26204,0.673]],"10.0":[[426,0.61],[26219,0.605],[9844,0.573],[26218,0.563],[3619,0.557],[7642,0.518],[427,0.517],[3618,0.505]],"10.1":[[416,0.624],[3601,0.623],[12963,0.622],[15501,0.62],[12750,0.617],[26221,0.616],[6011,0.615],[7214,0.614]],"10.2":[[14896,0.559],[14881,0.557],[7506,0.552],[14902,0.55],[19793,0.549],[16699,0.549],[7516,0.544],[11509,0.541]],"10.3":[[6814,0.642],[20009,0.637],[8900,0.635],[23288,0.635],[2937,0.632],[7283,0.629],[7244,0.625],[15408,0.624]],"10.4":[[15087,0.698],[426,0.674],[2338,0.672],[11128,0.667],[392,0.665],[14455,0.664],[12598,0.663],[26230,0.663]],"10.5":[[26214,0.681],[26215,0.647],[21289,0.645],[21270,0.639],[1414,0.633],[1423,0.633],[414,0.624],[21424,0.62]],"10.6":[[21453,0.485],[6888,0.484],[7408,0.479],[5163,0.476],[19119,0.475],[12998,0.474],[4330,0.471],[21987,0.465]],"10.7":[[17062,0.709],[19269,0.701],[2382,0.701],[17052,0.7],[1423,0.699],[2394,0.69],[21289,0.69],[1842,0.687]],"11.-1":[[2513,0.687],[8468,0.684],[21366,0.683],[378,0.682],[13215,0.681],[26240,0.681],[2538,0.679],[2061,0.679]],"11.0":[[7539,0.739],[2855,0.721],[4897,0.716],[10919,0.712],[12103,0.71],[12833,0.71],[7840,0.709],[4218,0.707]],"11.1":[[12912,0.672],[1702,0.658],[2293,0.654],[23764,0.653],[24588,0.652],[11195,0.651],[11680,0.648],[18957,0.646]],"11.2":[[10601,0.68],[8719,0.674],[1,0.674],[23061,0.673],[11477,0.671],[16883,0.665],[16512,0.663],[14246,0.663]],"11.3":[[25945,0.685],[15677,0.684],[5861,0.679],[23287,0.678],[4638,0.674],[22748,0.664],[15806,0.653],[9978,0.65]],"11.4":[[16994,0.663],[4004,0.636],[3621,0.63],[13979,0.629],[19189,0.627],[17069,0.622],[15507,0.622],[21249,0.614]],"11.5":[[2297,0.699],[24238,0.686],[14070,0.682],[22786,0.681],[16883,0.67],[4936,0.67],[11477,0.667],[24814,0.662]],"11.6":[[18141,0.735],[26363,0.732],[23665,0.729],[26384,0.724],[7783,0.719],[18140,0.719],[23049,0.713],[26378,0.711]],"11.7":[[24238,0.678],[14765,0.67],[17010,0.668],[25355,0.667],[17532,0.665],[16883,0.663],[17993,0.659],[11912,0.658]],"12.-1":[[26224,0.771],[8802,0.77],[17068,0.766],[21231,0.765],[8932,0.758],[26225,0.752],[23060,0.749],[21247,0.742]],"12.0":[[10063,0.728],[22986,0.726],[15468,0.726],[8604,0.714],[26132,0.714],[15698,0.697],[23925,0.692],[26226,0.688]],"12.1":[[8932,0.733],[26225,0.714],[23925,0.706],[26224,0.705],[8802,0.701],[13980,0.698],[22791,0.698],[21247,0.692]],"12.2":[[21231,0.709],[23060,0.693],[17068,0.692],[21247,0.679],[8932,0.674],[8802,0.667],[17069,0.666],[8801,0.662]],"12.3":[[2297,0.669],[10063,0.669],[217,0.665],[19275,0.66],[16084,0.658],[15962,0.656],[12869,0.653],[19901,0.651]],"12.4":[[23925,0.66],[10063,0.649],[26208,0.646],[19185,0.631],[23924,0.63],[419,0.628],[424,0.628],[17068,0.624]],"12.5":[[14203,0.602],[26246,0.6],[7187,0.594],[6046,0.592],[13978,0.59],[21462,0.586],[19268,0.586],[13183,0.586]],"12.6":[[26295,0.614],[3606,0.613],[26200,0.605],[10090,0.605],[2337,0.605],[26188,0.599],[16448,0.597],[26196,0.597]],"12.7":[[26225,0.738],[8802,0.72],[26224,0.716],[23060,0.711],[8932,0.698],[17068,0.693],[15638,0.69],[16994,0.689]],"13.-1":[[15433,0.75],[17616,0.749],[13645,0.745],[23601,0.741],[23491,0.737],[6311,0.732],[10048,0.73],[9681,0.726]],"13.0":[[26241,0.684],[24130,0.667],[2538,0.662],[4034,0.658],[19227,0.657],[17586,0.656],[17533,0.656],[12982,0.651]],"13.1":[[10966,0.704],[23899,0.695],[17532,0.69],[10394,0.684],[19275,0.682],[2569,0.681],[2407,0.679],[20745,0.671]],"13.2":[[5264,0.644],[26241,0.607],[6573,0.603],[26386,0.602],[19448,0.597],[20486,0.595],[1889,0.594],[7251,0.594]],"13.3":[[26291,0.66],[8441,0.634],[23893,0.632],[6607,0.631],[8557,0.63],[2510,0.629],[23491,0.629],[19485,0.628]],"13.4":[[23894,0.671],[23893,0.664],[14463,0.657],[5132,0.653],[26291,0.648],[14481,0.644],[23236,0.643],[23903,0.642]],"13.5":[[23900,0.633],[13227,0.614],[17533,0.612],[23899,0.61],[17089,0.609],[11072,0.608],[13926,0.599],[17532,0.598]],"13.6":[[10399,0.661],[4034,0.611],[10869,0.608],[6607,0.599],[4647,0.598],[11071,0.598],[11528,0.596],[1709,0.595]],"13.7":[[26238,0.709],[8457,0.697],[7250,0.689],[7251,0.689],[23898,0.688],[3405,0.684],[3066,0.682],[7878,0.681]],"14.-1":[[26367,0.756],[17370,0.745],[6029,0.739],[17371,0.735],[17113,0.725],[3662,0.72],[23010,0.713],[17112,0.713]],"14.0":[[23893,0.724],[23894,0.683],[24870,0.68],[5287,0.677],[2510,0.677],[8696,0.672],[23902,0.67],[20776,0.669]],"14.1":[[23919,0.718],[5287,0.703],[15965,0.692],[613,0.692],[12779,0.688],[8599,0.684],[11417,0.683],[1889,0.681]],"14.2":[[4225,0.678],[23764,0.678],[5132,0.666],[11195,0.654],[3242,0.654],[25004,0.651],[9297,0.643],[8725,0.641]],"14.3":[[21889,0.715],[26320,0.715],[16218,0.712],[4787,0.701],[11340,0.7],[6834,0.699],[19888,0.699],[3660,0.694]],"14.4":[[19448,0.69],[20366,0.69],[15412,0.682],[5264,0.679],[9217,0.676],[10408,0.675],[24869,0.673],[23978,0.67]],"14.5":[[5132,0.72],[14481,0.714],[23236,0.691],[23893,0.69],[23894,0.689],[3662,0.686],[23882,0.684],[14270,0.678]],"14.6":[[1908,0.694],[23316,0.689],[5984,0.678],[1909,0.672],[86,0.669],[23184,0.655],[9769,0.653],[14557,0.652]],"14.7":[[20563,0.72],[13657,0.715],[10055,0.712],[24184,0.71],[217,0.709],[9923,0.705],[15698,0.704],[12779,0.704]],"15.-1":[[13311,0.702],[6036,0.69],[15433,0.686],[6311,0.685],[22975,0.684],[15599,0.681],[18416,0.681],[18474,0.68]],"15.0":[[26292,0.672],[15585,0.672],[4761,0.66],[16820,0.654],[23101,0.646],[21475,0.637],[18427,0.636],[24129,0.632]],"15.1":[[10048,0.741],[23601,0.729],[23492,0.725],[22975,0.721],[1615,0.72],[1614,0.718],[13645,0.714],[4035,0.713]],"15.2":[[10049,0.73],[22975,0.716],[18416,0.704],[20786,0.699],[13646,0.693],[6311,0.691],[13645,0.69],[13311,0.69]],"15.3":[[8782,0.677],[2102,0.675],[14929,0.664],[2495,0.662],[21191,0.661],[6834,0.657],[21190,0.651],[12510,0.651]],"15.4":[[26321,0.68],[19495,0.658],[19494,0.643],[19493,0.64],[23123,0.625],[19491,0.621],[7226,0.621],[1919,0.62]],"15.5":[[23089,0.667],[11386,0.658],[9201,0.649],[23227,0.642],[17394,0.634],[20271,0.633],[5891,0.616],[1876,0.614]],"15.6":[[3682,0.653],[9371,0.649],[17533,0.646],[5933,0.646],[11366,0.645],[9108,0.643],[15098,0.641],[453,0.638]],"15.7":[[79,0.595],[23898,0.591],[20775,0.59],[4596,0.589],[17586,0.589],[2564,0.587],[12669,0.584],[17533,0.583]],"16.-1":[[19204,0.728],[6553,0.711],[21385,0.706],[16142,0.705],[26255,0.705],[19199,0.701],[8468,0.701],[23838,0.699]],"16.0":[[23078,0.683],[20258,0.675],[10925,0.675],[26242,0.672],[19204,0.655],[11417,0.654],[12662,0.65],[5114,0.646]],"16.1":[[23121,0.668],[1848,0.667],[19204,0.66],[26255,0.656],[20304,0.651],[18379,0.65],[25303,0.649],[8506,0.643]],"16.2":[[3591,0.689],[9641,0.683],[17021,0.676],[26298,0.676],[21234,0.67],[8539,0.667],[70,0.667],[24103,0.666]],"16.3":[[19169,0.678],[614,0.659],[3901,0.656],[26298,0.65],[19205,0.65],[21464,0.645],[26301,0.642],[23170,0.641]],"16.4":[[9629,0.689],[15079,0.667],[17023,0.652],[26173,0.651],[12598,0.649],[395,0.648],[26207,0.645],[12708,0.645]],"16.5":[[26255,0.725],[10966,0.698],[26287,0.683],[19275,0.682],[5242,0.665],[8506,0.658],[23884,0.656],[1888,0.656]],"16.6":[[26255,0.722],[10966,0.718],[23118,0.697],[19204,0.687],[18398,0.687],[19275,0.682],[16798,0.682],[26249,0.681]],"16.7":[[26255,0.701],[22359,0.688],[3655,0.671],[24919,0.653],[612,0.65],[19227,0.647],[18376,0.645],[9001,0.645]],"17.-1":[[22371,0.782],[8180,0.766],[15042,0.765],[26256,0.754],[20450,0.751],[26253,0.751],[23879,0.74],[2121,0.737]],"17.0":[[22596,0.774],[26254,0.771],[23877,0.77],[14523,0.762],[11135,0.756],[21988,0.745],[26256,0.732],[13887,0.73]],"17.1":[[26246,0.687],[8123,0.665],[10022,0.662],[18315,0.655],[25767,0.65],[23645,0.65],[25766,0.649],[2799,0.641]],"17.2":[[2121,0.669],[14263,0.656],[14230,0.655],[18720,0.654],[15042,0.653],[15041,0.645],[7703,0.645],[12209,0.645]],"17.3":[[23876,0.617],[23877,0.61],[22596,0.6],[26256,0.596],[26253,0.595],[5092,0.589],[14521,0.588],[13884,0.584]],"17.4":[[12706,0.7],[26254,0.699],[20287,0.695],[22369,0.693],[26257,0.687],[23877,0.681],[11136,0.68],[26256,0.67]],"17.5":[[26254,0.741],[23877,0.713],[26257,0.709],[14523,0.701],[21988,0.691],[6753,0.685],[22365,0.673],[6593,0.673]],"17.6":[[20756,0.677],[6040,0.656],[23919,0.653],[14481,0.646],[13220,0.643],[14552,0.642],[5242,0.641],[2540,0.639]],"17.7":[[23877,0.709],[22596,0.68],[21140,0.679],[8177,0.676],[15514,0.673],[14523,0.673],[15424,0.673],[20287,0.669]],"18.-1":[[26269,0.787],[9927,0.745],[2447,0.739],[2448,0.738],[23864,0.733],[22955,0.727],[26274,0.719],[4043,0.719]],"18.0":[[21419,0.684],[2457,0.677],[26272,0.677],[23111,0.67],[5913,0.669],[8856,0.669],[17406,0.668],[24332,0.668]],"18.1":[[26272,0.721],[1895,0.708],[19241,0.707],[1898,0.695],[5912,0.686],[8856,0.682],[26273,0.679],[11402,0.676]],"18.2":[[23244,0.537],[13605,0.505],[19591,0.504],[23628,0.503],[4592,0.501],[17512,0.5],[1099,0.5],[25176,0.496]],"18.3":[[26271,0.734],[8141,0.705],[21417,0.7],[14535,0.698],[2455,0.695],[8587,0.684],[23111,0.684],[9015,0.682]],"18.4":[[1898,0.678],[19242,0.677],[19241,0.658],[6595,0.654],[24837,0.651],[15421,0.648],[26275,0.646],[9202,0.644]],"18.5":[[17625,0.703],[19241,0.661],[22430,0.649],[22955,0.647],[26272,0.643],[19242,0.643],[12585,0.639],[1895,0.634]],"18.6":[[23247,0.647],[5913,0.646],[23111,0.642],[19888,0.631],[5248,0.631],[9209,0.63],[20295,0.629],[1898,0.622]],"18.7":[[19241,0.62],[26272,0.617],[1895,0.606],[24332,0.605],[12585,0.603],[5247,0.6],[24877,0.597],[22955,0.596]],"19.-1":[[18398,0.76],[9960,0.756],[15644,0.752],[3651,0.743],[4576,0.741],[23142,0.74],[17086,0.734],[20325,0.734]],"19.0":[[23142,0.681],[20325,0.676],[21,0.671],[23275,0.669],[24190,0.669],[12996,0.666],[3651,0.664],[26234,0.663]],"19.1":[[18024,0.606],[25221,0.605],[15031,0.6],[1099,0.6],[15030,0.598],[18394,0.595],[5037,0.593],[26262,0.591]],"19.2":[[4576,0.728],[17521,0.723],[23515,0.721],[626,0.713],[18398,0.712],[7884,0.712],[20325,0.712],[23142,0.709]],"19.3":[[26258,0.744],[3829,0.716],[596,0.715],[16890,0.708],[23288,0.708],[23539,0.695],[17449,0.695],[24097,0.694]],"19.4":[[26258,0.589],[5037,0.589],[594,0.585],[16507,0.582],[16874,0.578],[16270,0.575],[13008,0.572],[26231,0.572]],"19.5":[[21971,0.644],[23515,0.641],[7286,0.64],[22414,0.636],[18091,0.631],[16160,0.631],[8713,0.623],[2491,0.623]],"19.6":[[6910,0.713],[12777,0.706],[22568,0.699],[13428,0.691],[2658,0.685],[13429,0.684],[591,0.684],[25274,0.682]],"19.7":[[26255,0.657],[5242,0.654],[4576,0.65],[18398,0.641],[17110,0.638],[19275,0.637],[25967,0.635],[19864,0.633]],"20.-1":[[591,0.726],[9712,0.725],[12624,0.722],[12777,0.712],[8150,0.705],[24213,0.705],[13923,0.703],[16458,0.701]],"20.0":[[4133,0.718],[6784,0.713],[14216,0.704],[24829,0.703],[16693,0.69],[4132,0.687],[18990,0.684],[11982,0.683]],"20.1":[[4165,0.661],[13367,0.652],[13368,0.649],[25201,0.634],[26233,0.632],[2303,0.632],[23348,0.629],[13403,0.625]],"20.2":[[21996,0.654],[20174,0.63],[2656,0.614],[3455,0.606],[2655,0.597],[13713,0.596],[5009,0.596],[1776,0.595]],"20.3":[[5275,0.665],[3181,0.65],[11829,0.65],[25251,0.648],[3180,0.645],[3178,0.642],[1227,0.637],[16251,0.636]],"20.4":[[22006,0.669],[4954,0.665],[5274,0.665],[22005,0.66],[2136,0.66],[12096,0.659],[25027,0.656],[25025,0.656]],"20.5":[[12787,0.702],[12782,0.685],[12151,0.674],[22571,0.662],[22200,0.66],[22808,0.658],[15526,0.655],[12173,0.652]],"20.6":[[13598,0.694],[9614,0.675],[9202,0.665],[15615,0.655],[23237,0.652],[2632,0.644],[11426,0.636],[1226,0.635]],"20.7":[[23853,0.62],[26199,0.607],[15095,0.606],[23835,0.605],[3901,0.605],[5919,0.602],[26081,0.601],[9667,0.601]],"21.-1":[[2396,0.682],[22401,0.654],[2395,0.654],[23118,0.653],[8900,0.653],[1840,0.647],[16802,0.647],[2397,0.646]],"21.0":[[19275,0.671],[21291,0.658],[2421,0.652],[10966,0.651],[9222,0.645],[14509,0.644],[1860,0.64],[26241,0.64]],"21.1":[[13259,0.712],[14960,0.66],[12602,0.624],[2051,0.619],[8633,0.61],[6780,0.61],[26123,0.607],[20318,0.605]],"21.2":[[18030,0.696],[8458,0.685],[12669,0.682],[13227,0.682],[8551,0.671],[26238,0.67],[20775,0.668],[6090,0.667]],"21.3":[[14463,0.72],[8696,0.693],[8551,0.69],[9614,0.684],[10394,0.681],[23895,0.677],[2510,0.676],[1226,0.675]],"21.4":[[3622,0.698],[21289,0.682],[21446,0.681],[3907,0.674],[19269,0.672],[5931,0.668],[17444,0.658],[26305,0.657]],"21.5":[[9614,0.669],[24820,0.641],[1226,0.629],[1892,0.625],[1478,0.624],[613,0.623],[2081,0.617],[1860,0.614]],"21.6":[[25518,0.585],[21108,0.579],[23973,0.571],[9642,0.568],[25903,0.558],[1639,0.558],[25519,0.555],[10141,0.555]],"21.7":[[23680,0.6],[4334,0.598],[2785,0.586],[3645,0.586],[23660,0.586],[11181,0.585],[13621,0.585],[18131,0.582]],"22.-1":[[20787,0.699],[20111,0.693],[22213,0.685],[20428,0.683],[20430,0.683],[3861,0.674],[1876,0.673],[8836,0.672]],"22.0":[[13629,0.671],[8080,0.669],[1926,0.665],[5289,0.663],[19906,0.651],[8602,0.651],[13627,0.648],[1870,0.643]],"22.1":[[26317,0.638],[6606,0.603],[9451,0.591],[24607,0.591],[3418,0.57],[5129,0.57],[8031,0.565],[21203,0.562]],"22.2":[[26383,0.672],[26381,0.621],[26382,0.616],[14955,0.61],[6738,0.594],[26384,0.593],[5893,0.587],[26380,0.586]],"22.3":[[1616,0.7],[1877,0.693],[20786,0.677],[24210,0.667],[1615,0.665],[3862,0.66],[20111,0.657],[17553,0.654]],"22.4":[[26276,0.683],[25222,0.674],[2225,0.672],[14967,0.671],[25226,0.669],[26358,0.667],[8380,0.665],[3745,0.661]],"22.5":[[8981,0.669],[19896,0.66],[7111,0.652],[19777,0.643],[7174,0.629],[203,0.627],[3023,0.627],[26190,0.622]],"22.6":[[2440,0.59],[23262,0.589],[20791,0.575],[20787,0.572],[8831,0.572],[26189,0.57],[22385,0.566],[7232,0.558]],"22.7":[[8079,0.703],[17553,0.684],[5928,0.652],[12779,0.64],[5287,0.638],[23262,0.636],[8808,0.628],[15965,0.627]],"23.-1":[[22653,0.804],[17110,0.784],[15017,0.781],[4566,0.776],[23152,0.767],[20335,0.767],[23284,0.766],[15098,0.763]],"23.0":[[26035,0.71],[3622,0.703],[5931,0.691],[22653,0.679],[20311,0.678],[24474,0.676],[23450,0.661],[22587,0.66]],"23.1":[[3622,0.702],[14995,0.668],[387,0.668],[4604,0.667],[13366,0.663],[26035,0.659],[8420,0.657],[17599,0.656]],"23.2":[[15017,0.642],[2559,0.635],[8826,0.631],[2575,0.629],[19275,0.622],[25966,0.617],[25965,0.616],[23884,0.616]],"23.3":[[20311,0.625],[23853,0.619],[20389,0.616],[17022,0.61],[16146,0.604],[8702,0.598],[24911,0.592],[11122,0.591]],"23.4":[[26308,0.745],[12597,0.716],[12761,0.69],[10013,0.689],[12759,0.68],[23131,0.661],[5394,0.652],[12760,0.645]],"23.5":[[20256,0.648],[23069,0.646],[15410,0.645],[13220,0.644],[6040,0.639],[20258,0.638],[23205,0.63],[9614,0.628]],"23.6":[[11417,0.65],[15017,0.649],[23123,0.648],[13220,0.644],[10966,0.643],[9614,0.637],[2559,0.637],[1888,0.636]],"23.7":[[17433,0.621],[22397,0.619],[3622,0.615],[15017,0.613],[15482,0.611],[24148,0.611],[4444,0.61],[15234,0.607]],"24.-1":[[14246,0.699],[16512,0.697],[16063,0.688],[3843,0.683],[1853,0.682],[14251,0.679],[20405,0.678],[1183,0.674]],"24.0":[[26320,0.678],[26321,0.67],[15449,0.668],[21475,0.667],[16514,0.658],[1442,0.657],[19489,0.639],[7630,0.638]],"24.1":[[2502,0.666],[24310,0.663],[23011,0.663],[8612,0.659],[15449,0.658],[23590,0.657],[5756,0.655],[15525,0.654]],"24.2":[[14252,0.659],[1442,0.652],[26320,0.648],[14253,0.645],[26333,0.644],[26370,0.64],[20766,0.637],[7783,0.636]],"24.3":[[2302,0.573],[11026,0.572],[26321,0.565],[19940,0.564],[9629,0.56],[15079,0.556],[17042,0.556],[22787,0.554]],"24.4":[[1,0.591],[9847,0.588],[10601,0.586],[13516,0.584],[13517,0.578],[15986,0.577],[24650,0.576],[16569,0.573]],"24.5":[[26320,0.691],[1442,0.687],[23534,0.682],[26321,0.68],[17010,0.677],[14054,0.677],[16513,0.677],[1581,0.667]],"24.6":[[14246,0.692],[10601,0.674],[10578,0.673],[16513,0.67],[928,0.664],[22200,0.66],[16493,0.654],[11681,0.654]],"24.7":[[1490,0.614],[4788,0.603],[12788,0.595],[23051,0.594],[13036,0.591],[23466,0.59],[2497,0.58],[4787,0.578]],"25.-1":[[18440,0.718],[23190,0.712],[23322,0.712],[26241,0.703],[5991,0.701],[4626,0.699],[8470,0.697],[2513,0.692]],"25.0":[[23260,0.637],[26382,0.637],[19885,0.626],[1923,0.617],[1922,0.617],[22679,0.615],[5927,0.611],[2504,0.603]],"25.1":[[23260,0.684],[105,0.669],[5927,0.657],[13939,0.652],[4604,0.652],[26206,0.651],[2429,0.641],[26145,0.641]],"25.2":[[26321,0.588],[19493,0.583],[19495,0.582],[22854,0.578],[21429,0.576],[19494,0.576],[1919,0.57],[13696,0.57]],"25.3":[[5255,0.607],[16957,0.604],[5389,0.584],[2063,0.58],[2803,0.575],[25962,0.574],[15429,0.57],[11157,0.568]],"25.4":[[15496,0.738],[13289,0.729],[22781,0.726],[15635,0.723],[23258,0.718],[23903,0.717],[15634,0.709],[23122,0.704]],"25.5":[[16895,0.599],[5256,0.596],[18474,0.588],[10963,0.588],[3642,0.587],[22975,0.586],[10049,0.586],[20795,0.584]],"25.6":[[15595,0.651],[24781,0.631],[17807,0.622],[25190,0.62],[24713,0.618],[25741,0.617],[9332,0.615],[17802,0.615]],"25.7":[[26317,0.647],[18572,0.636],[6606,0.634],[9231,0.629],[18573,0.628],[2504,0.622],[1923,0.621],[20768,0.612]],"26.-1":[[26281,0.751],[18440,0.746],[104,0.744],[23665,0.741],[8828,0.741],[10419,0.741],[16917,0.74],[23887,0.739]],"26.0":[[14489,0.689],[12941,0.684],[23011,0.673],[3010,0.672],[6580,0.672],[12942,0.67],[7541,0.668],[21204,0.667]],"26.1":[[7976,0.669],[1056,0.654],[1325,0.65],[26261,0.649],[7974,0.647],[10930,0.646],[17871,0.638],[11547,0.636]],"26.2":[[26363,0.739],[10394,0.739],[23665,0.724],[26377,0.723],[21641,0.722],[22251,0.721],[1442,0.717],[16917,0.715]],"26.3":[[8872,0.709],[26372,0.707],[13362,0.695],[4657,0.687],[10419,0.687],[18411,0.684],[22779,0.684],[17382,0.683]],"26.4":[[26341,0.618],[23663,0.612],[8453,0.612],[25675,0.605],[7232,0.605],[18558,0.602],[18556,0.596],[26378,0.596]],"26.5":[[9945,0.619],[25360,0.611],[18470,0.604],[26323,0.603],[8557,0.601],[25359,0.598],[4673,0.598],[17423,0.588]],"26.6":[[8474,0.656],[19221,0.652],[14124,0.651],[3666,0.65],[10203,0.649],[8137,0.647],[13024,0.641],[23057,0.639]],"26.7":[[4871,0.698],[12942,0.695],[19503,0.681],[104,0.678],[8314,0.669],[23887,0.664],[13033,0.664],[26281,0.664]],"27.-1":[[17606,0.783],[10331,0.772],[4025,0.768],[22394,0.762],[7784,0.759],[22773,0.759],[22251,0.759],[22395,0.758]],"27.0":[[7546,0.605],[14738,0.575],[22583,0.571],[11372,0.565],[7547,0.562],[16468,0.56],[16925,0.557],[23007,0.556]],"27.1":[[15530,0.697],[18558,0.679],[10331,0.665],[3440,0.664],[26341,0.661],[12567,0.655],[23859,0.655],[3816,0.655]],"27.2":[[22394,0.782],[26377,0.768],[22773,0.767],[22772,0.755],[22403,0.753],[22395,0.749],[22774,0.749],[26379,0.747]],"27.3":[[26343,0.648],[14573,0.645],[1451,0.639],[22250,0.638],[10331,0.636],[20777,0.632],[7784,0.628],[26333,0.621]],"27.4":[[13255,0.722],[26381,0.694],[26384,0.692],[4025,0.682],[18463,0.678],[15415,0.676],[5349,0.664],[26341,0.663]],"27.5":[[14215,0.727],[7545,0.721],[4398,0.711],[22777,0.699],[13389,0.684],[3888,0.677],[13989,0.676],[7999,0.674]],"27.6":[[18533,0.618],[5623,0.612],[11060,0.595],[15043,0.593],[26371,0.592],[25359,0.59],[21190,0.59],[25358,0.589]],"27.7":[[10208,0.702],[9193,0.7],[10019,0.696],[19543,0.694],[4657,0.694],[19540,0.693],[13013,0.691],[19424,0.69]],"28.-1":[[26325,0.72],[12617,0.701],[965,0.7],[7311,0.696],[10271,0.695],[6639,0.694],[19537,0.69],[5616,0.689]],"28.0":[[17005,0.647],[13263,0.646],[23052,0.629],[7311,0.623],[11157,0.621],[17122,0.617],[9952,0.616],[26329,0.613]],"28.1":[[17129,0.699],[24851,0.695],[9943,0.687],[17386,0.683],[21432,0.679],[17128,0.676],[16467,0.672],[26350,0.67]],"28.2":[[3674,0.706],[9548,0.671],[12617,0.66],[25961,0.659],[1454,0.657],[8605,0.655],[23047,0.654],[6054,0.652]],"28.3":[[11869,0.654],[14070,0.653],[15745,0.643],[1454,0.643],[9548,0.638],[8383,0.635],[15744,0.631],[14069,0.629]],"28.4":[[19256,0.676],[26371,0.671],[6643,0.666],[19483,0.662],[10087,0.657],[967,0.654],[16957,0.652],[9065,0.649]],"28.5":[[12787,0.687],[14989,0.65],[3060,0.649],[25298,0.639],[2575,0.638],[15995,0.635],[21634,0.631],[12786,0.631]],"28.6":[[23051,0.647],[11168,0.634],[21474,0.633],[14123,0.63],[7308,0.629],[16525,0.625],[17527,0.625],[10411,0.622]],"28.7":[[6054,0.69],[14092,0.685],[4056,0.664],[11891,0.655],[25578,0.651],[11913,0.65],[25587,0.646],[12,0.644]],"29.-1":[[2131,0.661],[8824,0.628],[4163,0.624],[17664,0.622],[12515,0.62],[3030,0.62],[1864,0.619],[19210,0.619]],"29.0":[[10455,0.616],[3267,0.572],[24741,0.569],[26180,0.566],[22176,0.565],[9646,0.559],[14003,0.559],[1430,0.558]],"29.1":[[23055,0.697],[10270,0.686],[7307,0.678],[26345,0.66],[23057,0.659],[6334,0.658],[16971,0.657],[17383,0.652]],"29.2":[[12745,0.635],[26146,0.619],[8824,0.602],[12941,0.594],[116,0.59],[21427,0.589],[22613,0.589],[5566,0.582]],"29.3":[[12941,0.616],[13183,0.613],[5566,0.6],[26281,0.585],[20777,0.584],[13298,0.58],[14506,0.579],[104,0.578]],"29.4":[[13696,0.653],[23051,0.627],[16514,0.615],[10406,0.615],[26321,0.614],[19492,0.611],[15449,0.61],[19494,0.606]],"29.5":[[3823,0.616],[15095,0.613],[387,0.608],[2329,0.606],[14995,0.603],[13692,0.6],[5987,0.597],[5870,0.597]],"29.6":[[20301,0.66],[13978,0.657],[23920,0.625],[17584,0.624],[324,0.612],[3808,0.61],[8385,0.606],[23254,0.606]],"29.7":[[23058,0.674],[23050,0.67],[26371,0.666],[19256,0.664],[5390,0.663],[26387,0.658],[14124,0.657],[25963,0.656]],"30.-1":[[3668,0.697],[26372,0.689],[25340,0.686],[16403,0.682],[4062,0.681],[12016,0.68],[12941,0.68],[3671,0.68]],"30.0":[[3960,0.697],[2116,0.671],[2117,0.663],[8783,0.647],[12583,0.646],[2477,0.641],[14245,0.639],[17576,0.633]],"30.1":[[9617,0.589],[6736,0.566],[19213,0.556],[3864,0.549],[24544,0.546],[22081,0.54],[11378,0.538],[19944,0.537]],"30.2":[[4869,0.628],[11477,0.615],[19502,0.611],[25205,0.609],[4870,0.608],[15962,0.604],[25355,0.604],[14159,0.601]],"30.3":[[22851,0.684],[8626,0.679],[26317,0.672],[12981,0.671],[8862,0.665],[3418,0.657],[23944,0.654],[21367,0.65]],"30.4":[[20301,0.675],[10007,0.658],[26372,0.656],[21366,0.653],[19227,0.651],[18375,0.649],[6001,0.647],[20302,0.647]],"30.5":[[3632,0.671],[9669,0.668],[22414,0.668],[13094,0.664],[24342,0.661],[4693,0.658],[4648,0.656],[1472,0.655]],"30.6":[[3671,0.646],[26375,0.638],[14481,0.628],[3784,0.622],[10959,0.62],[21392,0.619],[3669,0.611],[22183,0.61]],"30.7":[[24837,0.666],[5248,0.658],[9209,0.652],[26275,0.652],[23247,0.649],[19242,0.648],[22344,0.643],[23869,0.642]],"31.-1":[[26248,0.794],[15407,0.769],[23118,0.766],[4622,0.764],[23254,0.75],[8900,0.748],[22723,0.742],[16449,0.742]],"31.0":[[19269,0.712],[26199,0.708],[26248,0.7],[13209,0.696],[22723,0.693],[3907,0.685],[9217,0.683],[11123,0.682]],"31.1":[[1848,0.608],[8407,0.579],[14931,0.568],[18379,0.567],[22814,0.566],[12395,0.566],[22813,0.565],[24532,0.563]],"31.2":[[3010,0.702],[17533,0.672],[17534,0.671],[26238,0.667],[18030,0.659],[22775,0.656],[13227,0.655],[7252,0.651]],"31.3":[[14201,0.701],[4444,0.694],[15017,0.689],[9656,0.688],[4489,0.686],[15234,0.679],[3622,0.677],[9371,0.676]],"32.-1":[[26248,0.763],[15407,0.753],[17774,0.737],[16449,0.735],[22723,0.734],[8064,0.731],[11123,0.729],[15634,0.729]],"32.0":[[21393,0.631],[539,0.625],[6769,0.623],[15520,0.621],[15449,0.617],[26321,0.615],[13252,0.613],[16055,0.613]],"32.1":[[15895,0.64],[3947,0.636],[14243,0.629],[25203,0.623],[5730,0.622],[21152,0.621],[2125,0.619],[15942,0.618]],"32.2":[[10251,0.742],[422,0.668],[7240,0.667],[14219,0.658],[1424,0.656],[26111,0.654],[10250,0.654],[22764,0.654]],"33.-1":[[8748,0.777],[25933,0.765],[22782,0.755],[25288,0.754],[23903,0.753],[8201,0.751],[21141,0.751],[15635,0.75]],"33.0":[[15087,0.67],[17021,0.65],[9641,0.641],[26298,0.632],[26206,0.628],[9640,0.625],[26204,0.623],[17020,0.617]],"33.1":[[15635,0.742],[15502,0.734],[26198,0.706],[386,0.702],[26190,0.697],[15496,0.695],[8724,0.694],[15518,0.684]],"34.-1":[[1912,0.751],[19269,0.747],[5182,0.745],[19169,0.742],[1423,0.737],[11123,0.737],[24912,0.736],[12709,0.734]],"34.0":[[24112,0.669],[11122,0.657],[22735,0.656],[9636,0.653],[22989,0.652],[16858,0.652],[24113,0.652],[65,0.652]],"34.1":[[19269,0.738],[21289,0.734],[3907,0.724],[26198,0.721],[16192,0.718],[3622,0.709],[21446,0.707],[26098,0.707]],"34.2":[[15087,0.679],[26206,0.675],[12708,0.663],[17416,0.659],[26295,0.659],[4693,0.656],[24886,0.655],[3374,0.654]],"35.-1":[[387,0.748],[10251,0.747],[1424,0.746],[22746,0.742],[11145,0.74],[22764,0.74],[1423,0.737],[9840,0.733]],"35.0":[[21234,0.691],[15087,0.69],[26204,0.684],[26206,0.676],[26298,0.672],[24886,0.671],[3374,0.67],[26200,0.664]],"35.1":[[15962,0.7],[3612,0.696],[423,0.696],[3611,0.676],[424,0.667],[19583,0.667],[3374,0.665],[3613,0.665]],"36.-1":[[3591,0.759],[14723,0.711],[15496,0.711],[15635,0.71],[386,0.707],[26198,0.705],[8868,0.705],[11898,0.703]],"36.0":[[15518,0.723],[26198,0.722],[386,0.717],[385,0.695],[26190,0.695],[15502,0.679],[8868,0.676],[15635,0.676]],"36.1":[[26198,0.726],[15635,0.706],[26190,0.704],[15495,0.703],[13289,0.695],[14723,0.689],[21187,0.688],[21427,0.687]],"37.-1":[[19205,0.795],[25915,0.776],[14207,0.765],[5951,0.758],[17769,0.755],[11454,0.754],[22653,0.753],[9614,0.753]],"37.0":[[4565,0.752],[17110,0.745],[4566,0.736],[7246,0.733],[4681,0.73],[15017,0.729],[26308,0.729],[20266,0.728]],"37.1":[[24474,0.635],[3398,0.628],[16529,0.625],[7236,0.618],[17540,0.617],[6572,0.615],[4554,0.614],[4553,0.611]],"38.-1":[[11333,0.672],[6687,0.665],[11938,0.664],[4562,0.664],[1513,0.661],[4561,0.659],[4564,0.658],[9655,0.658]],"38.0":[[24767,0.587],[2476,0.57],[860,0.56],[17700,0.552],[11027,0.552],[11789,0.551],[3968,0.549],[26073,0.549]],"38.1":[[19147,0.676],[381,0.666],[22587,0.663],[11175,0.659],[11584,0.655],[23484,0.653],[11938,0.652],[9238,0.649]],"39.-1":[[23123,0.779],[14243,0.772],[613,0.756],[19261,0.752],[9702,0.751],[8781,0.75],[4567,0.747],[23205,0.747]],"39.0":[[26320,0.68],[19966,0.634],[26321,0.629],[12787,0.625],[11417,0.624],[11339,0.623],[12788,0.621],[16911,0.621]],"39.1":[[8824,0.599],[19210,0.598],[12745,0.592],[12744,0.585],[1864,0.583],[4550,0.582],[22613,0.581],[15100,0.579]],"40.-1":[[14251,0.752],[2588,0.736],[14246,0.73],[1921,0.728],[3945,0.723],[8258,0.721],[18362,0.715],[1145,0.715]],"40.0":[[10943,0.693],[19140,0.687],[4218,0.68],[14710,0.679],[10944,0.677],[13223,0.675],[8612,0.675],[1717,0.674]],"40.1":[[18554,0.655],[10259,0.652],[14215,0.645],[1950,0.637],[12942,0.632],[16823,0.632],[9038,0.631],[12941,0.629]],"41.-1":[[20996,0.705],[23118,0.705],[9614,0.702],[4622,0.7],[19235,0.699],[11446,0.695],[21082,0.693],[2069,0.689]],"41.0":[[12708,0.674],[26145,0.669],[12709,0.663],[9629,0.658],[8804,0.655],[11302,0.651],[15079,0.65],[3022,0.642]],"41.1":[[5264,0.733],[2508,0.699],[11417,0.697],[4034,0.686],[10394,0.686],[3662,0.686],[23903,0.685],[1860,0.683]],"42.-1":[[23238,0.797],[5904,0.778],[20287,0.776],[23102,0.775],[6593,0.767],[22377,0.757],[26249,0.747],[1841,0.74]],"42.0":[[8129,0.724],[22369,0.715],[26267,0.703],[26254,0.701],[9650,0.698],[26266,0.695],[23102,0.692],[8130,0.692]],"42.1":[[26277,0.738],[26276,0.695],[26358,0.691],[19381,0.683],[11067,0.682],[8996,0.68],[8837,0.672],[16830,0.667]],"43.-1":[[26321,0.666],[24416,0.664],[23920,0.659],[13298,0.658],[16406,0.657],[10223,0.652],[14243,0.651],[23087,0.651]],"43.0":[[13298,0.639],[22855,0.605],[9040,0.598],[19497,0.595],[19498,0.595],[13699,0.591],[8447,0.588],[19167,0.585]],"43.1":[[13298,0.653],[5542,0.637],[13687,0.637],[6264,0.633],[13515,0.632],[19519,0.63],[26345,0.625],[24650,0.622]],"44.-1":[[23925,0.706],[15065,0.696],[11424,0.69],[8801,0.685],[256,0.678],[21212,0.672],[4001,0.67],[10008,0.668]],"44.0":[[10008,0.645],[15062,0.622],[387,0.619],[25612,0.619],[8126,0.616],[21207,0.612],[15061,0.612],[13508,0.609]],"44.1":[[18769,0.621],[12339,0.617],[18846,0.616],[115,0.614],[22487,0.614],[538,0.612],[12296,0.607],[18353,0.607]],"45.-1":[[21289,0.711],[20322,0.699],[18498,0.699],[24213,0.697],[22680,0.697],[5931,0.696],[26246,0.693],[14265,0.692]],"45.0":[[21456,0.673],[17048,0.657],[3997,0.65],[20339,0.648],[17049,0.645],[23288,0.644],[23459,0.643],[21454,0.642]],"45.1":[[1545,0.62],[12455,0.599],[20059,0.59],[25221,0.589],[22414,0.587],[15031,0.586],[12456,0.586],[450,0.583]]},"doc":{},"con":{"C001":{"cards":[[16,0.618],[14,0.606],[40,0.601]],"an":[[11366,0.653],[4034,0.649],[17358,0.646],[5264,0.644],[21900,0.628]]},"C002":{"cards":[[40,0.743],[42,0.743],[32,0.724]],"an":[[23205,0.782],[23068,0.78],[20258,0.776],[18376,0.766],[26029,0.763]]},"C003":{"cards":[[40,0.698],[32,0.677],[38,0.676]],"an":[[20996,0.722],[26029,0.721],[19204,0.72],[22781,0.715],[12760,0.704]]},"C004":{"cards":[[25,0.686],[41,0.668],[18,0.598]],"an":[[14246,0.677],[5991,0.674],[24542,0.658],[20373,0.65],[23534,0.649]]},"C005":{"cards":[[35,0.748],[32,0.707],[10,0.707]],"an":[[12709,0.774],[8803,0.76],[5185,0.757],[1912,0.751],[22871,0.749]]},"C006":{"cards":[[6,0.76],[1,0.748],[2,0.745]],"an":[[20824,0.774],[395,0.765],[10091,0.764],[25098,0.759],[24886,0.755]]},"C007":{"cards":[[7,0.674],[6,0.673],[11,0.655]],"an":[[20824,0.689],[22894,0.687],[1830,0.682],[26200,0.682],[12699,0.68]]},"C008":{"cards":[[11,0.757],[34,0.735],[10,0.732]],"an":[[17067,0.746],[21234,0.745],[12709,0.74],[15087,0.74],[58,0.738]]},"C009":{"cards":[[6,0.738],[1,0.705],[17,0.684]],"an":[[26145,0.746],[24886,0.732],[14455,0.73],[378,0.724],[17415,0.723]]},"C010":{"cards":[[19,0.709],[6,0.661],[43,0.63]],"an":[[22955,0.771],[22956,0.763],[20458,0.758],[2446,0.757],[8856,0.753]]},"C011":{"cards":[[44,0.835],[30,0.611],[31,0.559]],"an":[[13298,0.695],[7304,0.669],[4432,0.665],[13278,0.665],[7041,0.662]]},"C012":{"cards":[[45,0.753],[43,0.59],[13,0.589]],"an":[[10008,0.71],[14271,0.658],[15062,0.658],[256,0.657],[21207,0.65]]},"C013":{"cards":[[30,0.542],[29,0.524],[31,0.434]],"an":[[11157,0.633],[16930,0.624],[22406,0.617],[19416,0.616],[3318,0.605]]},"C014":{"cards":[[30,0.683],[44,0.609],[27,0.602]],"an":[[17132,0.667],[16961,0.659],[26387,0.654],[5566,0.647],[26385,0.631]]},"C015":{"cards":[[1,0.594],[13,0.531],[5,0.505]],"an":[[74,0.789],[3360,0.77],[5549,0.751],[6301,0.748],[12958,0.742]]},"C016":{"cards":[[1,0.689],[35,0.642],[6,0.622]],"an":[[26081,0.732],[24875,0.727],[23824,0.722],[26154,0.707],[5601,0.698]]},"C017":{"cards":[[1,0.668],[35,0.647],[32,0.602]],"an":[[8390,0.684],[1832,0.677],[8816,0.674],[25096,0.672],[26143,0.668]]},"C018":{"cards":[[2,0.822],[4,0.542],[11,0.538]],"an":[[6439,0.842],[10494,0.833],[22555,0.814],[3986,0.814],[6440,0.811]]},"C019":{"cards":[[2,0.54],[17,0.526],[32,0.526]],"an":[[1848,0.643],[8407,0.611],[15566,0.608],[24903,0.591],[2417,0.588]]},"C020":{"cards":[[17,0.715],[12,0.708],[14,0.668]],"an":[[18135,0.754],[11197,0.751],[12896,0.748],[22191,0.746],[12002,0.746]]},"C021":{"cards":[[34,0.7],[35,0.692],[9,0.677]],"an":[[17021,0.746],[3591,0.734],[14275,0.728],[70,0.728],[10091,0.722]]},"C022":{"cards":[[36,0.462],[33,0.452],[35,0.452]],"an":[[418,0.529],[2370,0.528],[16410,0.526],[3994,0.524],[26201,0.521]]},"C023":{"cards":[[9,0.71],[34,0.573],[35,0.558]],"an":[[19181,0.672],[414,0.634],[17046,0.623],[3996,0.616],[413,0.6]]},"C024":{"cards":[[7,0.709],[1,0.586],[13,0.562]],"an":[[26204,0.695],[17065,0.689],[3611,0.685],[15493,0.681],[24111,0.68]]},"C025":{"cards":[[8,0.645],[7,0.534],[39,0.487]],"an":[[15493,0.614],[17043,0.595],[22529,0.594],[26201,0.586],[24558,0.586]]},"C026":{"cards":[[2,0.48],[9,0.475],[35,0.453]],"an":[[5261,0.548],[26189,0.546],[8527,0.541],[19823,0.522],[13344,0.522]]},"C027":{"cards":[[9,0.526],[34,0.504],[1,0.488]],"an":[[26113,0.569],[4394,0.567],[23835,0.553],[26199,0.548],[3799,0.532]]},"C028":{"cards":[[28,0.686],[27,0.566],[30,0.541]],"an":[[22841,0.677],[18411,0.676],[19428,0.671],[10041,0.67],[18559,0.669]]},"C029":{"cards":[[27,0.704],[30,0.664],[12,0.649]],"an":[[16918,0.78],[23665,0.757],[16917,0.755],[8136,0.752],[8314,0.747]]},"C030":{"cards":[[27,0.573],[30,0.564],[29,0.548]],"an":[[10029,0.732],[16824,0.707],[16977,0.699],[6580,0.694],[3356,0.681]]},"C031":{"cards":[[29,0.862],[30,0.72],[15,0.669]],"an":[[17126,0.809],[6639,0.8],[17124,0.794],[12617,0.794],[10271,0.791]]},"C032":{"cards":[[23,0.821],[43,0.611],[15,0.594]],"an":[[20428,0.784],[8080,0.782],[3861,0.781],[3862,0.781],[20787,0.776]]},"C033":{"cards":[[18,0.714],[43,0.551],[40,0.501]],"an":[[13885,0.755],[5092,0.751],[10327,0.741],[26253,0.725],[13884,0.722]]},"C034":{"cards":[[20,0.741],[43,0.609],[10,0.605]],"an":[[26258,0.725],[20288,0.718],[8957,0.716],[25176,0.708],[108,0.698]]},"C035":{"cards":[[20,0.624],[42,0.58],[32,0.576]],"an":[[17521,0.702],[1029,0.697],[6755,0.69],[6756,0.686],[3049,0.681]]},"C036":{"cards":[[21,0.703],[18,0.546],[17,0.536]],"an":[[3172,0.742],[591,0.739],[25025,0.739],[19036,0.738],[11982,0.734]]},"C037":{"cards":[[21,0.527],[38,0.503],[41,0.476]],"an":[[15194,0.682],[12173,0.68],[15195,0.675],[2703,0.673],[7658,0.672]]},"C038":{"cards":[[31,0.503],[30,0.479],[44,0.453]],"an":[[8125,0.65],[13753,0.629],[10040,0.628],[16819,0.626],[6218,0.613]]},"C039":{"cards":[[24,0.68],[38,0.666],[35,0.657]],"an":[[3622,0.756],[26035,0.725],[20311,0.723],[22653,0.719],[9656,0.712]]},"C040":{"cards":[[42,0.67],[40,0.637],[38,0.61]],"an":[[20745,0.691],[6040,0.686],[20258,0.68],[2049,0.677],[22560,0.675]]},"C041":{"cards":[[39,0.436],[41,0.39],[42,0.37]],"an":[[18054,0.622],[9365,0.594],[5800,0.589],[9571,0.585],[5397,0.582]]},"C042":{"cards":[[15,0.758],[31,0.618],[29,0.607]],"an":[[17371,0.733],[6306,0.731],[17113,0.73],[4022,0.73],[22383,0.729]]},"C043":{"cards":[[3,0.69],[11,0.574],[4,0.57]],"an":[[16001,0.685],[22954,0.67],[12578,0.667],[16002,0.663],[20298,0.66]]},"C044":{"cards":[[4,0.702],[2,0.581],[11,0.499]],"an":[[22120,0.718],[12557,0.704],[16259,0.696],[22905,0.694],[16424,0.687]]},"C045":{"cards":[[5,0.663],[43,0.483],[20,0.476]],"an":[[24091,0.641],[9868,0.635],[25490,0.61],[374,0.601],[2346,0.595]]},"C046":{"cards":[[6,0.64],[32,0.523],[2,0.515]],"an":[[9808,0.608],[17731,0.602],[3832,0.599],[21424,0.598],[2557,0.59]]},"C047":{"cards":[[6,0.523],[22,0.475],[42,0.462]],"an":[[12603,0.653],[13259,0.647],[2051,0.644],[6575,0.632],[18427,0.629]]},"C048":{"cards":[[31,0.644],[5,0.48],[19,0.465]],"an":[[1902,0.651],[17576,0.642],[16819,0.622],[5560,0.62],[19212,0.617]]},"C049":{"cards":[[26,0.621],[45,0.555],[17,0.549]],"an":[[2429,0.692],[23260,0.658],[5927,0.64],[26382,0.631],[23891,0.628]]},"C050":{"cards":[[12,0.759],[29,0.651],[15,0.635]],"an":[[16883,0.764],[1584,0.721],[11866,0.721],[18311,0.72],[25392,0.719]]},"C051":{"cards":[[13,0.625],[45,0.508],[21,0.469]],"an":[[26369,0.669],[18118,0.666],[21247,0.665],[15698,0.664],[22795,0.66]]},"C052":{"cards":[[37,0.682],[34,0.617],[33,0.533]],"an":[[14723,0.666],[8724,0.644],[26198,0.642],[14724,0.631],[386,0.631]]},"C053":{"cards":[[36,0.825],[32,0.68],[33,0.658]],"an":[[387,0.721],[5919,0.714],[11145,0.706],[1423,0.699],[9840,0.698]]},"C054":{"cards":[[35,0.694],[32,0.684],[10,0.679]],"an":[[26192,0.743],[3594,0.716],[26191,0.714],[12960,0.713],[15408,0.711]]},"C055":{"cards":[[11,0.804],[3,0.692],[4,0.669]],"an":[[1409,0.715],[11089,0.712],[26216,0.711],[18252,0.71],[3608,0.707]]},"C056":{"cards":[[12,0.608],[13,0.592],[43,0.574]],"an":[[25766,0.718],[25765,0.703],[16004,0.691],[21260,0.688],[23644,0.687]]},"C057":{"cards":[[2,0.539],[7,0.535],[19,0.524]],"an":[[26287,0.641],[12925,0.631],[14952,0.622],[3113,0.613],[9053,0.606]]},"C058":{"cards":[[16,0.742],[14,0.583],[44,0.558]],"an":[[22975,0.711],[10963,0.705],[18474,0.697],[8478,0.691],[6311,0.691]]},"C059":{"cards":[[16,0.612],[29,0.588],[30,0.568]],"an":[[10399,0.676],[4403,0.656],[23661,0.649],[25705,0.649],[23491,0.643]]},"C060":{"cards":[[42,0.56],[12,0.548],[16,0.547]],"an":[[6040,0.707],[3773,0.672],[6039,0.665],[23882,0.665],[23208,0.656]]},"C061":{"cards":[[30,0.404],[42,0.36],[44,0.36]],"an":[[3483,0.555],[997,0.541],[18796,0.528],[6949,0.527],[1523,0.526]]},"C062":{"cards":[[34,0.417],[43,0.409],[32,0.408]],"an":[[12406,0.583],[18925,0.555],[12163,0.549],[12410,0.547],[24821,0.536]]},"C063":{"cards":[[38,0.554],[39,0.535],[33,0.529]],"an":[[7611,0.701],[9439,0.694],[13561,0.688],[25869,0.687],[19003,0.685]]},"C064":{"cards":[[18,0.482],[46,0.478],[43,0.473]],"an":[[15283,0.647],[23337,0.644],[7148,0.641],[18003,0.63],[511,0.627]]},"C065":{"cards":[[40,0.542],[42,0.533],[38,0.458]],"an":[[25177,0.659],[2218,0.613],[13506,0.595],[1845,0.575],[2217,0.573]]},"C066":{"cards":[[29,0.446],[12,0.436],[42,0.411]],"an":[[6488,0.662],[9367,0.659],[18078,0.574],[6489,0.558],[22514,0.555]]},"C067":{"cards":[[5,0.442],[4,0.434],[37,0.397]],"an":[[5742,0.546],[9413,0.546],[9401,0.541],[373,0.54],[17195,0.537]]},"C068":{"cards":[[12,0.527],[38,0.506],[42,0.496]],"an":[[4290,0.699],[11260,0.681],[11280,0.67],[11268,0.649],[25226,0.644]]},"C069":{"cards":[[39,0.517],[6,0.49],[43,0.485]],"an":[[14634,0.574],[24544,0.571],[49,0.558],[14616,0.557],[26272,0.557]]},"C070":{"cards":[[19,0.626],[18,0.593],[43,0.562]],"an":[[2076,0.668],[18479,0.651],[7204,0.64],[2050,0.632],[13603,0.63]]},"C071":{"cards":[[44,0.332],[43,0.326],[45,0.315]],"an":[[22496,0.578],[25428,0.553],[22511,0.538],[22495,0.534],[14483,0.53]]},"C072":{"cards":[[39,0.383],[42,0.355],[38,0.332]],"an":[[741,0.519],[742,0.499],[3191,0.479],[6351,0.478],[25632,0.476]]},"C073":{"cards":[[2,0.272],[44,0.265],[42,0.249]],"an":[[25608,0.485],[12183,0.482],[13166,0.48],[13165,0.474],[2483,0.467]]},"C074":{"cards":[[30,0.328],[37,0.324],[4,0.315]],"an":[[10391,0.538],[23666,0.52],[15230,0.519],[997,0.505],[12348,0.505]]},"C075":{"cards":[[41,0.455],[25,0.45],[12,0.395]],"an":[[15821,0.672],[15817,0.644],[23612,0.623],[122,0.622],[2995,0.618]]},"C076":{"cards":[[42,0.391],[34,0.377],[11,0.363]],"an":[[8292,0.482],[997,0.48],[7814,0.479],[3757,0.478],[6944,0.461]]},"C077":{"cards":[[42,0.375],[39,0.371],[40,0.366]],"an":[[10388,0.553],[3332,0.553],[3663,0.553],[21665,0.553],[964,0.513]]},"C078":{"cards":[[39,0.345],[1,0.319],[43,0.307]],"an":[[12139,0.536],[5742,0.503],[25781,0.495],[5741,0.492],[12140,0.489]]},"C079":{"cards":[[43,0.35],[38,0.338],[36,0.337]],"an":[[374,0.517],[4862,0.512],[1710,0.491],[6544,0.491],[2483,0.491]]},"C080":{"cards":[[36,0.297],[39,0.295],[40,0.276]],"an":[[25567,0.534],[14429,0.484],[22453,0.462],[438,0.458],[1390,0.457]]},"C081":{"cards":[[30,0.358],[33,0.347],[42,0.345]],"an":[[964,0.566],[8292,0.522],[23696,0.522],[17862,0.517],[25116,0.515]]},"C082":{"cards":[[42,0.375],[39,0.371],[40,0.366]],"an":[[10388,0.553],[3332,0.553],[3663,0.553],[21665,0.553],[964,0.513]]},"C083":{"cards":[[42,0.375],[39,0.371],[40,0.366]],"an":[[10388,0.553],[3332,0.553],[3663,0.553],[21665,0.553],[964,0.513]]},"C084":{"cards":[[40,0.313],[2,0.311],[28,0.307]],"an":[[2483,0.536],[3974,0.526],[12544,0.518],[438,0.515],[14429,0.513]]},"C085":{"cards":[[39,0.301],[42,0.287],[40,0.278]],"an":[[1678,0.509],[24748,0.506],[1694,0.492],[1696,0.48],[22315,0.478]]},"C086":{"cards":[[39,0.329],[42,0.323],[30,0.303]],"an":[[12953,0.489],[566,0.483],[19592,0.475],[6349,0.475],[10388,0.473]]},"C087":{"cards":[[42,0.375],[39,0.371],[40,0.366]],"an":[[10388,0.553],[3332,0.553],[3663,0.553],[21665,0.553],[964,0.513]]},"C088":{"cards":[[42,0.375],[39,0.371],[40,0.366]],"an":[[10388,0.553],[3332,0.553],[3663,0.553],[21665,0.553],[964,0.513]]},"C089":{"cards":[[37,0.291],[34,0.279],[36,0.278]],"an":[[19467,0.51],[374,0.507],[24090,0.501],[21793,0.492],[997,0.489]]},"C090":{"cards":[[30,0.284],[39,0.275],[2,0.264]],"an":[[23752,0.518],[11661,0.472],[22294,0.459],[8328,0.454],[6351,0.444]]},"C091":{"cards":[[38,0.403],[39,0.399],[30,0.389]],"an":[[21793,0.517],[23075,0.509],[26100,0.507],[23908,0.507],[3769,0.503]]},"C092":{"cards":[[40,0.354],[42,0.351],[39,0.344]],"an":[[13525,0.622],[12162,0.613],[12163,0.598],[18420,0.592],[19350,0.588]]},"C093":{"cards":[[42,0.329],[40,0.326],[2,0.314]],"an":[[2018,0.469],[23666,0.463],[3336,0.462],[19366,0.462],[2034,0.46]]},"C094":{"cards":[[42,0.375],[39,0.371],[40,0.366]],"an":[[10388,0.553],[3332,0.553],[3663,0.553],[21665,0.553],[964,0.513]]},"C095":{"cards":[[30,0.281],[45,0.278],[2,0.269]],"an":[[17965,0.538],[17964,0.498],[21793,0.462],[10391,0.459],[6531,0.456]]},"C096":{"cards":[[42,0.375],[39,0.371],[40,0.366]],"an":[[10388,0.553],[3332,0.553],[3663,0.553],[21665,0.553],[964,0.513]]},"C097":{"cards":[[13,0.402],[45,0.375],[19,0.363]],"an":[[22417,0.639],[350,0.597],[315,0.586],[351,0.583],[22507,0.574]]},"C098":{"cards":[[42,0.295],[37,0.292],[5,0.287]],"an":[[20148,0.5],[8292,0.481],[3351,0.475],[14429,0.472],[23731,0.469]]},"C099":{"cards":[[32,0.378],[43,0.363],[39,0.357]],"an":[[7814,0.547],[25390,0.521],[12379,0.519],[18129,0.507],[13584,0.5]]},"C100":{"cards":[[38,0.34],[39,0.337],[43,0.336]],"an":[[12544,0.505],[19586,0.498],[23486,0.488],[2483,0.487],[10107,0.486]]},"C101":{"cards":[[32,0.832],[33,0.778],[34,0.723]],"an":[[26248,0.81],[11123,0.787],[15407,0.775],[19269,0.765],[22376,0.765]]},"C102":{"cards":[[33,0.858],[32,0.727],[40,0.705]],"an":[[15407,0.776],[20399,0.768],[15634,0.768],[1912,0.761],[12785,0.757]]},"C103":{"cards":[[34,0.817],[37,0.763],[33,0.728]],"an":[[15635,0.825],[13289,0.804],[15502,0.798],[386,0.797],[8868,0.794]]},"C104":{"cards":[[35,0.834],[32,0.731],[10,0.717]],"an":[[1423,0.754],[16799,0.745],[8804,0.743],[8803,0.741],[12709,0.738]]},"C105":{"cards":[[36,0.868],[32,0.747],[33,0.722]],"an":[[11145,0.779],[5919,0.771],[1423,0.768],[17577,0.749],[387,0.748]]},"C106":{"cards":[[37,0.889],[34,0.746],[33,0.668]],"an":[[3591,0.794],[386,0.783],[14723,0.777],[8868,0.761],[13289,0.749]]},"C107":{"cards":[[38,0.769],[35,0.678],[42,0.634]],"an":[[17769,0.769],[19206,0.765],[19205,0.757],[7216,0.755],[23079,0.753]]},"C108":{"cards":[[39,0.776],[38,0.731],[24,0.698]],"an":[[22653,0.778],[9656,0.752],[3622,0.75],[3398,0.733],[23443,0.732]]},"C109":{"cards":[[39,0.668],[37,0.53],[46,0.527]],"an":[[13789,0.63],[3029,0.616],[7270,0.613],[16490,0.608],[3030,0.606]]},"C110":{"cards":[[39,0.616],[25,0.466],[41,0.455]],"an":[[9238,0.698],[19147,0.644],[23529,0.643],[6683,0.637],[23199,0.636]]},"C111":{"cards":[[40,0.74],[44,0.663],[33,0.661]],"an":[[1438,0.736],[8781,0.73],[9702,0.725],[14243,0.714],[1920,0.698]]},"C112":{"cards":[[41,0.811],[25,0.744],[40,0.665]],"an":[[14246,0.751],[1145,0.732],[2588,0.728],[14251,0.723],[1921,0.723]]},"C113":{"cards":[[42,0.799],[15,0.738],[40,0.679]],"an":[[5132,0.744],[23893,0.739],[20776,0.735],[5125,0.733],[24947,0.729]]},"C114":{"cards":[[18,0.801],[43,0.705],[46,0.611]],"an":[[20450,0.803],[13885,0.791],[5092,0.784],[26253,0.783],[13884,0.777]]},"C115":{"cards":[[20,0.681],[43,0.622],[46,0.595]],"an":[[4577,0.759],[14183,0.734],[16502,0.729],[17518,0.725],[4827,0.724]]},"C116":{"cards":[[43,0.636],[19,0.542],[18,0.522]],"an":[[9778,0.739],[8130,0.71],[26268,0.68],[26267,0.66],[9777,0.659]]},"C117":{"cards":[[43,0.546],[15,0.524],[35,0.518]],"an":[[20473,0.699],[14557,0.695],[1908,0.683],[13613,0.681],[8189,0.681]]},"C118":{"cards":[[3,0.648],[11,0.635],[4,0.609]],"an":[[22195,0.701],[19787,0.695],[16501,0.694],[17091,0.693],[15447,0.691]]},"C119":{"cards":[[2,0.569],[6,0.564],[43,0.563]],"an":[[22675,0.654],[17556,0.653],[12925,0.653],[14952,0.65],[26287,0.63]]},"C120":{"cards":[[10,0.656],[11,0.644],[34,0.642]],"an":[[2382,0.753],[2383,0.734],[1841,0.721],[19154,0.715],[10187,0.702]]},"C121":{"cards":[[43,0.611],[22,0.591],[10,0.584]],"an":[[26289,0.651],[8507,0.649],[3961,0.648],[14525,0.643],[22555,0.638]]},"C122":{"cards":[[19,0.566],[43,0.54],[5,0.512]],"an":[[7476,0.695],[19758,0.694],[1313,0.694],[7477,0.689],[7475,0.673]]},"C123":{"cards":[[19,0.571],[43,0.562],[5,0.545]],"an":[[15813,0.664],[6165,0.66],[6164,0.625],[19020,0.625],[19866,0.617]]},"C124":{"cards":[[16,0.554],[23,0.552],[43,0.497]],"an":[[9673,0.675],[10050,0.672],[19900,0.667],[9181,0.664],[10829,0.65]]},"C125":{"cards":[[34,0.644],[43,0.643],[10,0.632]],"an":[[14490,0.697],[23568,0.691],[11926,0.688],[8385,0.688],[22482,0.681]]},"C126":{"cards":[[43,0.646],[38,0.637],[12,0.629]],"an":[[2217,0.741],[14967,0.74],[12903,0.73],[20105,0.725],[25222,0.721]]},"C127":{"cards":[[43,0.535],[34,0.503],[46,0.478]],"an":[[19750,0.665],[7468,0.652],[19641,0.639],[17736,0.622],[20702,0.621]]},"C128":{"cards":[[43,0.546],[7,0.526],[1,0.497]],"an":[[23556,0.607],[15067,0.584],[26109,0.579],[17621,0.579],[22019,0.577]]},"C129":{"cards":[[43,0.536],[5,0.477],[31,0.459]],"an":[[11044,0.675],[16343,0.626],[8791,0.624],[17997,0.598],[8632,0.596]]},"C130":{"cards":[[31,0.551],[13,0.531],[45,0.53]],"an":[[20489,0.693],[12825,0.67],[12263,0.666],[15639,0.666],[10716,0.663]]},"C131":{"cards":[[45,0.642],[31,0.632],[36,0.617]],"an":[[10009,0.712],[6842,0.703],[11145,0.683],[21341,0.675],[6710,0.672]]},"C132":{"cards":[[46,0.739],[34,0.6],[11,0.575]],"an":[[13354,0.699],[11352,0.695],[8236,0.692],[3421,0.678],[8924,0.678]]},"C133":{"cards":[[35,0.612],[36,0.595],[38,0.591]],"an":[[19169,0.696],[25093,0.674],[2647,0.655],[22803,0.65],[2896,0.649]]}},"com":{"CM01":{"cards":[[18,0.885],[43,0.732],[10,0.646]],"an":[[26253,0.872],[20450,0.86],[22371,0.849]]},"CM02":{"cards":[[18,0.789],[43,0.684],[20,0.594]],"an":[[26253,0.807],[26256,0.799],[13885,0.796]]},"CM03":{"cards":[[18,0.795],[20,0.679],[43,0.677]],"an":[[8177,0.813],[23877,0.805],[21988,0.799]]},"CM04":{"cards":[[18,0.804],[43,0.678],[21,0.655]],"an":[[26254,0.789],[8158,0.78],[26253,0.777]]},"CM05":{"cards":[[18,0.829],[43,0.766],[20,0.735]],"an":[[8177,0.848],[14523,0.84],[15424,0.833]]},"CM06":{"cards":[[20,0.799],[43,0.721],[10,0.687]],"an":[[23102,0.799],[20288,0.778],[22368,0.775]]},"CM07":{"cards":[[20,0.663],[43,0.639],[18,0.633]],"an":[[26264,0.811],[26262,0.79],[15030,0.789]]},"CM08":{"cards":[[20,0.78],[18,0.693],[32,0.678]],"an":[[4576,0.807],[4577,0.801],[17518,0.797]]},"CM09":{"cards":[[20,0.645],[12,0.636],[38,0.593]],"an":[[6756,0.751],[10303,0.746],[23197,0.745]]},"CM10":{"cards":[[20,0.698],[15,0.635],[21,0.634]],"an":[[8170,0.822],[2463,0.808],[23240,0.789]]},"CM11":{"cards":[[18,0.658],[20,0.626],[43,0.619]],"an":[[2321,0.788],[17929,0.748],[4139,0.743]]},"CM12":{"cards":[[43,0.613],[20,0.582],[38,0.578]],"an":[[9743,0.774],[1399,0.732],[2461,0.722]]},"CM13":{"cards":[[18,0.824],[43,0.63],[20,0.622]],"an":[[15042,0.828],[26253,0.816],[26256,0.805]]},"CM14":{"cards":[[43,0.599],[38,0.597],[19,0.586]],"an":[[8198,0.743],[2970,0.729],[9780,0.721]]},"CM15":{"cards":[[43,0.772],[6,0.679],[18,0.676]],"an":[[26267,0.868],[9778,0.854],[8130,0.843]]},"CM16":{"cards":[[15,0.714],[42,0.61],[19,0.592]],"an":[[14991,0.784],[14990,0.775],[8222,0.751]]},"CM17":{"cards":[[15,0.665],[13,0.648],[42,0.646]],"an":[[14991,0.756],[8193,0.752],[3900,0.749]]},"CM18":{"cards":[[42,0.613],[36,0.597],[17,0.592]],"an":[[8186,0.773],[8185,0.699],[5984,0.697]]},"CM19":{"cards":[[15,0.646],[42,0.64],[43,0.616]],"an":[[5132,0.718],[3900,0.714],[8370,0.712]]},"CM20":{"cards":[[15,0.645],[42,0.614],[34,0.612]],"an":[[1908,0.846],[23316,0.839],[23184,0.824]]},"CM21":{"cards":[[34,0.679],[32,0.676],[38,0.66]],"an":[[17536,0.774],[8202,0.768],[8201,0.764]]},"CM22":{"cards":[[15,0.611],[37,0.587],[40,0.557]],"an":[[8217,0.754],[12779,0.724],[8215,0.721]]},"CM23":{"cards":[[15,0.616],[42,0.58],[31,0.538]],"an":[[8060,0.805],[1910,0.772],[9765,0.767]]},"CM24":{"cards":[[19,0.625],[43,0.621],[32,0.593]],"an":[[12412,0.704],[13159,0.704],[13160,0.698]]},"CM25":{"cards":[[3,0.784],[35,0.765],[32,0.756]],"an":[[22954,0.797],[16003,0.792],[15443,0.782]]},"CM26":{"cards":[[32,0.774],[33,0.727],[36,0.725]],"an":[[5919,0.776],[23116,0.774],[20335,0.77]]},"CM27":{"cards":[[33,0.628],[36,0.62],[40,0.593]],"an":[[23253,0.773],[5918,0.769],[23028,0.741]]},"CM28":{"cards":[[4,0.843],[11,0.746],[3,0.743]],"an":[[15997,0.83],[8542,0.809],[21276,0.808]]},"CM29":{"cards":[[3,0.691],[43,0.679],[12,0.678]],"an":[[22195,0.777],[22194,0.754],[4038,0.747]]},"CM30":{"cards":[[12,0.748],[20,0.738],[14,0.722]],"an":[[26287,0.834],[15598,0.782],[8506,0.782]]},"CM31":{"cards":[[38,0.63],[46,0.613],[12,0.599]],"an":[[4787,0.797],[21450,0.796],[17455,0.791]]},"CM32":{"cards":[[38,0.693],[36,0.636],[32,0.633]],"an":[[13649,0.753],[8233,0.747],[4774,0.738]]},"CM33":{"cards":[[32,0.6],[38,0.555],[34,0.547]],"an":[[17578,0.69],[17577,0.688],[23640,0.682]]},"CM34":{"cards":[[12,0.752],[11,0.727],[10,0.706]],"an":[[7244,0.789],[5217,0.759],[14113,0.757]]},"CM35":{"cards":[[4,0.579],[3,0.569],[36,0.556]],"an":[[5868,0.712],[14109,0.671],[23541,0.655]]},"CM36":{"cards":[[11,0.764],[10,0.749],[9,0.71]],"an":[[1841,0.79],[2382,0.779],[8123,0.772]]},"CM37":{"cards":[[10,0.798],[1,0.767],[11,0.761]],"an":[[26188,0.849],[12960,0.83],[26193,0.792]]},"CM38":{"cards":[[5,0.705],[43,0.628],[32,0.614]],"an":[[16785,0.718],[3982,0.706],[12937,0.7]]},"CM39":{"cards":[[2,0.874],[11,0.67],[1,0.651]],"an":[[3986,0.874],[17475,0.871],[10494,0.867]]},"CM40":{"cards":[[37,0.81],[34,0.776],[35,0.713]],"an":[[3591,0.833],[3590,0.829],[26190,0.825]]},"CM41":{"cards":[[34,0.8],[33,0.777],[32,0.768]],"an":[[8243,0.814],[22782,0.808],[1423,0.796]]},"CM42":{"cards":[[35,0.81],[36,0.763],[32,0.754]],"an":[[9806,0.788],[26196,0.783],[20481,0.782]]},"CM43":{"cards":[[9,0.67],[1,0.648],[34,0.646]],"an":[[26189,0.733],[16994,0.688],[8527,0.687]]},"CM44":{"cards":[[10,0.764],[35,0.758],[32,0.732]],"an":[[16994,0.809],[19186,0.801],[17069,0.789]]},"CM45":{"cards":[[10,0.698],[12,0.691],[36,0.681]],"an":[[9750,0.789],[16004,0.742],[13259,0.74]]},"CM46":{"cards":[[43,0.7],[34,0.659],[32,0.65]],"an":[[11304,0.721],[23835,0.715],[5136,0.714]]},"CM47":{"cards":[[43,0.727],[10,0.719],[32,0.718]],"an":[[2382,0.766],[19186,0.761],[11123,0.755]]},"CM48":{"cards":[[19,0.753],[43,0.659],[17,0.636]],"an":[[21305,0.791],[5361,0.79],[12585,0.786]]},"CM49":{"cards":[[19,0.78],[6,0.656],[31,0.608]],"an":[[9927,0.798],[2448,0.786],[1897,0.779]]},"CM50":{"cards":[[19,0.731],[6,0.684],[38,0.66]],"an":[[8141,0.814],[2455,0.81],[8856,0.807]]},"CM51":{"cards":[[19,0.737],[6,0.703],[3,0.648]],"an":[[8141,0.811],[14535,0.811],[21417,0.786]]},"CM52":{"cards":[[19,0.76],[6,0.656],[43,0.605]],"an":[[26273,0.837],[22955,0.801],[26272,0.794]]},"CM53":{"cards":[[19,0.659],[6,0.652],[35,0.628]],"an":[[26272,0.746],[9740,0.73],[22955,0.728]]},"CM54":{"cards":[[19,0.738],[20,0.724],[43,0.677]],"an":[[13630,0.782],[4406,0.781],[11390,0.775]]},"CM55":{"cards":[[19,0.601],[43,0.559],[3,0.535]],"an":[[4406,0.716],[6406,0.662],[11403,0.66]]},"CM56":{"cards":[[6,0.626],[19,0.603],[15,0.597]],"an":[[26292,0.838],[18427,0.771],[6575,0.764]]},"CM57":{"cards":[[43,0.702],[19,0.686],[21,0.653]],"an":[[26289,0.807],[23645,0.74],[10022,0.74]]},"CM58":{"cards":[[39,0.564],[19,0.56],[24,0.552]],"an":[[24564,0.633],[9029,0.629],[6001,0.625]]},"CM59":{"cards":[[23,0.753],[12,0.683],[15,0.677]],"an":[[26282,0.834],[8563,0.818],[20428,0.816]]},"CM60":{"cards":[[19,0.619],[23,0.579],[43,0.57]],"an":[[14493,0.816],[26279,0.813],[26283,0.8]]},"CM61":{"cards":[[23,0.702],[28,0.664],[27,0.615]],"an":[[16825,0.819],[18415,0.813],[17133,0.812]]},"CM62":{"cards":[[23,0.766],[43,0.642],[27,0.63]],"an":[[20787,0.797],[19900,0.772],[20783,0.772]]},"CM63":{"cards":[[23,0.646],[17,0.643],[19,0.638]],"an":[[26279,0.828],[4059,0.799],[14493,0.788]]},"CM64":{"cards":[[43,0.608],[19,0.59],[32,0.562]],"an":[[15813,0.661],[19020,0.66],[6165,0.654]]},"CM65":{"cards":[[16,0.791],[14,0.716],[25,0.672]],"an":[[19227,0.756],[7800,0.754],[5264,0.736]]},"CM66":{"cards":[[16,0.746],[44,0.696],[23,0.67]],"an":[[10049,0.831],[13646,0.827],[20270,0.819]]},"CM67":{"cards":[[27,0.721],[32,0.694],[23,0.69]],"an":[[19900,0.801],[23488,0.791],[19092,0.783]]},"CM68":{"cards":[[16,0.763],[31,0.704],[14,0.696]],"an":[[21400,0.811],[10224,0.787],[6037,0.773]]},"CM69":{"cards":[[27,0.767],[44,0.703],[30,0.679]],"an":[[8137,0.753],[22632,0.746],[6580,0.745]]},"CM70":{"cards":[[44,0.711],[30,0.637],[40,0.637]],"an":[[8137,0.74],[25313,0.731],[23123,0.714]]},"CM71":{"cards":[[28,0.76],[27,0.716],[31,0.705]],"an":[[22779,0.825],[23588,0.818],[23589,0.806]]},"CM72":{"cards":[[44,0.783],[30,0.689],[29,0.641]],"an":[[1642,0.725],[6879,0.718],[2270,0.709]]},"CM73":{"cards":[[31,0.805],[30,0.709],[29,0.696]],"an":[[3668,0.801],[1448,0.777],[23045,0.774]]},"CM74":{"cards":[[29,0.764],[27,0.717],[30,0.7]],"an":[[5622,0.806],[16977,0.801],[3673,0.795]]},"CM75":{"cards":[[16,0.652],[34,0.638],[44,0.633]],"an":[[22482,0.791],[12289,0.786],[8432,0.772]]},"CM76":{"cards":[[34,0.656],[10,0.653],[43,0.653]],"an":[[8125,0.78],[9713,0.717],[25229,0.715]]},"CM77":{"cards":[[10,0.745],[11,0.744],[34,0.742]],"an":[[23568,0.772],[4001,0.739],[19192,0.732]]},"CM78":{"cards":[[17,0.673],[21,0.627],[34,0.62]],"an":[[26290,0.731],[20296,0.686],[22401,0.685]]},"CM79":{"cards":[[34,0.653],[32,0.647],[10,0.643]],"an":[[22754,0.687],[25933,0.661],[2607,0.659]]},"CM80":{"cards":[[40,0.691],[38,0.69],[32,0.689]],"an":[[11253,0.786],[20995,0.778],[2210,0.776]]},"CM81":{"cards":[[32,0.754],[40,0.708],[42,0.704]],"an":[[22821,0.772],[231,0.772],[2559,0.77]]},"CM82":{"cards":[[32,0.679],[38,0.676],[34,0.672]],"an":[[23488,0.808],[10951,0.769],[19388,0.765]]},"CM83":{"cards":[[38,0.588],[41,0.574],[25,0.53]],"an":[[15462,0.734],[2540,0.71],[5411,0.698]]},"CM84":{"cards":[[43,0.67],[34,0.65],[4,0.65]],"an":[[11092,0.782],[11091,0.748],[8594,0.743]]},"CM85":{"cards":[[28,0.656],[19,0.626],[27,0.61]],"an":[[26288,0.794],[22627,0.765],[11375,0.714]]},"CM86":{"cards":[[7,0.501],[1,0.468],[19,0.436]],"an":[[23556,0.583],[16350,0.575],[26289,0.568]]},"CM87":{"cards":[[15,0.599],[31,0.555],[6,0.545]],"an":[[8195,0.761],[8194,0.687],[8196,0.681]]},"CM88":{"cards":[[13,0.696],[1,0.674],[35,0.67]],"an":[[20489,0.81],[13673,0.807],[15639,0.807]]},"CM89":{"cards":[[31,0.647],[1,0.627],[6,0.618]],"an":[[11091,0.825],[13257,0.701],[11090,0.699]]},"CM90":{"cards":[[18,0.654],[21,0.604],[20,0.595]],"an":[[26254,0.683],[15424,0.678],[22365,0.673]]},"CM91":{"cards":[[45,0.611],[43,0.607],[6,0.602]],"an":[[25105,0.723],[13673,0.688],[18739,0.675]]},"CM92":{"cards":[[13,0.625],[45,0.624],[11,0.569]],"an":[[26184,0.698],[10009,0.697],[3678,0.683]]},"CM93":{"cards":[[31,0.643],[15,0.541],[36,0.507]],"an":[[5918,0.775],[17576,0.712],[23253,0.709]]},"CM94":{"cards":[[31,0.702],[30,0.654],[27,0.651]],"an":[[24849,0.718],[13696,0.714],[12941,0.704]]},"CM95":{"cards":[[46,0.586],[34,0.556],[32,0.549]],"an":[[21450,0.686],[22747,0.676],[3655,0.651]]}},"hash":"8bf7a23f6e"}};
 const DOC_KB=[];
 const KBGZ=(window.__KB_P1||'')+(window.__KB_P2||'')+(window.__KB_P3||'');
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s||'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+// 第 7 項：相關演講影片段落的標題只在顯示時拿掉 8 位數日期；docs[].t 保留原樣供搜尋使用。
+function cleanVidTitle(title){
+  const orig=String(title==null?'':title);
+  const isD=ch=>ch>='0'&&ch<='9';
+  const hits=[];
+  for(let i=0;i+8<=orig.length;i++){
+    let ok=true;
+    for(let k=0;k<8;k++){ if(!isD(orig[i+k])){ ok=false; break; } }
+    if(!ok) continue;
+    if(i>0&&isD(orig[i-1])) continue;
+    if(i+8<orig.length&&isD(orig[i+8])) continue;
+    hits.push([i,i+8]);
+    i+=7;
+  }
+  if(!hits.length) return orig;
+  const SEP=' _＿-–—';
+  let out='',pos=0;
+  for(const [a0,b0] of hits){
+    let a=a0,b=b0;
+    let seg=orig.slice(pos,a);
+    const left=a>0?orig[a-1]:null;
+    const right=b<orig.length?orig[b]:null;
+    if(a===0){ while(b<orig.length&&SEP.includes(orig[b])) b++; }
+    else if(b===orig.length){ while(seg.length&&SEP.includes(seg[seg.length-1])) seg=seg.slice(0,-1); }
+    else if(SEP.includes(left)&&SEP.includes(right)){
+      const keep=(left===' '||right===' ')?' ':left;
+      while(seg.length&&SEP.includes(seg[seg.length-1])) seg=seg.slice(0,-1);
+      seg+=keep;
+      while(b<orig.length&&SEP.includes(orig[b])) b++;
+    }
+    out+=seg; pos=b;
+  }
+  out+=orig.slice(pos);
+  const s=out.trim();
+  return s||orig;
+}
 let D=null,E=null,SHARED=[],SESS=null,LAST_SA=null;
 const TSTATE={};
 const MODE={core:'核心問答',fu:'延伸問答',related:'相關主題',compose:'片段整理',clarify:'主題釐清',gap:'知識缺口',doctor:'醫師補充',comorbidity:'第4類共病對應',triage_v4:'四階段分流',redflag:'紅旗警訊',cont:'延續話題',contclar:'延續釐清'};
@@ -1998,14 +2082,20 @@ function enqueue(ev){if(!dbUrl())return;const q=outbox();q.push(ev);if(q.length>
 let FLUSH_T=null;
 function schedFlush(ms){clearTimeout(FLUSH_T);FLUSH_T=setTimeout(flushOut,ms);}
 function flushOut(){if(!dbUrl()||!navigator.onLine)return;const q=outbox();if(!q.length)return;
-  const batch=q.slice(0,10).map(ev=>{
+  // v4.4：管理者評等必須附上登入憑證；未登入或憑證過期時，評等暫留佇列不送出
+  const loggedIn=AUTH.verified&&!authExpired();
+  const sendable=loggedIn?q:q.filter(ev=>ev.type!=='rating');
+  if(!sendable.length){if(q.length)dbStatus('管理者評等需 Google 登入後才會送出');return;}
+  const batch=sendable.slice(0,10).map(ev=>{
     const d=Object.assign({},ev.data||{});
     if(!d.tester)d.tester=dbTester()||'匿名';
     return {type:ev.type,data:d};
   });
   const payload={token:dbToken(),ver:VER,items:batch};
+  if(batch.some(x=>x.type==='rating'))payload.idToken=AUTH.idToken;
+  const sentIds=new Set(sendable.slice(0,10));
   fetch(dbUrl(),{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)})
-    .then(()=>{const rest=outbox().slice(batch.length);localStorage.setItem('rag_outbox',JSON.stringify(rest));if(rest.length)schedFlush(350);dbStatus('已同步至共同資料庫');})
+    .then(()=>{const sentKeys=new Set([...sentIds].map(ev=>JSON.stringify(ev)));const rest=outbox().filter(ev=>!sentKeys.has(JSON.stringify(ev)));localStorage.setItem('rag_outbox',JSON.stringify(rest));if(rest.some(ev=>loggedIn||ev.type!=='rating'))schedFlush(350);dbStatus('已同步至共同資料庫');})
     .catch(()=>dbStatus('離線佇列待送出：'+outbox().length+' 筆'));}
 function syncDiff(k,oldL,newL){if(!dbUrl()||newL.length<=oldL.length)return;for(const x of newL.slice(oldL.length))enqueue({type:k,data:x});}
 function jsonp(params,ok,err){const cb='__ragcb'+Date.now()+Math.floor(Math.random()*9999);const s=document.createElement('script');
@@ -2044,7 +2134,7 @@ if(DOCM_URL==='public')localStorage.setItem('rag_doctor','0');
 let DOCM=localStorage.getItem('rag_doctor')==='1';
 let TRI=localStorage.getItem('rag_tri')!=='0';
 function TH(){return DOCM?(+(localStorage.getItem('rag_th')||70))/100:0.2;}
-function setMode(){document.body.classList.toggle('doctor',DOCM);$('#sw-doc').checked=DOCM;$('#sw-tri').checked=TRI;
+function setMode(){const rv=(typeof getRole==='function')?getRole():'viewer';const docOn=DOCM&&(rv==='reviewer'||rv==='owner');document.body.classList.toggle('doctor',docOn);$('#sw-doc').checked=DOCM;$('#sw-tri').checked=TRI;
   $('#modebadge').textContent='🩺 醫師優化模式（缺口門檻 '+Math.round(TH()*100)+'%）';if($('#th'))$('#th').value=Math.round(+(localStorage.getItem('rag_th')||70));}
 function docAll(){const m=new Map();for(const x of (DOC_KB||[]).concat(SHARED,store('docadd')))if(x&&x.id)m.set(x.id,x);return [...m.values()];}
 function applyDoc(){if(E)E.setDoctor(docAll());$('#ndoc').textContent=store('docadd').length;}
@@ -2087,18 +2177,18 @@ function newQuestion(){
 function addU(t){const d=document.createElement('div');d.className='msg u';d.innerHTML='<div class="b">'+esc(t)+'</div>';$('#chat').appendChild(d);}
 function addD(h,cat){const d=document.createElement('div');d.className='msg d';
   const pill=cat&&RAG.CAT_LABELS[cat]?'<span class="catpill '+cat+'">'+esc(RAG.CAT_LABELS[cat])+'</span>':'';
-  d.innerHTML='<div class="b"><div class="who">🩺 劉文德醫師 AI 衛教代理人 '+pill+'</div>'+h+'</div>';
+  d.innerHTML='<div class="b"><div class="who">🩺 AI 睡眠健康代理人 '+pill+'</div>'+h+'</div>';
   $('#chat').appendChild(d);d.scrollIntoView({behavior:'smooth',block:'start'});return d;}
 
 function welcome(){
-  const h='<div class="para">你好，我是好眠研究室的 <b>AI 睡眠健康代理人（v4.2）</b>。我們把睡眠困擾整合為四大類，你可以點下方最接近的情境，或直接打字提問，也可以先做「📝 自我評估」精準分流：</div>'
+  const h='<div class="para">你好，我是好眠研究室的 <b>AI 睡眠健康代理人</b>。我們把睡眠困擾整合為四大類，你可以點下方最接近的情境，或直接打字提問，也可以先做「📝 自我評估」精準分流：</div>'
     +'<div class="qcards">'
     +'<button class="qcard" data-q="我同時有失眠又會打呼，吃安眠藥半夜還是醒，該先治哪一個？"><div class="qt">1. 🔄 COMISA（兩者都有）</div><div class="qd">睡不著、半夜易醒，又合併打鼾／口乾／夜尿，或吃安眠藥仍醒</div></button>'
     +'<button class="qcard" data-q="我躺很久睡不著、腦袋停不下來，不想只靠安眠藥，CBT-I 怎麼做？"><div class="qt">2. 🌙 單純失眠</div><div class="qd">入睡困難、淺眠早醒、焦慮、安眠藥減藥與 CBT-I</div></button>'
     +'<button class="qcard" data-q="我打呼很大聲、早上口乾很累，居家睡眠檢測和 CPAP 怎麼選？"><div class="qt">3. 😮‍💨 單純 OSA（打鼾／呼吸中止）</div><div class="qd">打鼾、喘醒、秒睡、AHI 標準、居家檢測與呼吸器治療</div></button>'
-    +'<button class="qcard" data-q="我吃血壓藥還是壓不下來，而且常夜尿、胃食道逆流，跟睡眠有關嗎？"><div class="qt">4. 🫀 共病主訴型（其他科困擾）</div><div class="qd">高血壓、糖尿病、心房顫動、腦霧、夜尿、逆流、磨牙、氣喘等 95 項共病</div></button>'
+    +'<button class="qcard" data-q="我吃血壓藥還是壓不下來，而且常夜尿、胃食道逆流，跟睡眠有關嗎？"><div class="qt">4. 🫀 共病主訴型（其他科困擾）</div><div class="qd">高血壓、糖尿病、心房顫動、腦霧、夜尿、逆流、磨牙、氣喘等 74 項共病</div></button>'
     +'</div>'
-    +'<div class="chips"><span class="chip" onclick="goTab(\'assess\')">📝 先做自我評估（ISI＋STOP-BANG／1 分鐘自評）</span><span class="chip" onclick="goTab(\'guide\')">🩺 看 5 步驟居家檢測與 95 項共病總表</span></div>';
+    +'<div class="chips"><span class="chip" onclick="goTab(\'assess\')">📝 先做自我評估（ISI＋STOP-BANG／1 分鐘自評）</span><span class="chip" onclick="goTab(\'guide\')">🩺 看 5 步驟居家檢測與 74 項共病總表</span></div>';
   addD(h);
 }
 
@@ -2137,20 +2227,20 @@ function renderAnswer(q,a,ex){
 
   // Matched Category 4 comorbidity source card
   if(a.comorbidity&&a.comLinks&&a.comLinks.length){
-    h+='<div class="combox"><b>🫀 第 4 類共病原片出處（'+esc(a.comorbidity.sys)+'｜'+esc(a.comorbidity.name)+'｜底層病因：'+esc(a.comorbidity.cause)+'）</b>'
+    h+='<div class="combox"><b>🫀 第 4 類共病原片出處（'+esc(a.comorbidity.sys)+'｜'+esc(a.comorbidity.name)+'｜底層病因：'+esc(causeDisplay(a.comorbidity.cause))+'）</b>'
       +a.comLinks.map(([t,u])=>'<div>▶ <a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a></div>').join('')
-      +(a.comorbidity.ask?'<div style="margin-top:4px;color:var(--mut)">💡 自我檢核追問：'+esc(a.comorbidity.ask)+'</div>':'')
+      +(String(a.comorbidity.ask||'').trim()?'<div style="margin-top:4px;color:var(--mut)">💡 自我檢核追問：'+esc(a.comorbidity.ask)+'</div>':'')
       +'</div>';
   }
 
   // Video references
   if(a.vids&&a.vids.length&&a.mode!=='clarify'){
-    h+='<div class="vids"><b>🎬 相關演講影片段落</b>'+a.vids.slice(0,3).map(v=>'<div class="vitem">'+(v.url?'<a href="'+esc(v.url)+'" target="_blank" rel="noopener">'+esc(v.title)+(v.ts?' ('+esc(v.ts)+')':'')+'</a>':esc(v.title))+'<div style="color:var(--mut);font-size:12px">'+esc((v.text||'').slice(0,110))+'…</div></div>').join('')+'</div>';
+    h+='<div class="vids"><b>🎬 相關演講影片段落</b>'+a.vids.slice(0,3).map(v=>'<div class="vitem">'+(v.url?'<a href="'+esc(v.url)+'" target="_blank" rel="noopener">'+esc(cleanVidTitle(v.title))+(v.ts?' ('+esc(v.ts)+')':'')+'</a>':esc(cleanVidTitle(v.title)))+'<div style="color:var(--mut);font-size:12px">請參考影片</div></div>').join('')+'</div>';
   }
 
   // PubMed refs
   if(a.refs&&a.refs.length){
-    h+='<div class="refs"><b>📚 查證文獻</b>'+a.refs.slice(0,3).map(r=>'<div>• '+esc(r.c||r.t||r.k)+(r.u?' <a href="'+esc(r.u)+'" target="_blank" rel="noopener">[PubMed]</a>':'')+'</div>').join('')+'</div>';
+    h+='<div class="refs"><b>📚 查證文獻</b>'+a.refs.slice(0,3).map(r=>'<div>• '+esc(refText(r))+(r.pm?' <a href="https://pubmed.ncbi.nlm.nih.gov/'+esc(r.pm)+'/" target="_blank" rel="noopener">[PubMed]</a>':'')+'</div>').join('')+'</div>';
   }
 
   // Follow-up chips
@@ -2244,7 +2334,7 @@ $('#q').onkeydown=e=>{if(e.key==='Enter')ask($('#q').value);};
 // Self-assessment builder & scorer
 function buildScalesUI(){
   const sc=D.scales;
-  $('#isi-box').innerHTML=sc.isi.items.map((t,i)=>'<div class="sitem"><div class="sq">'+esc(t)+'</div><div class="sopts">'+sc.isi.opts.map((o,v)=>'<label><input type="radio" name="isi_'+i+'" value="'+v+'">'+esc(o)+'</label>').join('')+'</div></div>').join('');
+  $('#isi-box').innerHTML=sc.isi.items.map((t,i)=>'<div class="sitem"><div class="sq">'+esc(t)+'</div><div class="sopts">'+((i===3&&sc.isi.optsSatisfaction)||sc.isi.optsSeverity||sc.isi.opts).map((o,v)=>'<label><input type="radio" name="isi_'+i+'" value="'+v+'">'+esc(o)+'</label>').join('')+'</div></div>').join('');
   $('#sb-box').innerHTML=sc.stopbang.items.map((it,i)=>'<div class="sitem"><label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:14px"><input type="checkbox" class="sb-cb" value="'+it.k+'"><span><b>'+it.k+'</b>｜'+esc(it.t)+'</span></label></div>').join('');
   $('#osa1m-box').innerHTML=sc.osa1m.items.map(it=>{
     if(it.type==='radio'){
@@ -2316,9 +2406,9 @@ function buildComExplorer(){
   const draw=()=>{
     const sv=$('#com-sys').value;const qv=$('#com-q').value.trim().toLowerCase();
     const list=D.comorbidities.filter(c=>(!sv||String(c.s)===sv)&&(!qv||(c.name+c.said+c.sys+c.src).toLowerCase().includes(qv)));
-    $('#com-list').innerHTML=(list.length?list.map(c=>'<div class="com-item"><div class="ct"><span>'+esc(c.id+'｜'+c.name)+'</span><span class="catpill comorbidity">'+esc(c.sys)+'｜底層：'+esc(c.cause)+'</span></div>'
+    $('#com-list').innerHTML=(list.length?list.map(c=>'<div class="com-item"><div class="ct"><span>'+esc(c.id+'｜'+c.name)+'</span><span class="catpill comorbidity">'+esc(c.sys)+'｜底層：'+esc(causeDisplay(c.cause))+'</span></div>'
       +'<div class="cs">'+esc(c.said)+'</div>'
-      +'<div class="ca">反問：'+esc(c.ask)+'｜出處：'+(c.links&&c.links.length?c.links.map(([t,u])=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a>').join('、'):esc(c.src))+'</div>'
+      +'<div class="ca">'+(String(c.ask||'').trim()?'反問：'+esc(c.ask)+((c.links&&c.links.length)||String(c.src||'').trim()?'｜':''):'')+((c.links&&c.links.length)||String(c.src||'').trim()?'出處：'+(c.links&&c.links.length?c.links.map(([t,u])=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a>').join('、'):esc(c.src)):'')+'</div>'
       +'<div style="margin-top:6px"><button class="btn sec" style="padding:4px 10px;font-size:12px" onclick="askFromCom(\''+esc(c.name).replace(/'/g,'')+'\')">💬 問醫師這個共病</button></div></div>').join(''):'<p style="color:var(--mut)">找不到符合條件的共病項目。</p>');
   };
   $('#com-sys').onchange=draw;$('#com-q').oninput=draw;draw();
@@ -2893,7 +2983,7 @@ $('#gh-reload').onclick=async()=>{
 
 async function publishToGitHub(){
   const tok=($('#gh-token').value||localStorage.getItem('rag_gh_token')||'').trim();
-  if(!tok){alert('請先貼上劉醫師的 GitHub Fine-Grained Token（展開上方 3 步驟說明可快速建立）');$('#gh-token').focus();return;}
+  if(!tok){alert('請先貼上 GitHub Fine-Grained Token（展開上方 3 步驟說明可快速建立）');$('#gh-token').focus();return;}
   localStorage.setItem('rag_gh_token',tok);
   const st=$('#gh-status');
   st.textContent='🚀 正在連線 GitHub 取得最新 qa_custom.json 版本…';
@@ -3012,20 +3102,35 @@ document.querySelectorAll('#tabs button').forEach(b=>{
   b.addEventListener('click', ()=> setTimeout(syncMobileTabbar, 0));
 });
 
-// 3. Google 帳號分級權限（viewer / editor / reviewer / owner）
+// 3. v4.4 Google 帳號登入認證（viewer / editor / reviewer / owner）
+// Google OAuth 用戶端 ID（公開值，不是密鑰）。上線前由擁有者填入；留空時不載入 Google 登入。
+const GOOGLE_WEB_CLIENT_ID = /*GOOGLE_CLIENT_ID*/'1036682370187-2855s4v308igq7f3rjk11psihkj2h6ub.apps.googleusercontent.com';
+// iPhone App 用的 iOS OAuth 用戶端 ID（公開值）。留空時 App 會提示尚未設定。
+const GOOGLE_IOS_CLIENT_ID = /*GOOGLE_IOS_CLIENT_ID*/'1036682370187-34i9i87j04o61pdhtlfiurpn0bf3hu9m.apps.googleusercontent.com';
 const ROLE_META = {
   viewer:   { label:'👤 一般使用者', cls:'', desc:'一般瀏覽與問答模式（僅問診對話、自我評估、檢測與治療指南）。' },
   editor:   { label:'✏️ 編輯者', cls:'editor', desc:'可新增／修改 Q&A 草稿、使用 AI 輔助產出，並透過 Google 帳號表單送審。' },
   reviewer: { label:'🩺 審核者', cls:'reviewer', desc:'擁有編輯者權限＋醫師優化模式＋Google 試算表審核核准入口。' },
   owner:    { label:'👑 擁有者／管理員', cls:'owner', desc:'完整權限：成員權限管理、核准審核、發布 Q&A 到正式網站（需 GitHub Token）。' },
 };
+// 登入狀態只存在記憶體（與 sessionStorage，關閉分頁即失效），不把角色寫進 localStorage，避免被手動修改。
+const AUTH = { idToken:'', email:'', name:'', role:'viewer', exp:0, verified:false, simulated:false, checkedAt:0 };
+try{ localStorage.removeItem('rag_role'); localStorage.removeItem('rag_role_email'); }catch(e){}
+
+function authIsLocalTestHost(){
+  const h = location.hostname;
+  return h === 'localhost' || h === '127.0.0.1' || h === '[::1]' || location.protocol === 'file:';
+}
+function authMockEnabled(){
+  return authIsLocalTestHost() && (!GOOGLE_WEB_CLIENT_ID || /[?&]mockauth=1/.test(location.search) || !!window.__HAOMIAN_MOCK_AUTH__);
+}
+function authExpired(){ return !AUTH.exp || (Date.now()/1000) >= AUTH.exp - 30; }
 function getRole(){
-  const r = localStorage.getItem('rag_role') || 'viewer';
-  return ROLE_META[r] ? r : 'viewer';
+  if(!AUTH.verified || authExpired()) return 'viewer';
+  return ROLE_META[AUTH.role] ? AUTH.role : 'viewer';
 }
 function applyRole(role, sourceNote){
   const r = ROLE_META[role] ? role : 'viewer';
-  try{ localStorage.setItem('rag_role', r); }catch(e){}
   document.body.classList.remove('role-viewer','role-editor','role-reviewer','role-owner');
   document.body.classList.add('role-' + r);
 
@@ -3041,15 +3146,11 @@ function applyRole(role, sourceNote){
   setTabVis('gap', canReview);
   setTabVis('log', canReview);
   if(canReview){
-    if($('#sw-doc') && !$('#sw-doc').checked){
-      document.body.classList.add('doctor');
-      $('#sw-doc').checked = true;
-    }
+    document.body.classList.add('doctor');
+    if($('#sw-doc')) $('#sw-doc').checked = true;
   } else {
-    if(r === 'viewer' && new URLSearchParams(location.search).get('mode') !== 'doctor'){
-      document.body.classList.remove('doctor');
-      if($('#sw-doc')) $('#sw-doc').checked = false;
-    }
+    document.body.classList.remove('doctor');
+    if($('#sw-doc')) $('#sw-doc').checked = false;
   }
 
   const meta = ROLE_META[r];
@@ -3060,9 +3161,8 @@ function applyRole(role, sourceNote){
   }
   if($('#qm-role-title')) $('#qm-role-title').textContent = '🔐 目前權限角色：' + meta.label;
   if($('#qm-role-desc')) $('#qm-role-desc').textContent = meta.desc + (sourceNote ? '（' + sourceNote + '）' : '');
-  document.querySelectorAll('#role-grid .role-opt').forEach(b=>{
-    b.classList.toggle('on', b.dataset.role === r);
-  });
+  if($('#auth-role-line')) $('#auth-role-line').textContent = '目前角色：' + meta.label;
+  renderAuthCard();
 
   const curPane = document.querySelector('.pane.on');
   if(curPane){
@@ -3070,42 +3170,172 @@ function applyRole(role, sourceNote){
     const tb = document.querySelector('#tabs button[data-p="'+pid+'"]');
     if(tb && tb.classList.contains('role-hidden')) goTab('chat');
   }
+  if(typeof setMode==='function' && typeof DOCM!=='undefined') setMode();
   syncMobileTabbar();
 }
 
-document.querySelectorAll('#role-grid .role-opt').forEach(b=>{
-  b.addEventListener('click', ()=>{
-    applyRole(b.dataset.role, '本機介面視角切換；實際寫入／發布仍由 Google 與 GitHub 伺服器驗證');
-    if($('#role-status')){
-      $('#role-status').innerHTML = '已切換介面視角為 <b>' + esc(ROLE_META[b.dataset.role].label) + '</b>（提醒：正式送審／核准／發布仍須通過 Google 帳號或 GitHub 伺服器驗證）。';
-    }
-  });
-});
-
-if($('#role-email')) $('#role-email').value = localStorage.getItem('rag_role_email') || '';
-if($('#role-check-btn')) $('#role-check-btn').onclick = ()=>{
-  const email = ($('#role-email').value || '').trim().toLowerCase();
-  const st = $('#role-status');
-  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-    st.innerHTML = '<span style="color:var(--bad)">請輸入有效的 Google 電子郵件地址。</span>';
-    return;
-  }
-  try{ localStorage.setItem('rag_role_email', email); }catch(e){}
-  st.textContent = '🔎 正在向 Google 共同資料庫查詢 ' + email + ' 的授權角色…';
-  jsonp({ action:'role', email, token: dbToken() }, j=>{
-    if(j && j.ok && j.role && ROLE_META[j.role]){
-      applyRole(j.role, 'Google 共同資料庫查詢：' + email);
-      st.innerHTML = '<span style="color:var(--ok)">✅ 已從共同資料庫取得角色：<b>' + esc(ROLE_META[j.role].label) + '</b>（' + esc(email) + '）。</span>';
-    } else if(j && j.error === 'action'){
-      st.innerHTML = '<span style="color:var(--warn)">⚠️ 目前部署中的 Apps Script 仍為第 2 版（尚未啟用 <code>權限名單</code> 分頁查詢）。待劉醫師核准升級至 Apps Script v3 後即可自動查核；目前可先使用下方介面角色切換。</span>';
+function renderAuthCard(){
+  const signedIn = AUTH.verified && !authExpired();
+  const so = $('#auth-signed-out'), si = $('#auth-signed-in');
+  if(so) so.style.display = signedIn ? 'none' : 'block';
+  if(si) si.style.display = signedIn ? 'block' : 'none';
+  const mock = authMockEnabled();
+  if($('#auth-mock-banner')) $('#auth-mock-banner').style.display = mock ? 'block' : 'none';
+  if($('#auth-mock-panel')) $('#auth-mock-panel').style.display = (mock && !signedIn) ? 'block' : 'none';
+  const native = (typeof isNativeApp === 'function') && isNativeApp();
+  if($('#app-google-signin')) $('#app-google-signin').style.display = (native && !mock) ? 'inline-flex' : 'none';
+  if($('#gsi-btn')) $('#gsi-btn').style.display = (native && !mock) ? 'none' : 'block';
+  const note = $('#auth-config-note');
+  if(note && !mock){
+    if(native){
+      note.textContent = GOOGLE_IOS_CLIENT_ID ? 'App 會開啟系統瀏覽器完成 Google 登入，完成後自動回到 App。' : '尚未設定 iPhone App 用的 Google iOS 用戶端 ID，暫時無法在 App 內登入；未登入時以一般使用者身分使用。';
+    } else if(!GOOGLE_WEB_CLIENT_ID){
+      note.textContent = '尚未設定 Google 登入用戶端 ID，暫時無法登入；未登入時以一般使用者身分使用。';
+    } else if(location.protocol === 'file:'){
+      note.textContent = '單檔離線版（file://）無法使用 Google 登入，請改用網頁版或 App。';
     } else {
-      applyRole('viewer', '未列於權限名單');
-      st.innerHTML = '<span style="color:var(--mut)">此 Email 目前為「一般使用者」角色（未在共同資料庫 <code>權限名單</code> 啟用）。</span>';
+      note.textContent = '請使用 Google 帳號登入；角色由共同資料庫依「權限名單」決定。';
     }
-  }, err=>{
-    st.innerHTML = '<span style="color:var(--warn)">⚠️ 無法連線至 Google 共同資料庫（' + esc(err) + '），離線時可使用下方本機介面視角切換。</span>';
+  }
+  const line = $('#auth-user-line');
+  if(line && signedIn){
+    line.innerHTML = '✅ 已登入：<b>' + esc(AUTH.email) + '</b>' + (AUTH.name ? '（' + esc(AUTH.name) + '）' : '')
+      + (AUTH.simulated ? ' <span class="auth-sim-tag">🧪 模擬登入</span>' : '')
+      + '<br><span style="color:var(--mut);font-size:.82rem">登入憑證有效至 ' + esc(new Date(AUTH.exp*1000).toLocaleTimeString('zh-TW',{hour12:false})) + '；角色由伺服器驗證 Google 憑證後決定。</span>';
+  }
+}
+
+function authStatus(html){ const st = $('#role-status'); if(st) st.innerHTML = html; }
+
+function authSaveSession(){
+  try{
+    if(AUTH.idToken) sessionStorage.setItem('rag_auth_session', JSON.stringify({ idToken: AUTH.idToken, simulated: AUTH.simulated }));
+    else sessionStorage.removeItem('rag_auth_session');
+  }catch(e){}
+}
+
+// 把 ID token 交給 Apps Script 驗證（POST）。回應以 JSONP 輪詢 auth_result 取得（Apps Script POST 回應無法被瀏覽器直接讀取）。
+function authPostAndPoll(params){
+  return new Promise((resolve, reject) => {
+    if(!dbUrl()){ reject('尚未設定共同資料庫'); return; }
+    const rid = 'ar_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+    const body = Object.assign({ token: dbToken(), ver: VER, requestId: rid }, params);
+    fetch(dbUrl(), { method:'POST', mode:'no-cors', headers:{ 'Content-Type':'text/plain' }, body: JSON.stringify(body) })
+      .catch(() => {});
+    let tries = 0;
+    const poll = () => {
+      tries++;
+      jsonp({ action:'auth_result', rid, token: dbToken() }, j => {
+        if(j && j.pending && tries < 12){ setTimeout(poll, 900); return; }
+        if(j && j.pending){ reject('驗證逾時'); return; }
+        resolve(j || { ok:false, error:'empty' });
+      }, m => { if(tries < 12) setTimeout(poll, 900); else reject(m); });
+    };
+    setTimeout(poll, 700);
   });
+}
+
+async function authVerifyToken(idToken, purpose){
+  return authPostAndPoll({ action: purpose === 'rating' ? 'auth_check' : 'auth_login', idToken });
+}
+
+function authClear(msg){
+  AUTH.idToken = ''; AUTH.email = ''; AUTH.name = ''; AUTH.role = 'viewer'; AUTH.exp = 0; AUTH.verified = false; AUTH.simulated = false;
+  authSaveSession();
+  applyRole('viewer', msg || '未登入');
+}
+
+async function authHandleCredential(idToken, simulated){
+  authStatus('🔐 正在請共同資料庫驗證 Google 登入憑證…');
+  let j;
+  try{ j = await authVerifyToken(idToken, 'login'); }
+  catch(e){ authClear('無法驗證登入'); authStatus('<span style="color:var(--warn)">⚠️ 無法連線共同資料庫驗證登入（' + esc(String(e)) + '），維持一般使用者。</span>'); return false; }
+  if(!j || !j.ok || !j.verified){
+    authClear('登入驗證失敗');
+    const why = j && j.error ? j.error : 'unknown';
+    const map = { expired:'登入憑證已過期，請重新登入', bad_signature:'登入憑證無效（可能遭偽造）', aud:'登入憑證不是發給本系統的', iss:'登入憑證不是由 Google 簽發', email_unverified:'Google 帳號 Email 尚未驗證', no_client_id:'伺服器尚未設定 Google 用戶端 ID', mock_disabled:'伺服器未開放模擬登入' };
+    authStatus('<span style="color:var(--bad)">❌ 登入驗證未通過：' + esc(map[why] || why) + '。維持一般使用者。</span>');
+    return false;
+  }
+  AUTH.idToken = idToken;
+  AUTH.email = j.email || '';
+  AUTH.name = j.name || '';
+  AUTH.role = ROLE_META[j.role] ? j.role : 'viewer';
+  AUTH.exp = Number(j.exp || 0);
+  AUTH.verified = true;
+  AUTH.simulated = !!j.simulated || !!simulated;
+  AUTH.checkedAt = Date.now();
+  authSaveSession();
+  applyRole(AUTH.role, 'Google 登入驗證：' + AUTH.email);
+  authStatus('<span style="color:var(--ok)">✅ Google 登入已由共同資料庫驗證：<b>' + esc(AUTH.email) + '</b>，角色為 <b>' + esc(ROLE_META[AUTH.role].label) + '</b>' + (AUTH.role === 'viewer' ? '（此帳號未列於啟用中的權限名單）' : '') + (AUTH.simulated ? '（🧪 模擬）' : '') + '。</span>');
+  return true;
+}
+
+function authSignOut(){
+  try{ if(window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect(); }catch(e){}
+  authClear('已登出');
+  authStatus('已登出，目前為一般使用者。');
+}
+
+// Google Identity Services（網頁版）
+let GSI_LOADED = false;
+function loadGsi(){
+  if(GSI_LOADED || !GOOGLE_WEB_CLIENT_ID || location.protocol === 'file:') return;
+  if((typeof isNativeApp === 'function') && isNativeApp()) return; // App 內嵌 WKWebView 不允許 Google 登入
+  GSI_LOADED = true;
+  const s = document.createElement('script');
+  s.src = 'https://accounts.google.com/gsi/client';
+  s.async = true; s.defer = true;
+  s.onload = () => {
+    try{
+      google.accounts.id.initialize({ client_id: GOOGLE_WEB_CLIENT_ID, callback: r => { if(r && r.credential) authHandleCredential(r.credential, false); }, auto_select: false, cancel_on_tap_outside: true });
+      const el = $('#gsi-btn');
+      if(el) google.accounts.id.renderButton(el, { theme:'outline', size:'large', text:'signin_with', shape:'pill', locale:'zh_TW' });
+    }catch(e){ authStatus('<span style="color:var(--warn)">⚠️ Google 登入元件初始化失敗。</span>'); }
+  };
+  s.onerror = () => { authStatus('<span style="color:var(--warn)">⚠️ 無法載入 Google 登入元件（可能離線）。</span>'); };
+  document.head.appendChild(s);
+}
+
+// iPhone App：由原生外掛以 ASWebAuthenticationSession（系統瀏覽器）完成 Google OAuth（PKCE），回傳 ID token
+async function appGoogleSignIn(){
+  const P = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.HaomianGoogleAuth;
+  if(!GOOGLE_IOS_CLIENT_ID){ authStatus('<span style="color:var(--warn)">⚠️ 尚未設定 App 用的 Google iOS 用戶端 ID。</span>'); return; }
+  if(!P || typeof P.signIn !== 'function'){ authStatus('<span style="color:var(--warn)">⚠️ 此 App 版本尚未包含 Google 登入原生元件。</span>'); return; }
+  authStatus('🔐 正在開啟系統瀏覽器進行 Google 登入…');
+  try{
+    const r = await P.signIn({ clientId: GOOGLE_IOS_CLIENT_ID });
+    if(r && r.idToken) await authHandleCredential(r.idToken, false);
+    else authStatus('<span style="color:var(--mut)">已取消登入。</span>');
+  }catch(e){
+    authStatus('<span style="color:var(--warn)">⚠️ Google 登入未完成：' + esc((e && e.message) || String(e)) + '</span>');
+  }
+}
+if($('#app-google-signin')) $('#app-google-signin').onclick = appGoogleSignIn;
+if($('#auth-signout')) $('#auth-signout').onclick = authSignOut;
+if($('#auth-recheck')) $('#auth-recheck').onclick = () => { if(AUTH.idToken) authHandleCredential(AUTH.idToken, AUTH.simulated); };
+
+// 模擬登入（僅本機）
+const MOCK_TOKENS = {
+  owner: 'MOCK.owner.valid', reviewer: 'MOCK.reviewer.valid', editor: 'MOCK.editor.valid',
+  unknown: 'MOCK.unknown.valid', expired: 'MOCK.owner.expired', forged: 'MOCK.owner.forged',
 };
+document.querySelectorAll('.mock-login').forEach(b => b.addEventListener('click', () => {
+  if(!authMockEnabled()) return;
+  authHandleCredential(MOCK_TOKENS[b.dataset.mock] || 'MOCK.unknown.valid', true);
+}));
+
+async function initAuth(){
+  applyRole('viewer', '未登入');
+  renderAuthCard();
+  loadGsi();
+  let saved = null;
+  try{ saved = JSON.parse(sessionStorage.getItem('rag_auth_session') || 'null'); }catch(e){}
+  if(saved && saved.idToken){
+    if(saved.simulated && !authMockEnabled()){ authClear('未登入'); return; }
+    await authHandleCredential(saved.idToken, !!saved.simulated);
+  }
+}
 
 function handleImportFile(input){
   const f = input.files && input.files[0]; if(!f) return;
@@ -3443,13 +3673,7 @@ if($('#ai-validate-btn')) $('#ai-validate-btn').onclick = validateAiOutput;
   if(Splash && Splash.hide) setTimeout(()=> Splash.hide().catch(()=>{}), 400);
 })();
 
-(function initRole(){
-  const sp = new URLSearchParams(location.search);
-  const urlRole = sp.get('role');
-  if(urlRole && ROLE_META[urlRole]){ applyRole(urlRole, '網址參數'); return; }
-  if(sp.get('mode') === 'doctor' && getRole() === 'viewer'){ applyRole('reviewer', '醫師模式參數'); return; }
-  applyRole(getRole());
-})();
+initAuth();
 
 
 // ===================== v4.3 雙向同步、管理者五星評等（預設三星）、使用者七種回饋、眾人智慧 =====================
@@ -3598,8 +3822,8 @@ $('#chat').addEventListener('click', ev => {
   const sb = ev.target.closest('.star-btn');
   if(sb){
     const r = getRole();
-    if(r !== 'reviewer' && r !== 'owner'){
-      alert('僅「審核者」或「擁有者／管理員」角色可調整星等。');
+    if(!AUTH.verified || authExpired() || (r !== 'reviewer' && r !== 'owner')){
+      alert('管理者評等需要先使用 Google 帳號登入，且該帳號須為「審核者」或「擁有者」。');
       return;
     }
     const wrap = sb.closest('.mgr-rate-wrap');
@@ -3607,15 +3831,16 @@ $('#chat').addEventListener('click', ev => {
     const aKey = wrap.dataset.akey;
     const topic = wrap.dataset.topic || '';
     const q = wrap.dataset.q || '';
-    const email = (localStorage.getItem('rag_role_email') || ($('#role-email') && $('#role-email').value) || '').trim().toLowerCase();
+    if(!AUTH.verified || authExpired()){
+      alert('請先在「關於與設定」使用 Google 帳號登入，才能進行管理者評等。');
+      return;
+    }
     const rec = {
       id: 'rat_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
       answerKey: aKey,
       topic: topic,
       question: q.slice(0, 300),
       stars: stars,
-      raterEmail: email,
-      role: r,
       platform: getPlatformTag(),
       updatedAt: new Date().toISOString(),
     };
@@ -3629,7 +3854,7 @@ $('#chat').addEventListener('click', ev => {
       pill.textContent = '⭐ 管理者評等：' + starsGlyph(stars) + ' ' + stars + ' 星（已評等）';
     }
     const st = wrap.querySelector('.rate-status');
-    if(st) st.textContent = email ? ('✅ 已評 ' + stars + ' 星並同步') : ('✅ 已評 ' + stars + ' 星（提示：至「設定」填寫管理員 Email 可同步至共同資料庫）');
+    if(st) st.textContent = '✅ 已評 ' + stars + ' 星（' + AUTH.email + '），將連同登入憑證送交共同資料庫驗證後寫入';
     renderV43Stats();
     return;
   }
