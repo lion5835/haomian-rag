@@ -1166,6 +1166,7 @@ Engine.prototype.followup=function(q,S){const D=this.d;const qq=q.replace(/[？?
   // 2) 逐字點選延伸問題／主題卡問題
   const r0=this.search(q);const k0=r0.kq[0];
   if(k0&&k0.qs>=0.85){if(k0.k.ci===ci&&k0.k.fi>=0)return this._fuAns(card,k0.k.fi,q,qset,shownS,res,k0.qs,shownF);
+    if(k0.k.ci===ci&&k0.k.fi<0)return this.answerItem(card._id||cardIdOf(card.n),q);
     if(k0.k.ci!==ci){const a=this.answer(q);const out=res({para:'這題延伸到另一個相關主題「'+((this.TP[k0.k.ci+1]||{}).s||'')+'」，也跟你原本的「'+short+'」有關：'+a.para,card:k0.k.ci+1,conf:Math.max(a.conf,0.7),newRefs:true,used:SENT(D.cards[k0.k.ci].a),sub:'related'});if(a.itemId){out.itemId=a.itemId;out.altQ=a.altQ||[];}return out;}}
   // 3) 本主題延伸問答
   const fs=card.fu.map((f,i)=>{const B=bigset(f.q+f.s);let n=0;for(const t of qset)if(B.has(t))n++;const cov=qset.size?n/qset.size:0;return {i,s:qsimm(qm,f.q)+0.5*cov-(shownF.has(S.card+'.'+i)?0.12:0)};}).sort((a,b)=>b.s-a.s);
@@ -1708,6 +1709,8 @@ Engine.prototype.triageV4Final = function(ts, forcedCat) {
 
 // 升級版對話延續：整合 patientState（症狀、共病、自評分數與分類）
 Engine.prototype.followUpV4 = function(sess, q) {
+  const repeatId = this.matchRepeatItem(q, sess);
+  if (repeatId) return this.answerItem(repeatId, q);
   const ps = sess.patientState || {};
   const st = this.classifyState(q, ps);
   // 若新問題提到紅旗或新共病，記錄進 patientState
@@ -2098,6 +2101,64 @@ Engine.prototype.answerItem = function(itemId, q) {
   return this.answer(q);
 };
 
+Engine.prototype.phrasesOfItem = function(itemId) {
+  const spec = parseVariantItemId(itemId);
+  const out = [];
+  if (spec.kind === 'com') {
+    const cm = (this._allComorbidities || this.d.comorbidities || []).find(x => x.id === spec.id && !x._disabled);
+    if (!cm) return out;
+    if (cm.name) out.push(cm.name, '我有「' + cm.name + '」，這跟睡眠障礙有關嗎？');
+    (cm.altQ || []).forEach(p => { if (p) out.push(p); });
+    return out;
+  }
+  let card = null;
+  if (spec.kind === 'card' || spec.kind === 'fu') card = (this.d.cards || []).find(c => c.n === spec.n);
+  else card = (this.d.cards || []).find(c => c._id === spec.id);
+  if (!card || card._disabled) return out;
+  if (spec.kind === 'fu') {
+    const f = card.fu && card.fu[spec.fi];
+    if (!f) return out;
+    if (f.q) out.push(f.q);
+    (f.altQ || []).forEach(p => { if (p) out.push(p); });
+    return out;
+  }
+  if (card.q) out.push(card.q);
+  (card.altQ || []).forEach(p => { if (p) out.push(p); });
+  return out;
+};
+
+Engine.prototype.resolveItemId = function(q) {
+  const r = this.search(q);
+  const k0 = r && r.kq && r.kq[0];
+  if (k0 && k0.qs >= 0.85 && this.d.cards[k0.k.ci] && !this.d.cards[k0.k.ci]._disabled) {
+    const card = this.d.cards[k0.k.ci];
+    const id = card._id || cardIdOf(card.n);
+    if (k0.k.fi >= 0) return id + '-FU' + String(k0.k.fi + 1).padStart(2, '0');
+    return id;
+  }
+  const cm = this.bestComorbidityPhrase ? this.bestComorbidityPhrase(q) : null;
+  if (cm && cm.qs >= 0.72 && cm.item && !cm.item._disabled) return cm.item.id;
+  return null;
+};
+
+Engine.prototype.matchRepeatItem = function(q, sess) {
+  const current = (sess && sess.itemId) || null;
+  const resolved = this.resolveItemId(q);
+  if (current) {
+    if (resolved === current) return current;
+    let best = 0;
+    for (const p of this.phrasesOfItem(current)) best = Math.max(best, qsim(q, p));
+    if (best >= 0.85) return current;
+    return null;
+  }
+  if (!resolved || !sess || !sess.card) return null;
+  const spec = parseVariantItemId(resolved);
+  if (spec.kind === 'fu' || spec.kind === 'com') return null;
+  if (spec.n === sess.card) return resolved;
+  const card = (this.d.cards || []).find(c => (c._id || cardIdOf(c.n)) === resolved);
+  return (card && card.n === sess.card) ? resolved : null;
+};
+
 // Wrap v4 answer() to surface custom/edited card next-step & YouTube links cleanly
 const _v40Answer = Engine.prototype.answer;
 Engine.prototype.answer = function(q, opt) {
@@ -2311,10 +2372,11 @@ function startSess(q,a,ex){
     comorbidities:a.comorbidity?[a.comorbidity.name]:[],
     scales:LAST_SA||null,
   };
-  SESS={origQ:q,card:(a.mode!=='gap'&&a.card)||null,ans:(ex&&ex.summary)||a.summary||[],ctxKw:(E.search(q).concepts||[]).map(c=>c.c),shownSent:[],shownFu:[],shownVid:[],turns:[],patientState:ps};
+  SESS={origQ:q,card:(a.mode!=='gap'&&a.card)||null,itemId:a.itemId||null,ans:(ex&&ex.summary)||a.summary||[],ctxKw:(E.search(q).concepts||[]).map(c=>c.c),shownSent:[],shownFu:[],shownVid:[],turns:[],patientState:ps};
   touchSess(a,true);setCtx();
 }
 function touchSess(a,first){if(!SESS)return;if(!SESS.card&&a.card&&a.mode!=='gap')SESS.card=a.card;
+  if(a.itemId)SESS.itemId=a.itemId;
   if(a.triageCat&&SESS.patientState)SESS.patientState.category=a.triageCat;
   const c=SESS.card?D.cards[SESS.card-1]:null;
   if(first&&c&&a.card===SESS.card&&['core','triage_v4','related','doctor'].includes(a.mode))SESS.shownSent.push(...RAG.SENT(c.a));
@@ -2641,6 +2703,7 @@ async function load(){
   welcome();render();
   window.E=E;window.QA_VARIANTS=QA_VARIANTS;window.VER=VER;
   window.__clearSess=function(){SESS=null;for(const k in TSTATE)delete TSTATE[k];setCtx();};
+  window.__sessInfo=function(){return SESS?{itemId:SESS.itemId||null,card:SESS.card||null}:null;};
 }
 
 // ===================== v4.1 Q&A 管理模式與 GitHub 同步 =====================
